@@ -65,6 +65,18 @@ pip install nbconvert
 jupyter nbconvert --to notebook --execute --inplace AfetMesaj_Simulasyon.ipynb
 ```
 
+## Etkileşimli simülatör (tarayıcı)
+
+`uygulama/index.html` dosyasını çift tıklayıp tarayıcıda açmak yeterli. Kurulum ya da internet bağlantısı gerekmez.
+
+- **Canlı harita:** Dört senaryo yan yana izlenir. Hepsi aynı afet gününü yaşar; aynı kişiler aynı yollarda yürür, aynı anda aynı mesajları yazar.
+  - Bir afetzedeye tıklanınca kritik mesajlarının dört senaryoda izlediği yol çizilir.
+  - Senaryoya göre farklı sonuçlanan afetzedeler mavi halkayla işaretlenir.
+  - Haritaların altındaki grafik, kurtarma ekibine ulaşan kritik mesaj sayısını zamana göre gösterir.
+- **Toplu deney ve hız taraması:** Not defterindeki Hücre 5, 6 ve 8'in tarayıcıdaki karşılığıdır.
+- **Model:** Simülatör not defteriyle aynı modeli kullanır. `node uygulama/dogrula.js` komutu, tarayıcıdaki simülasyon kodunu aynen çalıştırıp sonuçlarını not defterinin sonuçlarıyla karşılaştırır.
+  Rastgele sayı üreteci farklı olduğu için aynı tohum iki tarafta farklı bir afet gününe karşılık gelir. Bu yüzden karşılaştırma tek tek tohumlar üzerinden değil, ortalamalar üzerinden yapılır. Rapordaki kesin sayılar için not defteri kullanılmalıdır.
+
 ## Dosyalar
 
 | Dosya | İçerik |
@@ -76,3 +88,5 @@ jupyter nbconvert --to notebook --execute --inplace AfetMesaj_Simulasyon.ipynb
 | `duyarlilik.csv` | 6 farklı hız × 4 senaryo × 10 tekrar |
 | `baglanti_duyarlilik.csv` | Bağlantı sınırı ve boşta kapatma seçenekleri × 2 hız × 4 senaryo × 10 tekrar |
 | `sonuc_grafik.png`, `duyarlilik_grafik.png`, `harita.png` | Grafikler |
+| `uygulama/index.html` | Etkileşimli simülatör (tek dosya, internetsiz çalışır) |
+| `uygulama/dogrula.js` | Simülatörün modelini not defterinin sonuçlarıyla karşılaştıran betik |

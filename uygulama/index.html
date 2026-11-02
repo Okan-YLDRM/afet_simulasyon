@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AfetMesaj Simülatörü</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- fflate 0.8.2 (MIT lisansı, github.com/101arrowz/fflate): gzip boyutunu hesaplamak için. İnternetsiz çalışsın diye dosyaya gömülü. -->
+<script id="fflate">!function(f){typeof module!='undefined'&&typeof exports=='object'?module.exports=f():typeof define!='undefined'&&define.amd?define(f):(typeof self!='undefined'?self:this).fflate=f()}(function(){var _e={};"use strict";var t=(typeof module!='undefined'&&typeof exports=='object'?function(_f){"use strict";var e,t=";var __w=require('worker_threads');__w.parentPort.on('message',function(m){onmessage({data:m})}),postMessage=function(m,t){__w.parentPort.postMessage(m,t)},close=process.exit;self=global";try{e=require("worker_threads").Worker}catch(e){}exports.default=e?function(r,n,o,a,s){var u=!1,i=new e(r+t,{eval:!0}).on("error",(function(e){return s(e,null)})).on("message",(function(e){return s(null,e)})).on("exit",(function(e){e&&!u&&s(Error("exited with code "+e),null)}));return i.postMessage(o,a),i.terminate=function(){return u=!0,e.prototype.terminate.call(i)},i}:function(e,t,r,n,o){setImmediate((function(){return o(Error("async operations unsupported - update to Node 12+ (or Node 10-11 with the --experimental-worker CLI flag)"),null)}));var a=function(){};return{terminate:a,postMessage:a}};return _f}:function(_f){"use strict";var e={};_f.default=function(r,t,s,a,n){var o=new Worker(e[t]||(e[t]=URL.createObjectURL(new Blob([r+';addEventListener("error",function(e){e=e.error;postMessage({$e$:[e.message,e.code,e.stack]})})'],{type:"text/javascript"}))));return o.onmessage=function(e){var r=e.data,t=r.$e$;if(t){var s=Error(t[0]);s.code=t[1],s.stack=t[2],n(s,null)}else n(null,r)},o.postMessage(s,a),o};return _f})({}),n=Uint8Array,r=Uint16Array,e=Int32Array,i=new n([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0,0,0,0]),o=new n([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,0,0]),s=new n([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]),a=function(t,n){for(var i=new r(31),o=0;o<31;++o)i[o]=n+=1<<t[o-1];var s=new e(i[30]);for(o=1;o<30;++o)for(var a=i[o];a<i[o+1];++a)s[a]=a-i[o]<<5|o;return{b:i,r:s}},u=a(i,2),h=u.b,f=u.r;h[28]=258,f[258]=28;for(var l=a(o,0),c=l.b,p=l.r,v=new r(32768),d=0;d<32768;++d){var g=(43690&d)>>1|(21845&d)<<1;v[d]=((65280&(g=(61680&(g=(52428&g)>>2|(13107&g)<<2))>>4|(3855&g)<<4))>>8|(255&g)<<8)>>1}var y=function(t,n,e){for(var i=t.length,o=0,s=new r(n);o<i;++o)t[o]&&++s[t[o]-1];var a,u=new r(n);for(o=1;o<n;++o)u[o]=u[o-1]+s[o-1]<<1;if(e){a=new r(1<<n);var h=15-n;for(o=0;o<i;++o)if(t[o])for(var f=o<<4|t[o],l=n-t[o],c=u[t[o]-1]++<<l,p=c|(1<<l)-1;c<=p;++c)a[v[c]>>h]=f}else for(a=new r(i),o=0;o<i;++o)t[o]&&(a[o]=v[u[t[o]-1]++]>>15-t[o]);return a},m=new n(288);for(d=0;d<144;++d)m[d]=8;for(d=144;d<256;++d)m[d]=9;for(d=256;d<280;++d)m[d]=7;for(d=280;d<288;++d)m[d]=8;var b=new n(32);for(d=0;d<32;++d)b[d]=5;var w=y(m,9,0),x=y(m,9,1),z=y(b,5,0),k=y(b,5,1),M=function(t){for(var n=t[0],r=1;r<t.length;++r)t[r]>n&&(n=t[r]);return n},S=function(t,n,r){var e=n/8|0;return(t[e]|t[e+1]<<8)>>(7&n)&r},A=function(t,n){var r=n/8|0;return(t[r]|t[r+1]<<8|t[r+2]<<16)>>(7&n)},T=function(t){return(t+7)/8|0},D=function(t,r,e){return(null==r||r<0)&&(r=0),(null==e||e>t.length)&&(e=t.length),new n(t.subarray(r,e))};_e.FlateErrorCode={UnexpectedEOF:0,InvalidBlockType:1,InvalidLengthLiteral:2,InvalidDistance:3,StreamFinished:4,NoStreamHandler:5,InvalidHeader:6,NoCallback:7,InvalidUTF8:8,ExtraFieldTooLong:9,InvalidDate:10,FilenameTooLong:11,StreamFinishing:12,InvalidZipData:13,UnknownCompressionMethod:14};var C=["unexpected EOF","invalid block type","invalid length/literal","invalid distance","stream finished","no stream handler",,"no callback","invalid UTF-8 data","extra field too long","date not in range 1980-2099","filename too long","stream finishing","invalid zip data"],I=function(t,n,r){var e=Error(n||C[t]);if(e.code=t,Error.captureStackTrace&&Error.captureStackTrace(e,I),!r)throw e;return e},U=function(t,r,e,a){var u=t.length,f=a?a.length:0;if(!u||r.f&&!r.l)return e||new n(0);var l=!e,p=l||2!=r.i,v=r.i;l&&(e=new n(3*u));var d=function(t){var r=e.length;if(t>r){var i=new n(Math.max(2*r,t));i.set(e),e=i}},g=r.f||0,m=r.p||0,b=r.b||0,w=r.l,z=r.d,C=r.m,U=r.n,F=8*u;do{if(!w){g=S(t,m,1);var E=S(t,m+1,3);if(m+=3,!E){var Z=t[(J=T(m)+4)-4]|t[J-3]<<8,q=J+Z;if(q>u){v&&I(0);break}p&&d(b+Z),e.set(t.subarray(J,q),b),r.b=b+=Z,r.p=m=8*q,r.f=g;continue}if(1==E)w=x,z=k,C=9,U=5;else if(2==E){var O=S(t,m,31)+257,G=S(t,m+10,15)+4,L=O+S(t,m+5,31)+1;m+=14;for(var H=new n(L),j=new n(19),N=0;N<G;++N)j[s[N]]=S(t,m+3*N,7);m+=3*G;var P=M(j),B=(1<<P)-1,Y=y(j,P,1);for(N=0;N<L;){var J,K=Y[S(t,m,B)];if(m+=15&K,(J=K>>4)<16)H[N++]=J;else{var Q=0,R=0;for(16==J?(R=3+S(t,m,3),m+=2,Q=H[N-1]):17==J?(R=3+S(t,m,7),m+=3):18==J&&(R=11+S(t,m,127),m+=7);R--;)H[N++]=Q}}var V=H.subarray(0,O),W=H.subarray(O);C=M(V),U=M(W),w=y(V,C,1),z=y(W,U,1)}else I(1);if(m>F){v&&I(0);break}}p&&d(b+131072);for(var X=(1<<C)-1,$=(1<<U)-1,_=m;;_=m){var tt=(Q=w[A(t,m)&X])>>4;if((m+=15&Q)>F){v&&I(0);break}if(Q||I(2),tt<256)e[b++]=tt;else{if(256==tt){_=m,w=null;break}var nt=tt-254;tt>264&&(nt=S(t,m,(1<<(it=i[N=tt-257]))-1)+h[N],m+=it);var rt=z[A(t,m)&$],et=rt>>4;if(rt||I(3),m+=15&rt,W=c[et],et>3){var it=o[et];W+=A(t,m)&(1<<it)-1,m+=it}if(m>F){v&&I(0);break}p&&d(b+131072);var ot=b+nt;if(b<W){var st=f-W,at=Math.min(W,ot);for(st+b<0&&I(3);b<at;++b)e[b]=a[st+b]}for(;b<ot;++b)e[b]=e[b-W]}}r.l=w,r.p=_,r.b=b,r.f=g,w&&(g=1,r.m=C,r.d=z,r.n=U)}while(!g);return b!=e.length&&l?D(e,0,b):e.subarray(0,b)},F=function(t,n,r){var e=n/8|0;t[e]|=r<<=7&n,t[e+1]|=r>>8},E=function(t,n,r){var e=n/8|0;t[e]|=r<<=7&n,t[e+1]|=r>>8,t[e+2]|=r>>16},Z=function(t,e){for(var i=[],o=0;o<t.length;++o)t[o]&&i.push({s:o,f:t[o]});var s=i.length,a=i.slice();if(!s)return{t:N,l:0};if(1==s){var u=new n(i[0].s+1);return u[i[0].s]=1,{t:u,l:1}}i.sort((function(t,n){return t.f-n.f})),i.push({s:-1,f:25001});var h=i[0],f=i[1],l=0,c=1,p=2;for(i[0]={s:-1,f:h.f+f.f,l:h,r:f};c!=s-1;)h=i[i[l].f<i[p].f?l++:p++],f=i[l!=c&&i[l].f<i[p].f?l++:p++],i[c++]={s:-1,f:h.f+f.f,l:h,r:f};var v=a[0].s;for(o=1;o<s;++o)a[o].s>v&&(v=a[o].s);var d=new r(v+1),g=q(i[c-1],d,0);if(g>e){o=0;var y=0,m=g-e,b=1<<m;for(a.sort((function(t,n){return d[n.s]-d[t.s]||t.f-n.f}));o<s;++o){var w=a[o].s;if(!(d[w]>e))break;y+=b-(1<<g-d[w]),d[w]=e}for(y>>=m;y>0;){var x=a[o].s;d[x]<e?y-=1<<e-d[x]++-1:++o}for(;o>=0&&y;--o){var z=a[o].s;d[z]==e&&(--d[z],++y)}g=e}return{t:new n(d),l:g}},q=function(t,n,r){return-1==t.s?Math.max(q(t.l,n,r+1),q(t.r,n,r+1)):n[t.s]=r},O=function(t){for(var n=t.length;n&&!t[--n];);for(var e=new r(++n),i=0,o=t[0],s=1,a=function(t){e[i++]=t},u=1;u<=n;++u)if(t[u]==o&&u!=n)++s;else{if(!o&&s>2){for(;s>138;s-=138)a(32754);s>2&&(a(s>10?s-11<<5|28690:s-3<<5|12305),s=0)}else if(s>3){for(a(o),--s;s>6;s-=6)a(8304);s>2&&(a(s-3<<5|8208),s=0)}for(;s--;)a(o);s=1,o=t[u]}return{c:e.subarray(0,i),n:n}},G=function(t,n){for(var r=0,e=0;e<n.length;++e)r+=t[e]*n[e];return r},L=function(t,n,r){var e=r.length,i=T(n+2);t[i]=255&e,t[i+1]=e>>8,t[i+2]=255^t[i],t[i+3]=255^t[i+1];for(var o=0;o<e;++o)t[i+o+4]=r[o];return 8*(i+4+e)},H=function(t,n,e,a,u,h,f,l,c,p,v){F(n,v++,e),++u[256];for(var d=Z(u,15),g=d.t,x=d.l,k=Z(h,15),M=k.t,S=k.l,A=O(g),T=A.c,D=A.n,C=O(M),I=C.c,U=C.n,q=new r(19),H=0;H<T.length;++H)++q[31&T[H]];for(H=0;H<I.length;++H)++q[31&I[H]];for(var j=Z(q,7),N=j.t,P=j.l,B=19;B>4&&!N[s[B-1]];--B);var Y,J,K,Q,R=p+5<<3,V=G(u,m)+G(h,b)+f,W=G(u,g)+G(h,M)+f+14+3*B+G(q,N)+2*q[16]+3*q[17]+7*q[18];if(c>=0&&R<=V&&R<=W)return L(n,v,t.subarray(c,c+p));if(F(n,v,1+(W<V)),v+=2,W<V){Y=y(g,x,0),J=g,K=y(M,S,0),Q=M;var X=y(N,P,0);for(F(n,v,D-257),F(n,v+5,U-1),F(n,v+10,B-4),v+=14,H=0;H<B;++H)F(n,v+3*H,N[s[H]]);v+=3*B;for(var $=[T,I],_=0;_<2;++_){var tt=$[_];for(H=0;H<tt.length;++H)F(n,v,X[rt=31&tt[H]]),v+=N[rt],rt>15&&(F(n,v,tt[H]>>5&127),v+=tt[H]>>12)}}else Y=w,J=m,K=z,Q=b;for(H=0;H<l;++H){var nt=a[H];if(nt>255){var rt;E(n,v,Y[257+(rt=nt>>18&31)]),v+=J[rt+257],rt>7&&(F(n,v,nt>>23&31),v+=i[rt]);var et=31&nt;E(n,v,K[et]),v+=Q[et],et>3&&(E(n,v,nt>>5&8191),v+=o[et])}else E(n,v,Y[nt]),v+=J[nt]}return E(n,v,Y[256]),v+J[256]},j=new e([65540,131080,131088,131104,262176,1048704,1048832,2114560,2117632]),N=new n(0),P=function(t,s,a,u,h,l){var c=l.z||t.length,v=new n(u+c+5*(1+Math.ceil(c/7e3))+h),d=v.subarray(u,v.length-h),g=l.l,y=7&(l.r||0);if(s){y&&(d[0]=l.r>>3);for(var m=j[s-1],b=m>>13,w=8191&m,x=(1<<a)-1,z=l.p||new r(32768),k=l.h||new r(x+1),M=Math.ceil(a/3),S=2*M,A=function(n){return(t[n]^t[n+1]<<M^t[n+2]<<S)&x},C=new e(25e3),I=new r(288),U=new r(32),F=0,E=0,Z=l.i||0,q=0,O=l.w||0,G=0;Z+2<c;++Z){var N=A(Z),P=32767&Z,B=k[N];if(z[P]=B,k[N]=P,O<=Z){var Y=c-Z;if((F>7e3||q>24576)&&(Y>423||!g)){y=H(t,d,0,C,I,U,E,q,G,Z-G,y),q=F=E=0,G=Z;for(var J=0;J<286;++J)I[J]=0;for(J=0;J<30;++J)U[J]=0}var K=2,Q=0,R=w,V=P-B&32767;if(Y>2&&N==A(Z-V))for(var W=Math.min(b,Y)-1,X=Math.min(32767,Z),$=Math.min(258,Y);V<=X&&--R&&P!=B;){if(t[Z+K]==t[Z+K-V]){for(var _=0;_<$&&t[Z+_]==t[Z+_-V];++_);if(_>K){if(K=_,Q=V,_>W)break;var tt=Math.min(V,_-2),nt=0;for(J=0;J<tt;++J){var rt=Z-V+J&32767,et=rt-z[rt]&32767;et>nt&&(nt=et,B=rt)}}}V+=(P=B)-(B=z[P])&32767}if(Q){C[q++]=268435456|f[K]<<18|p[Q];var it=31&f[K],ot=31&p[Q];E+=i[it]+o[ot],++I[257+it],++U[ot],O=Z+K,++F}else C[q++]=t[Z],++I[t[Z]]}}for(Z=Math.max(Z,O);Z<c;++Z)C[q++]=t[Z],++I[t[Z]];y=H(t,d,g,C,I,U,E,q,G,Z-G,y),g||(l.r=7&y|d[y/8|0]<<3,y-=7,l.h=k,l.p=z,l.i=Z,l.w=O)}else{for(Z=l.w||0;Z<c+g;Z+=65535){var st=Z+65535;st>=c&&(d[y/8|0]=g,st=c),y=L(d,y+1,t.subarray(Z,st))}l.i=c}return D(v,0,u+T(y)+h)},B=function(){for(var t=new Int32Array(256),n=0;n<256;++n){for(var r=n,e=9;--e;)r=(1&r&&-306674912)^r>>>1;t[n]=r}return t}(),Y=function(){var t=-1;return{p:function(n){for(var r=t,e=0;e<n.length;++e)r=B[255&r^n[e]]^r>>>8;t=r},d:function(){return~t}}},J=function(){var t=1,n=0;return{p:function(r){for(var e=t,i=n,o=0|r.length,s=0;s!=o;){for(var a=Math.min(s+2655,o);s<a;++s)i+=e+=r[s];e=(65535&e)+15*(e>>16),i=(65535&i)+15*(i>>16)}t=e,n=i},d:function(){return(255&(t%=65521))<<24|(65280&t)<<8|(255&(n%=65521))<<8|n>>8}}},K=function(t,r,e,i,o){if(!o&&(o={l:1},r.dictionary)){var s=r.dictionary.subarray(-32768),a=new n(s.length+t.length);a.set(s),a.set(t,s.length),t=a,o.w=s.length}return P(t,null==r.level?6:r.level,null==r.mem?o.l?Math.ceil(1.5*Math.max(8,Math.min(13,Math.log(t.length)))):20:12+r.mem,e,i,o)},Q=function(t,n){var r={};for(var e in t)r[e]=t[e];for(var e in n)r[e]=n[e];return r},R=function(t,n,r){for(var e=t(),i=""+t,o=i.slice(i.indexOf("[")+1,i.lastIndexOf("]")).replace(/\s+/g,"").split(","),s=0;s<e.length;++s){var a=e[s],u=o[s];if("function"==typeof a){n+=";"+u+"=";var h=""+a;if(a.prototype)if(-1!=h.indexOf("[native code]")){var f=h.indexOf(" ",8)+1;n+=h.slice(f,h.indexOf("(",f))}else for(var l in n+=h,a.prototype)n+=";"+u+".prototype."+l+"="+a.prototype[l];else n+=h}else r[u]=a}return n},V=[],W=function(t){var n=[];for(var r in t)t[r].buffer&&n.push((t[r]=new t[r].constructor(t[r])).buffer);return n},X=function(n,r,e,i){if(!V[e]){for(var o="",s={},a=n.length-1,u=0;u<a;++u)o=R(n[u],o,s);V[e]={c:R(n[a],o,s),e:s}}var h=Q({},V[e].e);return(0,t.default)(V[e].c+";onmessage=function(e){for(var k in e.data)self[k]=e.data[k];onmessage="+r+"}",e,h,W(h),i)},$=function(){return[n,r,e,i,o,s,h,c,x,k,v,C,y,M,S,A,T,D,I,U,Tt,it,ot]},_=function(){return[n,r,e,i,o,s,f,p,w,m,z,b,v,j,N,y,F,E,Z,q,O,G,L,H,T,D,P,K,kt,it]},tt=function(){return[pt,gt,ct,Y,B]},nt=function(){return[vt,dt]},rt=function(){return[yt,ct,J]},et=function(){return[mt]},it=function(t){return postMessage(t,[t.buffer])},ot=function(t){return t&&{out:t.size&&new n(t.size),dictionary:t.dictionary}},st=function(t,n,r,e,i,o){var s=X(r,e,i,(function(t,n){s.terminate(),o(t,n)}));return s.postMessage([t,n],n.consume?[t.buffer]:[]),function(){s.terminate()}},at=function(t){return t.ondata=function(t,n){return postMessage([t,n],[t.buffer])},function(n){n.data.length?(t.push(n.data[0],n.data[1]),postMessage([n.data[0].length])):t.flush()}},ut=function(t,n,r,e,i,o,s){var a,u=X(t,e,i,(function(t,r){t?(u.terminate(),n.ondata.call(n,t)):Array.isArray(r)?1==r.length?(n.queuedSize-=r[0],n.ondrain&&n.ondrain(r[0])):(r[1]&&u.terminate(),n.ondata.call(n,t,r[0],r[1])):s(r)}));u.postMessage(r),n.queuedSize=0,n.push=function(t,r){n.ondata||I(5),a&&n.ondata(I(4,0,1),null,!!r),n.queuedSize+=t.length,u.postMessage([t,a=r],[t.buffer])},n.terminate=function(){u.terminate()},o&&(n.flush=function(){u.postMessage([])})},ht=function(t,n){return t[n]|t[n+1]<<8},ft=function(t,n){return(t[n]|t[n+1]<<8|t[n+2]<<16|t[n+3]<<24)>>>0},lt=function(t,n){return ft(t,n)+4294967296*ft(t,n+4)},ct=function(t,n,r){for(;r;++n)t[n]=r,r>>>=8},pt=function(t,n){var r=n.filename;if(t[0]=31,t[1]=139,t[2]=8,t[8]=n.level<2?4:9==n.level?2:0,t[9]=3,0!=n.mtime&&ct(t,4,Math.floor(new Date(n.mtime||Date.now())/1e3)),r){t[3]=8;for(var e=0;e<=r.length;++e)t[e+10]=r.charCodeAt(e)}},vt=function(t){31==t[0]&&139==t[1]&&8==t[2]||I(6,"invalid gzip data");var n=t[3],r=10;4&n&&(r+=2+(t[10]|t[11]<<8));for(var e=(n>>3&1)+(n>>4&1);e>0;e-=!t[r++]);return r+(2&n)},dt=function(t){var n=t.length;return(t[n-4]|t[n-3]<<8|t[n-2]<<16|t[n-1]<<24)>>>0},gt=function(t){return 10+(t.filename?t.filename.length+1:0)},yt=function(t,n){var r=n.level,e=0==r?0:r<6?1:9==r?3:2;if(t[0]=120,t[1]=e<<6|(n.dictionary&&32),t[1]|=31-(t[0]<<8|t[1])%31,n.dictionary){var i=J();i.p(n.dictionary),ct(t,2,i.d())}},mt=function(t,n){return(8!=(15&t[0])||t[0]>>4>7||(t[0]<<8|t[1])%31)&&I(6,"invalid zlib data"),(t[1]>>5&1)==+!n&&I(6,"invalid zlib data: "+(32&t[1]?"need":"unexpected")+" dictionary"),2+(t[1]>>3&4)};function bt(t,n){return"function"==typeof t&&(n=t,t={}),this.ondata=n,t}var wt=function(){function t(t,r){if("function"==typeof t&&(r=t,t={}),this.ondata=r,this.o=t||{},this.s={l:0,i:32768,w:32768,z:32768},this.b=new n(98304),this.o.dictionary){var e=this.o.dictionary.subarray(-32768);this.b.set(e,32768-e.length),this.s.i=32768-e.length}}return t.prototype.p=function(t,n){this.ondata(K(t,this.o,0,0,this.s),n)},t.prototype.push=function(t,r){this.ondata||I(5),this.s.l&&I(4);var e=t.length+this.s.z;if(e>this.b.length){if(e>2*this.b.length-32768){var i=new n(-32768&e);i.set(this.b.subarray(0,this.s.z)),this.b=i}var o=this.b.length-this.s.z;this.b.set(t.subarray(0,o),this.s.z),this.s.z=this.b.length,this.p(this.b,!1),this.b.set(this.b.subarray(-32768)),this.b.set(t.subarray(o),32768),this.s.z=t.length-o+32768,this.s.i=32766,this.s.w=32768}else this.b.set(t,this.s.z),this.s.z+=t.length;this.s.l=1&r,(this.s.z>this.s.w+8191||r)&&(this.p(this.b,r||!1),this.s.w=this.s.i,this.s.i-=2)},t.prototype.flush=function(){this.ondata||I(5),this.s.l&&I(4),this.p(this.b,!1),this.s.w=this.s.i,this.s.i-=2},t}();_e.Deflate=wt;var xt=function(){return function(t,n){ut([_,function(){return[at,wt]}],this,bt.call(this,t,n),(function(t){var n=new wt(t.data);onmessage=at(n)}),6,1)}}();function zt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[_],(function(t){return it(kt(t.data[0],t.data[1]))}),0,r)}function kt(t,n){return K(t,n||{},0,0)}_e.AsyncDeflate=xt,_e.deflate=zt,_e.deflateSync=kt;var Mt=function(){function t(t,r){"function"==typeof t&&(r=t,t={}),this.ondata=r;var e=t&&t.dictionary&&t.dictionary.subarray(-32768);this.s={i:0,b:e?e.length:0},this.o=new n(32768),this.p=new n(0),e&&this.o.set(e)}return t.prototype.e=function(t){if(this.ondata||I(5),this.d&&I(4),this.p.length){if(t.length){var r=new n(this.p.length+t.length);r.set(this.p),r.set(t,this.p.length),this.p=r}}else this.p=t},t.prototype.c=function(t){this.s.i=+(this.d=t||!1);var n=this.s.b,r=U(this.p,this.s,this.o);this.ondata(D(r,n,this.s.b),this.d),this.o=D(r,this.s.b-32768),this.s.b=this.o.length,this.p=D(this.p,this.s.p/8|0),this.s.p&=7},t.prototype.push=function(t,n){this.e(t),this.c(n)},t}();_e.Inflate=Mt;var St=function(){return function(t,n){ut([$,function(){return[at,Mt]}],this,bt.call(this,t,n),(function(t){var n=new Mt(t.data);onmessage=at(n)}),7,0)}}();function At(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[$],(function(t){return it(Tt(t.data[0],ot(t.data[1])))}),1,r)}function Tt(t,n){return U(t,{i:2},n&&n.out,n&&n.dictionary)}_e.AsyncInflate=St,_e.inflate=At,_e.inflateSync=Tt;var Dt=function(){function t(t,n){this.c=Y(),this.l=0,this.v=1,wt.call(this,t,n)}return t.prototype.push=function(t,n){this.c.p(t),this.l+=t.length,wt.prototype.push.call(this,t,n)},t.prototype.p=function(t,n){var r=K(t,this.o,this.v&&gt(this.o),n&&8,this.s);this.v&&(pt(r,this.o),this.v=0),n&&(ct(r,r.length-8,this.c.d()),ct(r,r.length-4,this.l)),this.ondata(r,n)},t.prototype.flush=function(){wt.prototype.flush.call(this)},t}();_e.Gzip=Dt,_e.Compress=Dt;var Ct=function(){return function(t,n){ut([_,tt,function(){return[at,wt,Dt]}],this,bt.call(this,t,n),(function(t){var n=new Dt(t.data);onmessage=at(n)}),8,1)}}();function It(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[_,tt,function(){return[Ut]}],(function(t){return it(Ut(t.data[0],t.data[1]))}),2,r)}function Ut(t,n){n||(n={});var r=Y(),e=t.length;r.p(t);var i=K(t,n,gt(n),8),o=i.length;return pt(i,n),ct(i,o-8,r.d()),ct(i,o-4,e),i}_e.AsyncGzip=Ct,_e.AsyncCompress=Ct,_e.gzip=It,_e.compress=It,_e.gzipSync=Ut,_e.compressSync=Ut;var Ft=function(){function t(t,n){this.v=1,this.r=0,Mt.call(this,t,n)}return t.prototype.push=function(t,r){if(Mt.prototype.e.call(this,t),this.r+=t.length,this.v){var e=this.p.subarray(this.v-1),i=e.length>3?vt(e):4;if(i>e.length){if(!r)return}else this.v>1&&this.onmember&&this.onmember(this.r-e.length);this.p=e.subarray(i),this.v=0}Mt.prototype.c.call(this,r),!this.s.f||this.s.l||r||(this.v=T(this.s.p)+9,this.s={i:0},this.o=new n(0),this.push(new n(0),r))},t}();_e.Gunzip=Ft;var Et=function(){return function(t,n){var r=this;ut([$,nt,function(){return[at,Mt,Ft]}],this,bt.call(this,t,n),(function(t){var n=new Ft(t.data);n.onmember=function(t){return postMessage(t)},onmessage=at(n)}),9,0,(function(t){return r.onmember&&r.onmember(t)}))}}();function Zt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[$,nt,function(){return[qt]}],(function(t){return it(qt(t.data[0],t.data[1]))}),3,r)}function qt(t,r){var e=vt(t);return e+8>t.length&&I(6,"invalid gzip data"),U(t.subarray(e,-8),{i:2},r&&r.out||new n(dt(t)),r&&r.dictionary)}_e.AsyncGunzip=Et,_e.gunzip=Zt,_e.gunzipSync=qt;var Ot=function(){function t(t,n){this.c=J(),this.v=1,wt.call(this,t,n)}return t.prototype.push=function(t,n){this.c.p(t),wt.prototype.push.call(this,t,n)},t.prototype.p=function(t,n){var r=K(t,this.o,this.v&&(this.o.dictionary?6:2),n&&4,this.s);this.v&&(yt(r,this.o),this.v=0),n&&ct(r,r.length-4,this.c.d()),this.ondata(r,n)},t.prototype.flush=function(){wt.prototype.flush.call(this)},t}();_e.Zlib=Ot;var Gt=function(){return function(t,n){ut([_,rt,function(){return[at,wt,Ot]}],this,bt.call(this,t,n),(function(t){var n=new Ot(t.data);onmessage=at(n)}),10,1)}}();function Lt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[_,rt,function(){return[Ht]}],(function(t){return it(Ht(t.data[0],t.data[1]))}),4,r)}function Ht(t,n){n||(n={});var r=J();r.p(t);var e=K(t,n,n.dictionary?6:2,4);return yt(e,n),ct(e,e.length-4,r.d()),e}_e.AsyncZlib=Gt,_e.zlib=Lt,_e.zlibSync=Ht;var jt=function(){function t(t,n){Mt.call(this,t,n),this.v=t&&t.dictionary?2:1}return t.prototype.push=function(t,n){if(Mt.prototype.e.call(this,t),this.v){if(this.p.length<6&&!n)return;this.p=this.p.subarray(mt(this.p,this.v-1)),this.v=0}n&&(this.p.length<4&&I(6,"invalid zlib data"),this.p=this.p.subarray(0,-4)),Mt.prototype.c.call(this,n)},t}();_e.Unzlib=jt;var Nt=function(){return function(t,n){ut([$,et,function(){return[at,Mt,jt]}],this,bt.call(this,t,n),(function(t){var n=new jt(t.data);onmessage=at(n)}),11,0)}}();function Pt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[$,et,function(){return[Bt]}],(function(t){return it(Bt(t.data[0],ot(t.data[1])))}),5,r)}function Bt(t,n){return U(t.subarray(mt(t,n&&n.dictionary),-4),{i:2},n&&n.out,n&&n.dictionary)}_e.AsyncUnzlib=Nt,_e.unzlib=Pt,_e.unzlibSync=Bt;var Yt=function(){function t(t,n){this.o=bt.call(this,t,n)||{},this.G=Ft,this.I=Mt,this.Z=jt}return t.prototype.i=function(){var t=this;this.s.ondata=function(n,r){t.ondata(n,r)}},t.prototype.push=function(t,r){if(this.ondata||I(5),this.s)this.s.push(t,r);else{if(this.p&&this.p.length){var e=new n(this.p.length+t.length);e.set(this.p),e.set(t,this.p.length)}else this.p=t;this.p.length>2&&(this.s=31==this.p[0]&&139==this.p[1]&&8==this.p[2]?new this.G(this.o):8!=(15&this.p[0])||this.p[0]>>4>7||(this.p[0]<<8|this.p[1])%31?new this.I(this.o):new this.Z(this.o),this.i(),this.s.push(this.p,r),this.p=null)}},t}();_e.Decompress=Yt;var Jt=function(){function t(t,n){Yt.call(this,t,n),this.queuedSize=0,this.G=Et,this.I=St,this.Z=Nt}return t.prototype.i=function(){var t=this;this.s.ondata=function(n,r,e){t.ondata(n,r,e)},this.s.ondrain=function(n){t.queuedSize-=n,t.ondrain&&t.ondrain(n)}},t.prototype.push=function(t,n){this.queuedSize+=t.length,Yt.prototype.push.call(this,t,n)},t}();function Kt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),31==t[0]&&139==t[1]&&8==t[2]?Zt(t,n,r):8!=(15&t[0])||t[0]>>4>7||(t[0]<<8|t[1])%31?At(t,n,r):Pt(t,n,r)}function Qt(t,n){return 31==t[0]&&139==t[1]&&8==t[2]?qt(t,n):8!=(15&t[0])||t[0]>>4>7||(t[0]<<8|t[1])%31?Tt(t,n):Bt(t,n)}_e.AsyncDecompress=Jt,_e.decompress=Kt,_e.decompressSync=Qt;var Rt=function(t,r,e,i){for(var o in t){var s=t[o],a=r+o,u=i;Array.isArray(s)&&(u=Q(i,s[1]),s=s[0]),s instanceof n?e[a]=[s,u]:(e[a+="/"]=[new n(0),u],Rt(s,a,e,i))}},Vt="undefined"!=typeof TextEncoder&&new TextEncoder,Wt="undefined"!=typeof TextDecoder&&new TextDecoder,Xt=0;try{Wt.decode(N,{stream:!0}),Xt=1}catch(t){}var $t=function(t){for(var n="",r=0;;){var e=t[r++],i=(e>127)+(e>223)+(e>239);if(r+i>t.length)return{s:n,r:D(t,r-1)};i?3==i?(e=((15&e)<<18|(63&t[r++])<<12|(63&t[r++])<<6|63&t[r++])-65536,n+=String.fromCharCode(55296|e>>10,56320|1023&e)):n+=String.fromCharCode(1&i?(31&e)<<6|63&t[r++]:(15&e)<<12|(63&t[r++])<<6|63&t[r++]):n+=String.fromCharCode(e)}},_t=function(){function t(t){this.ondata=t,Xt?this.t=new TextDecoder:this.p=N}return t.prototype.push=function(t,r){if(this.ondata||I(5),r=!!r,this.t)return this.ondata(this.t.decode(t,{stream:!0}),r),void(r&&(this.t.decode().length&&I(8),this.t=null));this.p||I(4);var e=new n(this.p.length+t.length);e.set(this.p),e.set(t,this.p.length);var i=$t(e),o=i.s,s=i.r;r?(s.length&&I(8),this.p=null):this.p=s,this.ondata(o,r)},t}();_e.DecodeUTF8=_t;var tn=function(){function t(t){this.ondata=t}return t.prototype.push=function(t,n){this.ondata||I(5),this.d&&I(4),this.ondata(nn(t),this.d=n||!1)},t}();function nn(t,r){if(r){for(var e=new n(t.length),i=0;i<t.length;++i)e[i]=t.charCodeAt(i);return e}if(Vt)return Vt.encode(t);var o=t.length,s=new n(t.length+(t.length>>1)),a=0,u=function(t){s[a++]=t};for(i=0;i<o;++i){if(a+5>s.length){var h=new n(a+8+(o-i<<1));h.set(s),s=h}var f=t.charCodeAt(i);f<128||r?u(f):f<2048?(u(192|f>>6),u(128|63&f)):f>55295&&f<57344?(u(240|(f=65536+(1047552&f)|1023&t.charCodeAt(++i))>>18),u(128|f>>12&63),u(128|f>>6&63),u(128|63&f)):(u(224|f>>12),u(128|f>>6&63),u(128|63&f))}return D(s,0,a)}function rn(t,n){if(n){for(var r="",e=0;e<t.length;e+=16384)r+=String.fromCharCode.apply(null,t.subarray(e,e+16384));return r}if(Wt)return Wt.decode(t);var i=$t(t),o=i.s;return(r=i.r).length&&I(8),o}_e.EncodeUTF8=tn,_e.strToU8=nn,_e.strFromU8=rn;var en=function(t){return 1==t?3:t<6?2:9==t?1:0},on=function(t,n){return n+30+ht(t,n+26)+ht(t,n+28)},sn=function(t,n,r){var e=ht(t,n+28),i=rn(t.subarray(n+46,n+46+e),!(2048&ht(t,n+8))),o=n+46+e,s=ft(t,n+20),a=r&&4294967295==s?an(t,o):[s,ft(t,n+24),ft(t,n+42)],u=a[0],h=a[1],f=a[2];return[ht(t,n+10),u,h,i,o+ht(t,n+30)+ht(t,n+32),f]},an=function(t,n){for(;1!=ht(t,n);n+=4+ht(t,n+2));return[lt(t,n+12),lt(t,n+4),lt(t,n+20)]},un=function(t){var n=0;if(t)for(var r in t){var e=t[r].length;e>65535&&I(9),n+=e+4}return n},hn=function(t,n,r,e,i,o,s,a){var u=e.length,h=r.extra,f=a&&a.length,l=un(h);ct(t,n,null!=s?33639248:67324752),n+=4,null!=s&&(t[n++]=20,t[n++]=r.os),t[n]=20,n+=2,t[n++]=r.flag<<1|(o<0&&8),t[n++]=i&&8,t[n++]=255&r.compression,t[n++]=r.compression>>8;var c=new Date(null==r.mtime?Date.now():r.mtime),p=c.getFullYear()-1980;if((p<0||p>119)&&I(10),ct(t,n,p<<25|c.getMonth()+1<<21|c.getDate()<<16|c.getHours()<<11|c.getMinutes()<<5|c.getSeconds()>>1),n+=4,-1!=o&&(ct(t,n,r.crc),ct(t,n+4,o<0?-o-2:o),ct(t,n+8,r.size)),ct(t,n+12,u),ct(t,n+14,l),n+=16,null!=s&&(ct(t,n,f),ct(t,n+6,r.attrs),ct(t,n+10,s),n+=14),t.set(e,n),n+=u,l)for(var v in h){var d=h[v],g=d.length;ct(t,n,+v),ct(t,n+2,g),t.set(d,n+4),n+=4+g}return f&&(t.set(a,n),n+=f),n},fn=function(t,n,r,e,i){ct(t,n,101010256),ct(t,n+8,r),ct(t,n+10,r),ct(t,n+12,e),ct(t,n+16,i)},ln=function(){function t(t){this.filename=t,this.c=Y(),this.size=0,this.compression=0}return t.prototype.process=function(t,n){this.ondata(null,t,n)},t.prototype.push=function(t,n){this.ondata||I(5),this.c.p(t),this.size+=t.length,n&&(this.crc=this.c.d()),this.process(t,n||!1)},t}();_e.ZipPassThrough=ln;var cn=function(){function t(t,n){var r=this;n||(n={}),ln.call(this,t),this.d=new wt(n,(function(t,n){r.ondata(null,t,n)})),this.compression=8,this.flag=en(n.level)}return t.prototype.process=function(t,n){try{this.d.push(t,n)}catch(t){this.ondata(t,null,n)}},t.prototype.push=function(t,n){ln.prototype.push.call(this,t,n)},t}();_e.ZipDeflate=cn;var pn=function(){function t(t,n){var r=this;n||(n={}),ln.call(this,t),this.d=new xt(n,(function(t,n,e){r.ondata(t,n,e)})),this.compression=8,this.flag=en(n.level),this.terminate=this.d.terminate}return t.prototype.process=function(t,n){this.d.push(t,n)},t.prototype.push=function(t,n){ln.prototype.push.call(this,t,n)},t}();_e.AsyncZipDeflate=pn;var vn=function(){function t(t){this.ondata=t,this.u=[],this.d=1}return t.prototype.add=function(t){var r=this;if(this.ondata||I(5),2&this.d)this.ondata(I(4+8*(1&this.d),0,1),null,!1);else{var e=nn(t.filename),i=e.length,o=t.comment,s=o&&nn(o),a=i!=t.filename.length||s&&o.length!=s.length,u=i+un(t.extra)+30;i>65535&&this.ondata(I(11,0,1),null,!1);var h=new n(u);hn(h,0,t,e,a,-1);var f=[h],l=function(){for(var t=0,n=f;t<n.length;t++)r.ondata(null,n[t],!1);f=[]},c=this.d;this.d=0;var p=this.u.length,v=Q(t,{f:e,u:a,o:s,t:function(){t.terminate&&t.terminate()},r:function(){if(l(),c){var t=r.u[p+1];t?t.r():r.d=1}c=1}}),d=0;t.ondata=function(e,i,o){if(e)r.ondata(e,i,o),r.terminate();else if(d+=i.length,f.push(i),o){var s=new n(16);ct(s,0,134695760),ct(s,4,t.crc),ct(s,8,d),ct(s,12,t.size),f.push(s),v.c=d,v.b=u+d+16,v.crc=t.crc,v.size=t.size,c&&v.r(),c=1}else c&&l()},this.u.push(v)}},t.prototype.end=function(){var t=this;2&this.d?this.ondata(I(4+8*(1&this.d),0,1),null,!0):(this.d?this.e():this.u.push({r:function(){1&t.d&&(t.u.splice(-1,1),t.e())},t:function(){}}),this.d=3)},t.prototype.e=function(){for(var t=0,r=0,e=0,i=0,o=this.u;i<o.length;i++)e+=46+(h=o[i]).f.length+un(h.extra)+(h.o?h.o.length:0);for(var s=new n(e+22),a=0,u=this.u;a<u.length;a++){var h;hn(s,t,h=u[a],h.f,h.u,-h.c-2,r,h.o),t+=46+h.f.length+un(h.extra)+(h.o?h.o.length:0),r+=h.b}fn(s,t,this.u.length,e,r),this.ondata(null,s,!0),this.d=2},t.prototype.terminate=function(){for(var t=0,n=this.u;t<n.length;t++)n[t].t();this.d=2},t}();function dn(t,r,e){e||(e=r,r={}),"function"!=typeof e&&I(7);var i={};Rt(t,"",i,r);var o=Object.keys(i),s=o.length,a=0,u=0,h=s,f=Array(s),l=[],c=function(){for(var t=0;t<l.length;++t)l[t]()},p=function(t,n){xn((function(){e(t,n)}))};xn((function(){p=e}));var v=function(){var t=new n(u+22),r=a,e=u-a;u=0;for(var i=0;i<h;++i){var o=f[i];try{var s=o.c.length;hn(t,u,o,o.f,o.u,s);var l=30+o.f.length+un(o.extra),c=u+l;t.set(o.c,c),hn(t,a,o,o.f,o.u,s,u,o.m),a+=16+l+(o.m?o.m.length:0),u=c+s}catch(t){return p(t,null)}}fn(t,a,f.length,e,r),p(null,t)};s||v();for(var d=function(t){var n=o[t],r=i[n],e=r[0],h=r[1],d=Y(),g=e.length;d.p(e);var y=nn(n),m=y.length,b=h.comment,w=b&&nn(b),x=w&&w.length,z=un(h.extra),k=0==h.level?0:8,M=function(r,e){if(r)c(),p(r,null);else{var i=e.length;f[t]=Q(h,{size:g,crc:d.d(),c:e,f:y,m:w,u:m!=n.length||w&&b.length!=x,compression:k}),a+=30+m+z+i,u+=76+2*(m+z)+(x||0)+i,--s||v()}};if(m>65535&&M(I(11,0,1),null),k)if(g<16e4)try{M(null,kt(e,h))}catch(t){M(t,null)}else l.push(zt(e,h,M));else M(null,e)},g=0;g<h;++g)d(g);return c}function gn(t,r){r||(r={});var e={},i=[];Rt(t,"",e,r);var o=0,s=0;for(var a in e){var u=e[a],h=u[0],f=u[1],l=0==f.level?0:8,c=(M=nn(a)).length,p=f.comment,v=p&&nn(p),d=v&&v.length,g=un(f.extra);c>65535&&I(11);var y=l?kt(h,f):h,m=y.length,b=Y();b.p(h),i.push(Q(f,{size:h.length,crc:b.d(),c:y,f:M,m:v,u:c!=a.length||v&&p.length!=d,o:o,compression:l})),o+=30+c+g+m,s+=76+2*(c+g)+(d||0)+m}for(var w=new n(s+22),x=o,z=s-o,k=0;k<i.length;++k){var M;hn(w,(M=i[k]).o,M,M.f,M.u,M.c.length);var S=30+M.f.length+un(M.extra);w.set(M.c,M.o+S),hn(w,o,M,M.f,M.u,M.c.length,M.o,M.m),o+=16+S+(M.m?M.m.length:0)}return fn(w,o,i.length,z,x),w}_e.Zip=vn,_e.zip=dn,_e.zipSync=gn;var yn=function(){function t(){}return t.prototype.push=function(t,n){this.ondata(null,t,n)},t.compression=0,t}();_e.UnzipPassThrough=yn;var mn=function(){function t(){var t=this;this.i=new Mt((function(n,r){t.ondata(null,n,r)}))}return t.prototype.push=function(t,n){try{this.i.push(t,n)}catch(t){this.ondata(t,null,n)}},t.compression=8,t}();_e.UnzipInflate=mn;var bn=function(){function t(t,n){var r=this;n<32e4?this.i=new Mt((function(t,n){r.ondata(null,t,n)})):(this.i=new St((function(t,n,e){r.ondata(t,n,e)})),this.terminate=this.i.terminate)}return t.prototype.push=function(t,n){this.i.terminate&&(t=D(t,0)),this.i.push(t,n)},t.compression=8,t}();_e.AsyncUnzipInflate=bn;var wn=function(){function t(t){this.onfile=t,this.k=[],this.o={0:yn},this.p=N}return t.prototype.push=function(t,r){var e=this;if(this.onfile||I(5),this.p||I(4),this.c>0){var i=Math.min(this.c,t.length),o=t.subarray(0,i);if(this.c-=i,this.d?this.d.push(o,!this.c):this.k[0].push(o),(t=t.subarray(i)).length)return this.push(t,r)}else{var s=0,a=0,u=void 0,h=void 0;this.p.length?t.length?((h=new n(this.p.length+t.length)).set(this.p),h.set(t,this.p.length)):h=this.p:h=t;for(var f=h.length,l=this.c,c=l&&this.d,p=function(){var t,n=ft(h,a);if(67324752==n){s=1,u=a,v.d=null,v.c=0;var r=ht(h,a+6),i=ht(h,a+8),o=2048&r,c=8&r,p=ht(h,a+26),d=ht(h,a+28);if(f>a+30+p+d){var g=[];v.k.unshift(g),s=2;var y,m=ft(h,a+18),b=ft(h,a+22),w=rn(h.subarray(a+30,a+=30+p),!o);4294967295==m?(t=c?[-2]:an(h,a),m=t[0],b=t[1]):c&&(m=-1),a+=d,v.c=m;var x={name:w,compression:i,start:function(){if(x.ondata||I(5),m){var t=e.o[i];t||x.ondata(I(14,"unknown compression type "+i,1),null,!1),(y=m<0?new t(w):new t(w,m,b)).ondata=function(t,n,r){x.ondata(t,n,r)};for(var n=0,r=g;n<r.length;n++)y.push(r[n],!1);e.k[0]==g&&e.c?e.d=y:y.push(N,!0)}else x.ondata(null,N,!0)},terminate:function(){y&&y.terminate&&y.terminate()}};m>=0&&(x.size=m,x.originalSize=b),v.onfile(x)}return"break"}if(l){if(134695760==n)return u=a+=12+(-2==l&&8),s=3,v.c=0,"break";if(33639248==n)return u=a-=4,s=3,v.c=0,"break"}},v=this;a<f-4&&"break"!==p();++a);if(this.p=N,l<0){var d=h.subarray(0,s?u-12-(-2==l&&8)-(134695760==ft(h,u-16)&&4):a);c?c.push(d,!!s):this.k[+(2==s)].push(d)}if(2&s)return this.push(h.subarray(a),r);this.p=h.subarray(a)}r&&(this.c&&I(13),this.p=null)},t.prototype.register=function(t){this.o[t.compression]=t},t}();_e.Unzip=wn;var xn="function"==typeof queueMicrotask?queueMicrotask:"function"==typeof setTimeout?setTimeout:function(t){t()};function zn(t,r,e){e||(e=r,r={}),"function"!=typeof e&&I(7);var i=[],o=function(){for(var t=0;t<i.length;++t)i[t]()},s={},a=function(t,n){xn((function(){e(t,n)}))};xn((function(){a=e}));for(var u=t.length-22;101010256!=ft(t,u);--u)if(!u||t.length-u>65558)return a(I(13,0,1),null),o;var h=ht(t,u+8);if(h){var f=h,l=ft(t,u+16),c=4294967295==l||65535==f;if(c){var p=ft(t,u-12);(c=101075792==ft(t,p))&&(f=h=ft(t,p+32),l=ft(t,p+48))}for(var v=r&&r.filter,d=function(r){var e=sn(t,l,c),u=e[0],f=e[1],p=e[2],d=e[3],g=e[4],y=on(t,e[5]);l=g;var m=function(t,n){t?(o(),a(t,null)):(n&&(s[d]=n),--h||a(null,s))};if(!v||v({name:d,size:f,originalSize:p,compression:u}))if(u)if(8==u){var b=t.subarray(y,y+f);if(p<524288||f>.8*p)try{m(null,Tt(b,{out:new n(p)}))}catch(t){m(t,null)}else i.push(At(b,{size:p},m))}else m(I(14,"unknown compression type "+u,1),null);else m(null,D(t,y,y+f));else m(null,null)},g=0;g<f;++g)d()}else a(null,{});return o}function kn(t,r){for(var e={},i=t.length-22;101010256!=ft(t,i);--i)(!i||t.length-i>65558)&&I(13);var o=ht(t,i+8);if(!o)return{};var s=ft(t,i+16),a=4294967295==s||65535==o;if(a){var u=ft(t,i-12);(a=101075792==ft(t,u))&&(o=ft(t,u+32),s=ft(t,u+48))}for(var h=r&&r.filter,f=0;f<o;++f){var l=sn(t,s,a),c=l[0],p=l[1],v=l[2],d=l[3],g=l[4],y=on(t,l[5]);s=g,h&&!h({name:d,size:p,originalSize:v,compression:c})||(c?8==c?e[d]=Tt(t.subarray(y,y+p),{out:new n(v)}):I(14,"unknown compression type "+c):e[d]=D(t,y,y+p))}return e}_e.unzip=zn,_e.unzipSync=kn;return _e});</script>
+<style>
+/* Tek tema: afet koordinasyon ekranı. Solda ayar paneli, sağda canlı harita ve deney sekmeleri. */
+:root {
+  color-scheme: dark;
+  --zemin: #0e1319;
+  --panel: #151c24;
+  --panel2: #1c2530;
+  --cizgi: #2a3644;
+  --yazi: #e4ebf2;
+  --yazi2: #97a8b9;
+  --vurgu: #5aa9ff;
+  --harita: #0a0f14;
+  /* mesaj türleri (uygulamadaki renklerle aynı) */
+  --enkaz: #e5484d; --yarali: #f2803a; --ihtiyac: #f2c94c; --guvende: #3fb37f; --bos: #4f5f70;
+  /* senaryolar (kategorik sıra) */
+  --sA: #3987e5; --sB: #d95926; --sC: #199e70; --sD: #c98500;
+  --baslik: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
+  --govde: "IBM Plex Sans", system-ui, sans-serif;
+  --sayi: "IBM Plex Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--zemin); color: var(--yazi); font: 14px/1.45 var(--govde); }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--vurgu); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--baslik); text-wrap: balance; margin: 0; }
+
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 14px 20px 12px; border-bottom: 1px solid var(--cizgi); }
+header h1 { font-size: 22px; font-weight: 700; letter-spacing: .01em; }
+header p { margin: 0; color: var(--yazi2); }
+
+.uygulama { display: grid; grid-template-columns: 330px 1fr; align-items: start; min-height: calc(100% - 58px); background: linear-gradient(to right, var(--panel) 330px, transparent 330px); }
+aside { border-right: 1px solid var(--cizgi); background: var(--panel); padding: 14px 16px 24px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; overflow-x: hidden; height: calc(100vh - 58px); position: sticky; top: 0; }
+main { padding: 14px 20px 28px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+fieldset { border: 1px solid var(--cizgi); border-radius: 8px; padding: 10px 12px 12px; margin: 0; display: grid; gap: 8px; }
+legend { font-family: var(--baslik); font-weight: 600; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--yazi2); padding: 0 4px; }
+.alan { display: grid; grid-template-columns: 1fr 92px; align-items: center; gap: 8px; }
+.alan label { color: var(--yazi); }
+.alan small { display: block; color: var(--yazi2); font-size: 12px; }
+input[type=number], input[type=text], select { width: 100%; background: var(--zemin); border: 1px solid var(--cizgi); border-radius: 6px; padding: 5px 8px; font-family: var(--sayi); font-variant-numeric: tabular-nums; }
+input[type=number]:hover, select:hover { border-color: #3b4b5d; }
+.cipler { display: flex; flex-wrap: wrap; gap: 6px; }
+.cip { border: 1px solid var(--cizgi); background: var(--panel2); border-radius: 999px; padding: 4px 10px; cursor: pointer; font-size: 13px; }
+.cip[aria-pressed=true] { border-color: var(--vurgu); color: var(--vurgu); }
+.dugme { border: 1px solid var(--cizgi); background: var(--panel2); border-radius: 8px; padding: 7px 14px; cursor: pointer; font-weight: 600; }
+.dugme:hover { border-color: #3b4b5d; }
+.dugme.ana { background: var(--vurgu); border-color: var(--vurgu); color: #06121f; }
+.dugme.ana:hover { filter: brightness(1.08); }
+.dugme:disabled { opacity: .45; cursor: default; }
+.not { color: var(--yazi2); font-size: 12.5px; margin: 0; }
+.kutu { background: var(--zemin); border: 1px solid var(--cizgi); border-radius: 6px; padding: 8px 10px; font-family: var(--sayi); font-size: 12.5px; white-space: pre-wrap; }
+.uyari { border-left: 3px solid var(--ihtiyac); padding-left: 8px; }
+
+.sekmeler { display: flex; gap: 4px; border-bottom: 1px solid var(--cizgi); }
+.sekme { background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 14px; cursor: pointer; color: var(--yazi2); font-family: var(--baslik); font-weight: 600; font-size: 15px; }
+.sekme[aria-selected=true] { color: var(--yazi); border-bottom-color: var(--vurgu); }
+.sayfa[hidden] { display: none; }
+.sayfa { display: flex; flex-direction: column; gap: 14px; }
+
+.arac { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.arac label { color: var(--yazi2); }
+.saat { font-family: var(--sayi); font-size: 20px; font-variant-numeric: tabular-nums; margin-left: auto; }
+.saat small { color: var(--yazi2); font-size: 13px; }
+input[type=range] { accent-color: var(--vurgu); width: 140px; }
+
+.haritalar { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.haritalar.tek { grid-template-columns: minmax(0, 760px); }
+.harita-kart { background: var(--panel); border: 1px solid var(--cizgi); border-radius: 10px; overflow: hidden; }
+.harita-kart .ust { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--cizgi); }
+.harita-kart h3 { font-size: 15px; display: flex; align-items: center; gap: 8px; }
+.harita-kart h3 i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.harita-kart canvas { display: block; width: 100%; aspect-ratio: 1; background: var(--harita); }
+.olcek { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px 16px; padding: 8px 12px; font-size: 12.5px; color: var(--yazi2); }
+.olcek b { display: block; font-family: var(--sayi); font-weight: 500; font-size: 17px; color: var(--yazi); font-variant-numeric: tabular-nums; }
+.cubuk { height: 6px; background: var(--panel2); border-radius: 3px; overflow: hidden; }
+.cubuk span { display: block; height: 100%; background: var(--vurgu); width: 0; transition: width .2s; }
+.lejant { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--yazi2); align-items: center; }
+.lejant span { display: inline-flex; align-items: center; gap: 6px; }
+.lejant i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.lejant i.kare { border-radius: 2px; }
+
+.kart { background: var(--panel); border: 1px solid var(--cizgi); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.kart h2 { font-size: 17px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--cizgi); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--yazi2); font-weight: 500; font-size: 12.5px; }
+td { font-family: var(--sayi); font-size: 13px; }
+td:first-child { font-family: var(--govde); }
+.tablo-kap { overflow-x: auto; }
+.grafik svg { width: 100%; max-width: 860px; height: auto; display: block; }
+.grafik text { fill: var(--yazi2); font: 12px var(--govde); }
+.grafik .eksen { stroke: var(--cizgi); }
+.grafik .izgara { stroke: var(--cizgi); stroke-opacity: .55; }
+.testler { display: grid; gap: 4px; }
+.testler div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed var(--cizgi); padding: 4px 0; }
+.testler b { font-family: var(--sayi); font-weight: 500; }
+.rozet { font-size: 12px; border-radius: 4px; padding: 1px 6px; border: 1px solid; }
+.rozet.evet { color: var(--guvende); border-color: var(--guvende); }
+.rozet.hayir { color: var(--yazi2); border-color: var(--cizgi); }
+.secim { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+.secim input { margin: 3px 0 0; accent-color: var(--vurgu); }
+.secim small { display: block; color: var(--yazi2); font-size: 12px; }
+.hata { border-left: 3px solid var(--enkaz); padding: 10px 12px; background: var(--panel); border-radius: 6px; }
+.harita-kart canvas { cursor: crosshair; }
+.canli-alt { display: grid; gap: 12px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
+.canli-alt canvas { display: block; width: 100%; height: 240px; }
+.secili-satir { display: grid; grid-template-columns: 14px 1fr; gap: 2px 8px; padding: 6px 0; border-bottom: 1px dashed var(--cizgi); font-size: 13px; }
+.secili-satir i { width: 10px; height: 10px; border-radius: 2px; margin-top: 4px; }
+.secili-satir small { color: var(--yazi2); }
+.fark-ozet { font-size: 13px; color: var(--yazi); }
+@media (max-width: 1100px) { .canli-alt { grid-template-columns: 1fr; } }
+.ipucu { position: fixed; pointer-events: none; background: #0b1016; border: 1px solid var(--cizgi); border-radius: 6px; padding: 6px 8px; font: 12.5px var(--govde); color: var(--yazi); z-index: 10; display: none; }
+
+@media (max-width: 900px) {
+  .uygulama { grid-template-columns: 1fr; background: none; }
+  aside { order: 2; position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--cizgi); }
+}
+@media (max-width: 560px) {
+  .haritalar { grid-template-columns: 1fr; }
+  .olcek { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  header, main { padding-left: 16px; padding-right: 16px; }
+  .saat { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .cubuk span { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>AfetMesaj Simülatörü</h1>
+  <p>İnternetsiz telefon ağında afet mesajlarının telefondan telefona yayılması · 4 senaryo karşılaştırması</p>
+</header>
+
+<div class="uygulama">
+<aside aria-label="Simülasyon ayarları">
+  <fieldset>
+    <legend>Hazır ayarlar</legend>
+    <div class="cipler" id="hazirlar">
+      <button type="button" class="cip" data-hazir="varsayilan">Python varsayılanı</button>
+      <button type="button" class="cip" data-hazir="olculen">Ölçülen telefon hızı</button>
+      <button type="button" class="cip" data-hazir="dusuk">Düşük hız (25 B/sn)</button>
+      <button type="button" class="cip" data-hazir="kalabalik">Kalabalık mahalle</button>
+      <button type="button" class="cip" data-hazir="seyrek">Seyrek nüfus</button>
+      <button type="button" class="cip" data-hazir="eski">Eski model</button>
+    </div>
+    <p class="not" id="boyutNotu" aria-live="polite"></p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Alan ve süre</legend>
+    <div class="alan"><label for="alan">Alan kenarı<small>metre, kare alan</small></label><input type="number" id="alan" min="300" max="10000" step="100"></div>
+    <div class="alan"><label for="sureDk">Süre<small>dakika</small></label><input type="number" id="sureDk" min="5" max="600" step="5"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Kişiler</legend>
+    <div class="alan"><label for="nAfetzede">Afetzede<small>sabit durur, mesaj gönderir</small></label><input type="number" id="nAfetzede" min="1" max="2000" step="1"></div>
+    <div class="alan"><label for="nYaya">Yaya<small>dolaşır, mesaj taşır</small></label><input type="number" id="nYaya" min="0" max="3000" step="1"></div>
+    <p class="not">5 kurtarma ekibi toplanma alanlarında bekler.</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Bağlantı</legend>
+    <div class="alan"><label for="menzil">Menzil<small>metre</small></label><input type="number" id="menzil" min="5" max="500" step="1"></div>
+    <div class="alan"><label for="kurulum">Kurulum süresi<small>saniye</small></label><input type="number" id="kurulum" min="0" max="120" step="0.1"></div>
+    <div class="alan"><label for="hiz">Aktarım hızı<small>bayt/sn, telefonun toplam kapasitesi (iki yön)</small></label><input type="number" id="hiz" min="5" max="1000000" step="1"></div>
+    <div class="alan"><label for="ekBayt">Paket ek yükü<small>bayt</small></label><input type="number" id="ekBayt" min="0" max="500" step="1"></div>
+    <div class="alan"><label for="maksHop">En fazla sıçrama</label><input type="number" id="maksHop" min="1" max="50" step="1"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Model</legend>
+    <div class="alan"><label for="ekSureDk">Ek süre<small>mesaj üretimi bittikten sonra, dakika</small></label><input type="number" id="ekSureDk" min="0" max="240" step="5"></div>
+    <div class="alan"><label for="maksBaglanti">Bağlantı sınırı<small>telefon başına aynı anda, 0 = sınırsız</small></label><input type="number" id="maksBaglanti" min="0" max="50" step="1"></div>
+    <label class="secim"><input type="checkbox" id="bostaKapat"><span>Aktarım bitince bağlantıyı kapat<small>yeri boşalır; yeni mesaj olunca yeniden kurulur (sınır varken)</small></span></label>
+    <label class="secim"><input type="checkbox" id="paylasimliBant"><span>Hız bağlantılar arasında paylaşılsın<small>kapalıysa her telefon çifti ayrı ayrı tam hız alır (eski model)</small></span></label>
+    <div class="alan"><label for="zamanSiniriDk">Zaman sınırı<small>“zamanında ulaştı” ölçütü, dakika</small></label><input type="number" id="zamanSiniriDk" min="1" max="600" step="1"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Hareket ve mesajlar</legend>
+    <div class="alan"><label for="yayaHizMin">Yürüme hızı, en az<small>m/sn</small></label><input type="number" id="yayaHizMin" min="0.1" max="5" step="0.1"></div>
+    <div class="alan"><label for="yayaHizMax">Yürüme hızı, en çok<small>m/sn</small></label><input type="number" id="yayaHizMax" min="0.1" max="5" step="0.1"></div>
+    <div class="alan"><label for="beklemeMaks">Hedefte bekleme<small>en çok, saniye</small></label><input type="number" id="beklemeMaks" min="0" max="1800" step="10"></div>
+    <div class="alan"><label for="toplanmaYuzde">Toplanma alanına gitme<small>% olasılık</small></label><input type="number" id="toplanmaYuzde" min="0" max="100" step="5"></div>
+    <div class="alan"><label for="afetzedeAralikDk">Afetzede mesaj aralığı<small>ortalama, dakika</small></label><input type="number" id="afetzedeAralikDk" min="1" max="600" step="1"></div>
+    <div class="alan"><label for="yayaAralikDk">Yaya mesaj aralığı<small>ortalama, dakika</small></label><input type="number" id="yayaAralikDk" min="1" max="1200" step="1"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Deney</legend>
+    <div class="alan"><label for="tekrar">Tekrar sayısı<small>senaryo başına</small></label><input type="number" id="tekrar" min="1" max="200" step="1"></div>
+    <div class="alan"><label for="tohum">Başlangıç tohumu<small>aynı tohum = aynı deprem günü</small></label><input type="number" id="tohum" min="1" max="100000" step="1"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Telefon ölçümleri</legend>
+    <p class="not">Uygulamanın “Ölçümleri paylaş” ile verdiği CSV dosyalarını seç. Kurulum süresi ve aktarım hızı bunlardan hesaplanır.</p>
+    <input type="file" id="csvSec" accept=".csv,text/csv" multiple aria-label="Ölçüm CSV dosyaları">
+    <button type="button" class="dugme" id="ornekYukle">Örnek deneme verisini yükle</button>
+    <div class="kutu" id="olcumSonuc" aria-live="polite">Henüz ölçüm yüklenmedi.</div>
+    <button type="button" class="dugme" id="olcumUygula" disabled>Ölçümleri ayarlara uygula</button>
+  </fieldset>
+
+  <button type="button" class="dugme ana" id="uygula">Ayarları uygula ve haritayı yeniden başlat</button>
+</aside>
+
+<main>
+  <div class="sekmeler" role="tablist" aria-label="Görünümler">
+    <button class="sekme" role="tab" id="sekme-canli" aria-controls="canli" aria-selected="true">Canlı harita</button>
+    <button class="sekme" role="tab" id="sekme-toplu" aria-controls="toplu" aria-selected="false">Toplu deney</button>
+    <button class="sekme" role="tab" id="sekme-tarama" aria-controls="tarama" aria-selected="false">Hız taraması</button>
+  </div>
+
+  <!-- ====================== CANLI HARİTA ====================== -->
+  <section class="sayfa" id="canli" role="tabpanel" aria-labelledby="sekme-canli">
+    <div class="arac">
+      <div class="cipler" role="group" aria-label="Görünüm">
+        <button type="button" class="cip" id="modDort" aria-pressed="true">Dört senaryo yan yana</button>
+        <button type="button" class="cip" id="modTek" aria-pressed="false">Tek senaryo</button>
+      </div>
+      <label for="tekSenaryo" id="tekSenaryoEt" hidden>Senaryo</label>
+      <select id="tekSenaryo" hidden style="width:auto">
+        <option value="A">A: Ham metin</option><option value="B">B: gzip</option>
+        <option value="C">C: Anlamsal</option><option value="D" selected>D: Anlamsal + öncelik</option>
+      </select>
+      <button type="button" class="dugme ana" id="oynat">Duraklat</button>
+      <button type="button" class="dugme" id="bastan">Baştan başlat</button>
+      <label for="hizKaydir">Oynatma hızı</label>
+      <input type="range" id="hizKaydir" min="1" max="120" value="20">
+      <span id="hizEt" class="not"></span>
+      <label class="secim"><input type="checkbox" id="farkVurgu" checked><span>Farkları vurgula</span></label>
+      <div class="saat" id="saat">00:00 <small>/ 02:00</small></div>
+    </div>
+    <div class="haritalar" id="haritalar"></div>
+    <div class="canli-alt">
+      <div class="kart">
+        <h2>Kurtarma ekibine ulaşan kritik mesajlar</h2>
+        <p class="not">Dört senaryo aynı afet gününü yaşar: aynı kişiler aynı yollarda yürür, aynı anda aynı mesajları yazar. Çizgiler arasındaki fark yalnızca mesaj biçiminden ve öncelikten gelir. Kesikli gri çizgi: o ana kadar yazılmış kritik mesaj sayısı.</p>
+        <div class="lejant" id="grafikLejant"></div>
+        <canvas id="canliGrafik" role="img" aria-label="Zamana göre kurtarma ekibine ulaşan kritik mesaj sayısı, dört senaryo"></canvas>
+        <div class="fark-ozet" id="farkOzet" aria-live="polite"></div>
+      </div>
+      <div class="kart">
+        <h2>Seçili afetzede</h2>
+        <div id="seciliBilgi"><p class="not">Haritada bir afetzedeye (◆) tıkla. Kritik mesajlarının dört senaryoda izlediği yol beyaz çizgiyle çizilir; henüz ulaşmamış mesajları taşıyan telefonlar beyaz halkayla gösterilir. Tekrar tıklayınca seçim kalkar.</p></div>
+      </div>
+    </div>
+    <div class="lejant" aria-label="Harita açıklaması">
+      <span><i style="background:var(--enkaz)"></i>Enkaz altı</span>
+      <span><i style="background:var(--yarali)"></i>Yaralı</span>
+      <span><i style="background:var(--ihtiyac)"></i>İhtiyaç</span>
+      <span><i style="background:var(--guvende)"></i>Güvende</span>
+      <span><i style="background:var(--bos)"></i>Bekleyen mesajı yok</span>
+      <span>(yayanın taşıdığı, kurtarmaya henüz ulaşmamış en acil mesaj)</span>
+      <span><b style="color:var(--enkaz)">◆</b> Çağrısı bekleyen afetzede</span>
+      <span><b style="color:var(--guvende)">◇</b> Çağrısı ulaşan afetzede</span>
+      <span><i class="kare" style="background:#ffffff"></i>Kurtarma ekibi (halka: menzil)</span>
+      <span>— bağlantı · - - kuruluyor · parlayan çizgi: mesaj geçişi</span>
+      <span><b style="color:var(--vurgu)">◯</b> Senaryolara göre farklı sonuçlanan afetzede</span>
+    </div>
+  </section>
+
+  <!-- ====================== TOPLU DENEY ====================== -->
+  <section class="sayfa" id="toplu" role="tabpanel" aria-labelledby="sekme-toplu" hidden>
+    <div class="kart">
+      <h2>Dört senaryoyu tekrar tekrar çalıştır</h2>
+      <p class="not" id="topluAciklama"></p>
+      <div class="arac">
+        <button type="button" class="dugme ana" id="topluBasla">Deneyi başlat</button>
+        <button type="button" class="dugme" id="topluDur" disabled>Durdur</button>
+        <span class="not" id="topluDurum"></span>
+      </div>
+      <div class="cubuk" aria-hidden="true"><span id="topluCubuk"></span></div>
+    </div>
+    <div id="topluSonuc"></div>
+  </section>
+
+  <!-- ====================== HIZ TARAMASI ====================== -->
+  <section class="sayfa" id="tarama" role="tabpanel" aria-labelledby="sekme-tarama" hidden>
+    <div class="kart">
+      <h2>Aktarım hızı düştükçe senaryolar nasıl ayrışıyor?</h2>
+      <p class="not">Diğer ayarlar soldaki gibi kalır, sadece aktarım hızı değişir. Python'daki Hücre 8'in karşılığıdır.</p>
+      <div class="arac">
+        <label for="taramaHizlar">Hızlar (bayt/sn)</label>
+        <input type="text" id="taramaHizlar" value="25, 50, 100, 200, 400, 1000" style="width:220px">
+        <label for="taramaTekrar">Her nokta için tekrar</label>
+        <input type="number" id="taramaTekrar" value="5" min="1" max="100" style="width:80px">
+      </div>
+      <div class="arac">
+        <button type="button" class="dugme ana" id="taramaBasla">Taramayı başlat</button>
+        <button type="button" class="dugme" id="taramaDur" disabled>Durdur</button>
+        <span class="not" id="taramaDurum"></span>
+      </div>
+      <div class="cubuk" aria-hidden="true"><span id="taramaCubuk"></span></div>
+    </div>
+    <div id="taramaSonuc"></div>
+  </section>
+</main>
+</div>
+<div class="ipucu" id="ipucu" role="tooltip"></div>
+
+<script id="cekirdek">
+// ============================================================================
+// AfetMesaj simülasyon çekirdeği (Python'daki Hücre 1-4'ün JavaScript karşılığı)
+// Aynı mantık: rastgele hedef hareketi, menzil + kurulum süresi + hız sınırlı
+// bağlantılar, taşı-ilet, 4 senaryo (A ham, B gzip, C anlamsal, D anlamsal+öncelik).
+// Python'daki güncel model: mesaj üretiminden sonra ek süre, telefon kapasitesinin
+// bağlantılar arasında paylaşılması, eşzamanlı bağlantı sınırı, boşta kalan
+// bağlantının kapanması ve "zaman sınırı içinde ulaşma" ölçütü.
+// ============================================================================
+const GUVENDE = 1, IHTIYAC = 2, YARALI = 3, ENKAZ = 4;
+const DURUM_ADI = { 1: "Güvende", 2: "İhtiyaç", 3: "Yaralı", 4: "Enkaz altı" };
+const kritikMi = d => d === ENKAZ || d === YARALI;
+
+const SENARYOLAR = {
+  A: { ad: "A: Ham metin", bicim: "ham", oncelikli: false },
+  B: { ad: "B: gzip", bicim: "gzip", oncelikli: false },
+  C: { ad: "C: Anlamsal", bicim: "anlamsal", oncelikli: false },
+  D: { ad: "D: Anlamsal + öncelik", bicim: "anlamsal", oncelikli: true },
+};
+
+// Toplanma alanları, alan kenarına oranla (Python'daki 400/1600/1000 m konumları, 2 km için)
+const TOPLANMA_ORAN = [[0.2, 0.2], [0.8, 0.2], [0.5, 0.5], [0.2, 0.8], [0.8, 0.8]];
+
+// ---------------------------------------------------------------- rastgele sayı
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+class Zar {
+  constructor(tohum) { this.r = mulberry32((tohum * 2654435761) >>> 0); }
+  random() { return this.r(); }
+  uniform(a, b) { return a + (b - a) * this.r(); }
+  int(a, b) { return a + Math.floor(this.r() * (b - a)); }      // [a, b)
+  exp(ort) { return -Math.log(1 - this.r()) * ort; }
+  normal(m, s) { const u = 1 - this.r(), v = this.r(); return m + s * Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  sec(dizi) { return dizi[Math.floor(this.r() * dizi.length)]; }
+  secOlasilik(dizi, p) { let x = this.r(), c = 0; for (let i = 0; i < dizi.length; i++) { c += p[i]; if (x < c) return dizi[i]; } return dizi[dizi.length - 1]; }
+}
+
+// ---------------------------------------------------------------- mesajlar
+const SABLONLAR = {
+  4: ["Acil! {kim} enkaz altında kaldı, {kat}. katta, sesi geliyor. Konum: {konum}. Lütfen yardım edin, bu mesajı yayın.",
+      "Yardım edin! Bina çöktü, {sayi} kişi enkaz altında. {kim} seslerimize cevap veriyor. Konum: {konum}. Ekip gönderin."],
+  3: ["{sayi} yaralımız var, {kim} ağır yaralı, kanaması durmuyor. Ambulans ve doktor lazım. Konum: {konum}.",
+      "Acil sağlık ekibi lazım! {kim} bacağı kırık, yürüyemiyor. Yanımızda {sayi} kişi daha var. Konum: {konum}."],
+  2: ["{sayi} kişiyiz, {ihtiyac} lazım. Aramızda çocuklar ve yaşlılar var. Konum: {konum}. Yardımcı olabilecek var mı?",
+      "Acil {ihtiyac} ihtiyacımız var. Sokakta bekliyoruz, {sayi} kişiyiz, hava çok soğuk. Konum: {konum}."],
+  1: ["Ben ve ailem güvendeyiz, {sayi} kişiyiz, toplanma alanındayız. Konum: {konum}. Merak etmeyin, lütfen haber verin.",
+      "Herkese duyurulur: {kim} ve ben iyiyiz, yaralı yok. {sayi} kişi birlikteyiz. Konum: {konum}."],
+};
+const NOT_SABLONLARI = {
+  4: ["{kim} {kat}. katta, sesi geliyor", "{sayi} kişi enkazda, ses var"],
+  3: ["{kim} ağır yaralı, kanama var", "{kim} bacak kırık, yürüyemiyor"],
+  2: ["{ihtiyac} lazım, çocuk ve yaşlı var", "{ihtiyac} lazım, sokaktayız"],
+  1: ["Ailece güvendeyiz", "{kim} ve ben iyiyiz"],
+};
+const KIMLER = ["Annem", "Babam", "Kardeşim", "Komşumuz", "Dedem", "Ablam"];
+const IHTIYACLAR = ["su ve battaniye", "çadır", "bebek maması", "ilaç", "ekmek ve su"];
+const KODLAYICI = new TextEncoder();
+const doldur = (s, a) => s.replace(/\{(\w+)\}/g, (_, k) => a[k]);
+
+function gzipBoyutu(bayt) {
+  return fflate.gzipSync(bayt, { level: 9, mtime: 0 }).length;   // Python: gzip.compress(..., mtime=0)
+}
+
+function mesajBoyutlari(durum, zar) {
+  const a = {
+    kim: zar.sec(KIMLER), kat: zar.int(1, 8), sayi: zar.int(1, 9), ihtiyac: zar.sec(IHTIYACLAR),
+    konum: `${(37 + zar.random()).toFixed(5)}, ${(36 + zar.random()).toFixed(5)}`,
+  };
+  const metin = doldur(zar.sec(SABLONLAR[durum]), a);
+  const not = doldur(zar.sec(NOT_SABLONLARI[durum]), a);
+  const b = KODLAYICI.encode(metin);
+  return { ham: b.length, gzip: gzipBoyutu(b), anlamsal: 20 + Math.min(60, KODLAYICI.encode(not).length) };
+}
+
+function mesajlariOlustur(P, zar) {
+  const m = [];
+  const SURE = P.sureDk * 60;
+  const kisiler = [];
+  for (let i = 0; i < P.nAfetzede; i++) kisiler.push([i, P.afetzedeAralikDk * 60, [ENKAZ, YARALI, IHTIYAC, GUVENDE], [0.3, 0.3, 0.25, 0.15]]);
+  for (let i = P.nAfetzede; i < P.nAfetzede + P.nYaya; i++) kisiler.push([i, P.yayaAralikDk * 60, [IHTIYAC, GUVENDE], [0.4, 0.6]]);
+  for (const [kaynak, aralik, turler, p] of kisiler) {
+    let t = zar.exp(aralik);
+    while (t < SURE) {
+      const d = zar.secOlasilik(turler, p);
+      m.push({ t: Math.floor(t), k: kaynak, d, ...mesajBoyutlari(d, zar) });
+      t += zar.exp(aralik);
+    }
+  }
+  m.sort((x, y) => x.t - y.t || x.k - y.k || x.d - y.d);
+  return m;
+}
+
+// ---------------------------------------------------------------- hareket
+class Hareket {
+  constructor(P, zar) {
+    this.P = P; this.zar = zar;
+    const na = P.nAfetzede, ny = P.nYaya;
+    this.na = na; this.ny = ny; this.n = na + ny + TOPLANMA_ORAN.length;
+    this.x = new Float64Array(this.n); this.y = new Float64Array(this.n);
+    for (let i = 0; i < na + ny; i++) { this.x[i] = zar.uniform(0, P.alan); this.y[i] = zar.uniform(0, P.alan); }
+    this.T = TOPLANMA_ORAN.map(([a, b]) => [a * P.alan, b * P.alan]);
+    this.T.forEach(([tx, ty], k) => { this.x[na + ny + k] = tx; this.y[na + ny + k] = ty; });
+    this.hx = new Float64Array(ny); this.hy = new Float64Array(ny);
+    this.hiz = new Float64Array(ny); this.bekle = new Float64Array(ny);
+    for (let j = 0; j < ny; j++) this.yeniHedef(j);
+    for (let j = 0; j < ny; j++) this.hiz[j] = zar.uniform(P.yayaHizMin, P.yayaHizMax);
+  }
+  kurtarmaMi(i) { return i >= this.na + this.ny; }
+  rol(i) { return i < this.na ? "afetzede" : (i < this.na + this.ny ? "yaya" : "kurtarma"); }
+  yeniHedef(j) {
+    const z = this.zar, P = this.P;
+    if (z.random() < P.toplanmaOlasilik) {
+      const [tx, ty] = this.T[z.int(0, this.T.length)];
+      this.hx[j] = tx + z.normal(0, 15); this.hy[j] = ty + z.normal(0, 15);
+    } else { this.hx[j] = z.uniform(0, P.alan); this.hy[j] = z.uniform(0, P.alan); }
+  }
+  adim() {
+    const na = this.na;
+    for (let j = 0; j < this.ny; j++) {
+      if (this.bekle[j] > 0) { this.bekle[j] -= 1; continue; }
+      const i = na + j, dx = this.hx[j] - this.x[i], dy = this.hy[j] - this.y[i];
+      const d = Math.hypot(dx, dy);
+      if (d <= this.hiz[j]) {
+        this.x[i] = this.hx[j]; this.y[i] = this.hy[j];
+        this.yeniHedef(j);
+        this.bekle[j] = this.zar.uniform(0, this.P.beklemeMaks);
+      } else { this.x[i] += dx / d * this.hiz[j]; this.y[i] += dy / d * this.hiz[j]; }
+    }
+  }
+  yakinCiftler(cikti) {
+    // Menzildeki çiftleri (anahtar = i * n + j, i < j) `cikti` dizisine yazar.
+    // Alan, kenarı menzil kadar olan karelere bölünür; her telefon yalnızca komşu karelere bakar.
+    const R = this.P.menzil, R2 = R * R, n = this.n, x = this.x, y = this.y;
+    if (!this.izg) {
+      const G = Math.ceil(this.P.alan / R) + 3;
+      this.izg = { G, hucre: new Int32Array(n), bas: new Int32Array(G * G + 1), yaz: new Int32Array(G * G), sira: new Int32Array(n) };
+    }
+    const { G, hucre, bas, yaz, sira } = this.izg;
+    const hc = v => { let c = Math.floor(v / R) + 1; return c < 0 ? 0 : (c >= G ? G - 1 : c); };
+    bas.fill(0);
+    for (let i = 0; i < n; i++) { const h = hc(x[i]) * G + hc(y[i]); hucre[i] = h; bas[h + 1]++; }
+    for (let h = 0; h < G * G; h++) bas[h + 1] += bas[h];       // her hücrenin listedeki başlangıcı
+    yaz.set(bas.subarray(0, G * G));
+    for (let i = 0; i < n; i++) sira[yaz[hucre[i]]++] = i;
+    cikti.length = 0;
+    for (let i = 0; i < n; i++) {
+      const cx = (hucre[i] / G) | 0, cy = hucre[i] % G;
+      for (let ox = -1; ox <= 1; ox++) {
+        const ax = cx + ox; if (ax < 0 || ax >= G) continue;
+        for (let oy = -1; oy <= 1; oy++) {
+          const ay = cy + oy; if (ay < 0 || ay >= G) continue;
+          const h = ax * G + ay;
+          for (let q = bas[h]; q < bas[h + 1]; q++) {
+            const j = sira[q];
+            if (j <= i) continue;
+            const dx = x[i] - x[j], dy = y[i] - y[j];
+            if (dx * dx + dy * dy <= R2) cikti.push(i * n + j);
+          }
+        }
+      }
+    }
+    return cikti;
+  }
+}
+
+// ---------------------------------------------------------------- simülasyon
+// Her telefon × her mesaj için 2 bayt tutulur (telefonda var mı + kaç sıçramada geldi).
+// Bu sınırın üstündeki ayarlar tarayıcıyı zorlar; simülasyon başlamadan reddedilir.
+const MAKS_HUCRE = 25e6;
+function tahminiBoyut(P) {
+  const sure = P.sureDk * 60;
+  const mesaj = P.nAfetzede * sure / (P.afetzedeAralikDk * 60) + P.nYaya * sure / (P.yayaAralikDk * 60);
+  const telefon = P.nAfetzede + P.nYaya + TOPLANMA_ORAN.length;
+  return { mesaj, telefon, hucre: mesaj * telefon };
+}
+function boyutKontrol(P) {
+  const b = tahminiBoyut(P);
+  if (b.hucre > MAKS_HUCRE * 0.8) throw new Error(
+    `Bu ayarlar tarayıcı için çok büyük: yaklaşık ${Math.round(b.mesaj).toLocaleString("tr-TR")} mesaj × ` +
+    `${b.telefon.toLocaleString("tr-TR")} telefon. Kişi sayısını ya da süreyi azalt, veya mesaj aralıklarını uzat.`);
+}
+
+class Sim {
+  // M verilirse mesajlar yeniden üretilmez (aynı tohumlu dört senaryo aynı mesaj listesini paylaşır).
+  constructor(P, senaryoKodu, tohum, M) {
+    const S = SENARYOLAR[senaryoKodu];
+    this.P = P; this.kod = senaryoKodu; this.oncelikli = S.oncelikli;
+    this.URETIM = Math.round(P.sureDk * 60);                    // mesajlar bu süre içinde üretilir
+    this.SURE = this.URETIM + Math.round(P.ekSureDk * 60);      // sonra ek süre boyunca yalnızca taşınır
+    this.H = new Hareket(P, new Zar(tohum));
+    this.M = M || mesajlariOlustur(P, new Zar(tohum + 1000000));
+    const n = this.H.n, Mn = this.M.length;
+    if (n * Mn > MAKS_HUCRE) throw new Error(`Bu ayarlar tarayıcı için çok büyük (${Mn} mesaj × ${n} telefon).`);
+    this.boyut = Float64Array.from(this.M, m => m[S.bicim] + P.ekBayt);
+    this.D = Int8Array.from(this.M, m => m.d);
+    this.Mn = Mn;
+    this.var = new Uint8Array(n * Mn);        // [telefon * Mn + mesaj]: telefonda bu mesaj var mı?
+    this.hop = new Uint8Array(n * Mn);        // kaç sıçramada geldi
+    this.liste = Array.from({ length: n }, () => []);   // telefonun taşıdığı mesajlar, geliş sırasıyla
+    this.surum = new Int32Array(n);           // depo her değiştiğinde artar
+    this.ulasma = new Map();                  // mesaj -> kurtarma ekibine ulaştığı an
+    this.bag = new Map();                     // anahtar (i * n + j) -> bağlantı bilgisi
+    this.bagSayisi = new Int32Array(n);       // telefonun şu anki bağlantı sayısı (kurulanlar dahil)
+    this.aktif = new Int32Array(n);           // telefonun veri aktaran bağlantı sayısı
+    this.kapanan = new Map();                 // boşta kaldığı için kapanan çift -> o andaki sürümler
+    this.sinir = P.maksBaglanti > 0 ? P.maksBaglanti : Infinity;
+    this.bostaKapat = P.maksBaglanti > 0 && P.bostaKapat;
+    this.zamanSiniri = P.zamanSiniriDk * 60;
+    this.k = 0; this.t = 0;
+    this.kritikOlusan = 0; this.kritikUlasan = 0; this.kritikZamaninda = 0;
+    this.kayit = false;                       // canlı gösterim için ek kayıtlar tutulsun mu?
+    this.olaylar = [];                        // son aktarımlar: [veren, alan, durum, an]
+    this.iz = null;                           // kritik mesajların yolu: (alan * Mn + m) -> [veren, an, vx, vy, ax, ay]
+    this.seri = [];                           // her dakika: [an, kritik oluşan, kritik ulaşan]
+    this.tampon = { yakin: [], yeni: [], hazir: [] };
+  }
+  kayitAc() { this.kayit = true; this.iz = new Map(); }
+  bitti() { return this.t >= this.SURE; }
+  step() {
+    if (this.t >= this.SURE) return false;
+    const t = this.t, n = this.H.n, P = this.P, tm = this.tampon;
+    // 1) yeni mesajlar sahibinin deposuna girer
+    while (this.k < this.M.length && this.M[this.k].t <= t) {
+      const m = this.k;
+      this.ekle(this.M[m].k, m, 0);
+      if (kritikMi(this.D[m])) this.kritikOlusan++;
+      this.k++;
+    }
+    // 2) hareket ve karşılaşmalar
+    this.H.adim();
+    const yakin = this.H.yakinCiftler(tm.yakin), yeni = tm.yeni;
+    yeni.length = 0;
+    for (const key of yakin) { const b = this.bag.get(key); if (b) b.gor = t; else yeni.push(key); }
+    for (const [key, b] of this.bag) if (b.gor !== t) this.kapat(key);    // uzaklaştılar: bağlantı koptu
+    for (const key of yeni) {
+      const a = Math.floor(key / n), c = key % n;
+      if (this.bagSayisi[a] >= this.sinir || this.bagSayisi[c] >= this.sinir) continue;   // yer yok
+      const kp = this.kapanan.get(key);
+      if (kp && kp[0] === this.surum[a] && kp[1] === this.surum[c]) continue;           // yeni bir şey yok
+      this.bag.set(key, { bas: t, gor: t, suren: new Map(), bos: new Map() });
+      this.bagSayisi[a]++; this.bagSayisi[c]++;
+    }
+    // 3) kurulumu bitmiş bağlantılarda aktarım
+    const hazir = tm.hazir;
+    hazir.length = 0;
+    for (const [key, b] of this.bag) if (t - b.bas >= P.kurulum) hazir.push(key);
+    const akt = this.aktif;
+    if (P.paylasimliBant) {
+      akt.fill(0);
+      for (const key of hazir) { akt[Math.floor(key / n)]++; akt[key % n]++; }
+    }
+    for (const key of hazir) {
+      const a = Math.floor(key / n), c = key % n, b = this.bag.get(key);
+      if (P.paylasimliBant) {
+        // İki telefonun kapasitesi bağlantıları arasında bölünür; bağlantı yavaş olanın payını alır.
+        const kap = P.hiz / Math.max(akt[a], akt[c]);
+        let kalan = this.aktar(a, c, b, kap / 2, t);
+        kalan = this.aktar(c, a, b, kap / 2 + kalan, t);        // a'nın kullanmadığını c kullanır
+        if (kalan > 0) this.aktar(a, c, b, kalan, t);           // c'nin kullanmadığını a kullanır
+      } else {
+        this.aktar(a, c, b, P.hiz / 2, t);
+        this.aktar(c, a, b, P.hiz / 2, t);
+      }
+      if (this.bostaKapat && this.yonBitti(b, a, c) && this.yonBitti(b, c, a)) {
+        this.kapanan.set(key, [this.surum[a], this.surum[c]]);   // aktarılacak şey kalmadı: yeri boşalt
+        this.kapat(key);
+      }
+    }
+    if (this.kayit && t % 60 === 0) this.seri.push([t, this.kritikOlusan, this.kritikUlasan]);
+    this.t++;
+    if (this.kayit && this.t === this.SURE) this.seri.push([this.t, this.kritikOlusan, this.kritikUlasan]);
+    return true;
+  }
+  kapat(key) {
+    const n = this.H.n;
+    this.bag.delete(key);
+    this.bagSayisi[Math.floor(key / n)]--; this.bagSayisi[key % n]--;
+  }
+  ekle(p, m, hop) {
+    const i = p * this.Mn + m;
+    this.var[i] = 1; this.hop[i] = hop;
+    this.liste[p].push(m); this.surum[p]++;
+  }
+  yonBitti(b, gon, al) {   // gon -> al yönünde aktarılacak bir şey kalmadı mı?
+    if (this.H.kurtarmaMi(gon)) return true;   // kurtarma ekibi mesaj toplar, dağıtmaz
+    const bos = b.bos.get(gon);
+    return !!bos && bos[0] === this.surum[gon] && bos[1] === this.surum[al];
+  }
+  // gon -> al yönünde en fazla `butce` bayt aktarır, harcanmayan bütçeyi döndürür.
+  aktar(gon, al, b, butce, t) {
+    if (this.yonBitti(b, gon, al)) return butce;
+    const Mn = this.Mn, og = gon * Mn, oa = al * Mn, V = this.var, HP = this.hop, maks = this.P.maksHop;
+    let suren = b.suren.get(gon) || null;     // yarım kalmış paket: [mesaj, kalan bayt]
+    if (suren && V[oa + suren[0]]) suren = null;
+    let aday = null, ai = 0;
+    while (butce > 0) {
+      if (!suren) {
+        if (!aday) {
+          // liste geliş sırasında olduğu için sıralama yalnızca öncelik için gerekir (sort kararlıdır)
+          const L = this.liste[gon];
+          aday = [];
+          for (let q = 0; q < L.length; q++) { const m = L[q]; if (!V[oa + m] && HP[og + m] < maks) aday.push(m); }
+          if (this.oncelikli) { const D = this.D; aday.sort((x, y) => D[y] - D[x]); }
+        }
+        while (ai < aday.length && V[oa + aday[ai]]) ai++;
+        if (ai >= aday.length) { b.bos.set(gon, [this.surum[gon], this.surum[al]]); break; }
+        const m = aday[ai++];
+        suren = [m, this.boyut[m]];
+      }
+      const h = Math.min(butce, suren[1]);
+      suren[1] -= h; butce -= h;
+      if (suren[1] <= 0) {                     // paket tamamen geçti
+        const m = suren[0], H = this.H;
+        this.ekle(al, m, HP[og + m] + 1);
+        if (this.iz && kritikMi(this.D[m])) this.iz.set(oa + m, [gon, t, H.x[gon], H.y[gon], H.x[al], H.y[al]]);
+        if (H.kurtarmaMi(al) && !this.ulasma.has(m)) {
+          this.ulasma.set(m, t);
+          if (kritikMi(this.D[m])) {
+            this.kritikUlasan++;
+            if (t - this.M[m].t <= this.zamanSiniri) this.kritikZamaninda++;
+          }
+        }
+        if (this.kayit) this.olaylar.push([gon, al, this.D[m], t]);
+        suren = null;
+      }
+    }
+    b.suren.set(gon, suren);
+    return butce;
+  }
+  // Kurtarma ekibine ulaşmış kritik mesajın telefon zinciri (ilk alan kurtarma ekibinden geriye doğru)
+  mesajYolu(m) {
+    if (!this.iz || !this.ulasma.has(m)) return null;
+    const Mn = this.Mn, H = this.H;
+    let alan = -1, enErken = Infinity;
+    for (let r = H.na + H.ny; r < H.n; r++) { const e = this.iz.get(r * Mn + m); if (e && e[1] < enErken) { enErken = e[1]; alan = r; } }
+    if (alan < 0) return null;
+    const zincir = [];
+    for (let e = this.iz.get(alan * Mn + m); e; e = this.iz.get(e[0] * Mn + m)) { zincir.push(e); if (zincir.length > 60) break; }
+    return zincir.reverse();
+  }
+  tasiyanlar(m) {   // mesajı şu an taşıyan telefonlar (kurtarma ekipleri hariç)
+    const s = [], Mn = this.Mn, H = this.H;
+    for (let p = 0; p < H.na + H.ny; p++) if (this.var[p * Mn + m]) s.push(p);
+    return s;
+  }
+  calistir() { while (this.step()); return this.sonuc(); }
+  sonuc() {
+    let krit = 0, kritUl = 0, zamaninda = 0; const gec = [];
+    for (let m = 0; m < this.M.length; m++) if (kritikMi(this.D[m])) {
+      krit++;
+      if (this.ulasma.has(m)) {
+        const g = this.ulasma.get(m) - this.M[m].t;
+        kritUl++; gec.push(g / 60);
+        if (g <= this.zamanSiniri) zamaninda++;
+      }
+    }
+    return {
+      mesaj_sayisi: this.M.length,
+      kritik_sayisi: krit,
+      kritik_ulasma: 100 * kritUl / Math.max(1, krit),
+      kritik_zamaninda: 100 * zamaninda / Math.max(1, krit),
+      tum_ulasma: 100 * this.ulasma.size / Math.max(1, this.M.length),
+      kritik_gecikme_dk: gec.length ? medyan(gec) : NaN,
+      ort_paket_bayt: this.boyut.reduce((s, v) => s + v, 0) / Math.max(1, this.boyut.length),
+    };
+  }
+  anlikGecikme() {   // canlı gösterim: şu ana kadar ulaşan kritik mesajların medyan gecikmesi
+    const g = [];
+    for (const [m, t] of this.ulasma) if (kritikMi(this.D[m])) g.push((t - this.M[m].t) / 60);
+    return g.length ? medyan(g) : NaN;
+  }
+}
+
+// ---------------------------------------------------------------- istatistik
+function medyan(a) { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; }
+function ortalama(a) { return a.reduce((s, v) => s + v, 0) / a.length; }
+function stdSapma(a) { if (a.length < 2) return 0; const m = ortalama(a); return Math.sqrt(a.reduce((s, v) => s + (v - m) ** 2, 0) / (a.length - 1)); }
+function siralar(degerler) {   // eşitlerde ortalama sıra; ayrıca eşitlik düzeltmesi için grup boyları
+  const idx = degerler.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0]);
+  const r = new Array(degerler.length), esit = [];
+  for (let i = 0; i < idx.length;) {
+    let j = i; while (j + 1 < idx.length && idx[j + 1][0] === idx[i][0]) j++;
+    const ort = (i + j) / 2 + 1; for (let k = i; k <= j; k++) r[idx[k][1]] = ort;
+    if (j > i) esit.push(j - i + 1); i = j + 1;
+  }
+  return { r, esit };
+}
+function erfc(x) {   // Abramowitz-Stegun 7.1.26
+  const z = Math.abs(x), t = 1 / (1 + 0.3275911 * z);
+  const y = t * (0.254829592 + t * (-0.284496736 + t * (1.421413741 + t * (-1.453152027 + t * 1.061405429)))) * Math.exp(-z * z);
+  return x >= 0 ? y : 2 - y;
+}
+const normalKuyruk = z => 0.5 * erfc(z / Math.SQRT2);
+function kiKareKuyruk(x, sd) {   // serbestlik derecesi 1, 2 veya 3 için kapalı form
+  if (x <= 0) return 1;
+  if (sd === 1) return erfc(Math.sqrt(x / 2));
+  if (sd === 2) return Math.exp(-x / 2);
+  return erfc(Math.sqrt(x / 2)) + Math.sqrt(2 * x / Math.PI) * Math.exp(-x / 2);
+}
+function kruskalWallis(gruplar) {
+  const hepsi = gruplar.flat(), N = hepsi.length;
+  const { r, esit } = siralar(hepsi);
+  let H = 0, o = 0;
+  for (const g of gruplar) { let R = 0; for (let i = 0; i < g.length; i++) R += r[o + i]; H += R * R / g.length; o += g.length; }
+  H = 12 / (N * (N + 1)) * H - 3 * (N + 1);
+  const C = 1 - esit.reduce((s, t) => s + t ** 3 - t, 0) / (N ** 3 - N);
+  if (C <= 0) return { H: 0, p: 1 };
+  H /= C;
+  return { H, p: kiKareKuyruk(H, gruplar.length - 1) };
+}
+function wilcoxon(x, y) {   // eşleştirilmiş, iki yönlü, normal yaklaşım (süreklilik düzeltmeli)
+  const d = x.map((v, i) => y[i] - v).filter(v => Math.abs(v) > 1e-12), n = d.length;
+  if (n === 0) return { n: 0, p: 1 };
+  const { r, esit } = siralar(d.map(Math.abs));
+  let Wp = 0; d.forEach((v, i) => { if (v > 0) Wp += r[i]; });
+  const ort = n * (n + 1) / 4;
+  const vary = n * (n + 1) * (2 * n + 1) / 24 - esit.reduce((s, t) => s + t ** 3 - t, 0) / 48;
+  if (vary <= 0) return { n, p: 1 };
+  const z = (Math.abs(Wp - ort) - 0.5) / Math.sqrt(vary);
+  return { n, z, p: Math.min(1, 2 * normalKuyruk(Math.max(0, z))) };
+}
+
+// ---------------------------------------------------------------- telefon ölçümleri (Python Hücre 7)
+function olcumleriOku(metinler) {
+  const satirlar = [];
+  for (const metin of metinler) {
+    const l = metin.trim().split(/\r?\n/);
+    const bas = l[0].split(",").map(s => s.trim());
+    const ix = k => bas.indexOf(k);
+    if (ix("olay") < 0 || ix("deger") < 0 || ix("zaman") < 0) throw new Error("Bu dosya uygulamanın ölçüm dosyası gibi görünmüyor (olay, karsi_cihaz, deger, birim, zaman sütunları bekleniyordu).");
+    for (const s of l.slice(1)) {
+      const p = s.split(","); if (p.length < bas.length) continue;
+      satirlar.push({ olay: p[ix("olay")], karsi: p[ix("karsi_cihaz")], deger: +p[ix("deger")], zaman: +p[ix("zaman")] });
+    }
+  }
+  const kur = satirlar.filter(s => s.olay === "baglanti_suresi").map(s => s.deger / 1000);
+  const alinan = satirlar.filter(s => s.olay === "alinan_paket").sort((a, b) => a.zaman - b.zaman);
+  const gruplar = new Map();
+  for (const s of alinan) { if (!gruplar.has(s.karsi)) gruplar.set(s.karsi, []); gruplar.get(s.karsi).push(s); }
+  const hizlar = [];
+  for (const g of gruplar.values()) {
+    let seri = [g[0]];
+    const bitir = () => {
+      if (seri.length >= 5) {
+        const sure = (seri[seri.length - 1].zaman - seri[0].zaman) / 1000;
+        if (sure > 0) hizlar.push(seri.slice(1).reduce((a, s) => a + s.deger, 0) / sure);
+      }
+    };
+    for (let i = 1; i < g.length; i++) {
+      if ((g[i].zaman - g[i - 1].zaman) / 1000 > 2) { bitir(); seri = []; }
+      seri.push(g[i]);
+    }
+    bitir();
+  }
+  return {
+    kurulumSayisi: kur.length,
+    kurulum: kur.length ? medyan(kur) : null, kurulumMin: kur.length ? Math.min(...kur) : null, kurulumMaks: kur.length ? Math.max(...kur) : null,
+    seriSayisi: hizlar.length,
+    hizTekYon: hizlar.length ? medyan(hizlar) : null,
+  };
+}
+
+if (typeof module !== "undefined") module.exports = { Sim, Zar, SENARYOLAR, mesajlariOlustur, tahminiBoyut, boyutKontrol, kruskalWallis, wilcoxon, olcumleriOku, ortalama, stdSapma, medyan };
+
+</script>
+<script>
+// ============================================================================
+// Arayüz
+// ============================================================================
+const $ = id => document.getElementById(id);
+const css = getComputedStyle(document.documentElement);
+const RENK = k => css.getPropertyValue(k).trim();
+const DURUM_RENK = { 0: RENK("--bos"), 1: RENK("--guvende"), 2: RENK("--ihtiyac"), 3: RENK("--yarali"), 4: RENK("--enkaz") };
+const SEN_RENK = { A: RENK("--sA"), B: RENK("--sB"), C: RENK("--sC"), D: RENK("--sD") };
+const ORNEK_A = `olay,karsi_cihaz,deger,birim,zaman
+baglanti_suresi,deneme-B,3487,ms,1793530803487
+gonderilen_paket,deneme-B,57,bayt,1793530803571
+gonderilen_paket,deneme-B,39,bayt,1793530803659
+gonderilen_paket,deneme-B,75,bayt,1793530803753
+gonderilen_paket,deneme-B,73,bayt,1793530803851
+gonderilen_paket,deneme-B,40,bayt,1793530803923
+gonderilen_paket,deneme-B,32,bayt,1793530804000
+gonderilen_paket,deneme-B,53,bayt,1793530804048
+gonderilen_paket,deneme-B,68,bayt,1793530804137
+gonderilen_paket,deneme-B,50,bayt,1793530804208
+gonderilen_paket,deneme-B,47,bayt,1793530804301
+gonderilen_paket,deneme-B,71,bayt,1793530804382
+gonderilen_paket,deneme-B,60,bayt,1793530804469
+gonderilen_paket,deneme-B,43,bayt,1793530804563
+gonderilen_paket,deneme-B,66,bayt,1793530804654
+gonderilen_paket,deneme-B,26,bayt,1793530804735
+gonderilen_paket,deneme-B,54,bayt,1793530804831
+gonderilen_paket,deneme-B,50,bayt,1793530804915
+gonderilen_paket,deneme-B,80,bayt,1793530804984
+gonderilen_paket,deneme-B,57,bayt,1793530805080
+gonderilen_paket,deneme-B,50,bayt,1793530805180
+alinan_paket,deneme-B,79,bayt,1793530805279
+alinan_paket,deneme-B,57,bayt,1793530805372
+alinan_paket,deneme-B,61,bayt,1793530805446
+alinan_paket,deneme-B,77,bayt,1793530805509
+alinan_paket,deneme-B,70,bayt,1793530805608
+alinan_paket,deneme-B,55,bayt,1793530805677
+baglanti_suresi,deneme-B,3937,ms,1793530985521
+gonderilen_paket,deneme-B,65,bayt,1793530985590
+gonderilen_paket,deneme-B,70,bayt,1793530985691
+gonderilen_paket,deneme-B,60,bayt,1793530985775
+gonderilen_paket,deneme-B,60,bayt,1793530985861
+gonderilen_paket,deneme-B,76,bayt,1793530985948
+gonderilen_paket,deneme-B,37,bayt,1793530986031
+gonderilen_paket,deneme-B,25,bayt,1793530986097
+gonderilen_paket,deneme-B,66,bayt,1793530986185
+gonderilen_paket,deneme-B,76,bayt,1793530986277
+gonderilen_paket,deneme-B,48,bayt,1793530986356
+gonderilen_paket,deneme-B,69,bayt,1793530986441
+gonderilen_paket,deneme-B,57,bayt,1793530986533
+gonderilen_paket,deneme-B,60,bayt,1793530986599
+gonderilen_paket,deneme-B,45,bayt,1793530986694
+gonderilen_paket,deneme-B,53,bayt,1793530986781
+gonderilen_paket,deneme-B,53,bayt,1793530986847
+gonderilen_paket,deneme-B,78,bayt,1793530986948
+gonderilen_paket,deneme-B,66,bayt,1793530987012
+gonderilen_paket,deneme-B,48,bayt,1793530987087
+gonderilen_paket,deneme-B,72,bayt,1793530987175
+alinan_paket,deneme-B,53,bayt,1793530987244
+alinan_paket,deneme-B,25,bayt,1793530987332
+alinan_paket,deneme-B,64,bayt,1793530987404
+alinan_paket,deneme-B,32,bayt,1793530987503
+alinan_paket,deneme-B,73,bayt,1793530987597
+alinan_paket,deneme-B,67,bayt,1793530987697
+baglanti_suresi,deneme-B,3021,ms,1793531071002
+gonderilen_paket,deneme-B,67,bayt,1793531071079
+gonderilen_paket,deneme-B,69,bayt,1793531071155
+gonderilen_paket,deneme-B,55,bayt,1793531071255
+gonderilen_paket,deneme-B,63,bayt,1793531071342
+gonderilen_paket,deneme-B,30,bayt,1793531071432
+gonderilen_paket,deneme-B,33,bayt,1793531071525
+gonderilen_paket,deneme-B,57,bayt,1793531071608
+gonderilen_paket,deneme-B,76,bayt,1793531071683
+gonderilen_paket,deneme-B,49,bayt,1793531071746
+gonderilen_paket,deneme-B,49,bayt,1793531071812
+gonderilen_paket,deneme-B,78,bayt,1793531071884
+gonderilen_paket,deneme-B,74,bayt,1793531071956
+gonderilen_paket,deneme-B,57,bayt,1793531072036
+gonderilen_paket,deneme-B,68,bayt,1793531072111
+gonderilen_paket,deneme-B,45,bayt,1793531072177
+gonderilen_paket,deneme-B,54,bayt,1793531072283
+gonderilen_paket,deneme-B,34,bayt,1793531072379
+gonderilen_paket,deneme-B,52,bayt,1793531072474
+gonderilen_paket,deneme-B,54,bayt,1793531072575
+gonderilen_paket,deneme-B,68,bayt,1793531072634
+alinan_paket,deneme-B,27,bayt,1793531072723
+alinan_paket,deneme-B,27,bayt,1793531072817
+alinan_paket,deneme-B,53,bayt,1793531072889
+alinan_paket,deneme-B,70,bayt,1793531072950
+alinan_paket,deneme-B,66,bayt,1793531073043
+alinan_paket,deneme-B,75,bayt,1793531073136
+baglanti_suresi,deneme-B,6708,ms,1793531160866
+gonderilen_paket,deneme-B,49,bayt,1793531160955
+gonderilen_paket,deneme-B,59,bayt,1793531161082
+gonderilen_paket,deneme-B,49,bayt,1793531161188
+gonderilen_paket,deneme-B,47,bayt,1793531161286
+gonderilen_paket,deneme-B,54,bayt,1793531161402
+gonderilen_paket,deneme-B,43,bayt,1793531161529
+gonderilen_paket,deneme-B,45,bayt,1793531161642
+gonderilen_paket,deneme-B,53,bayt,1793531161746
+gonderilen_paket,deneme-B,77,bayt,1793531161844
+gonderilen_paket,deneme-B,39,bayt,1793531161938
+gonderilen_paket,deneme-B,54,bayt,1793531162061
+gonderilen_paket,deneme-B,51,bayt,1793531162190
+gonderilen_paket,deneme-B,26,bayt,1793531162302
+gonderilen_paket,deneme-B,47,bayt,1793531162426
+gonderilen_paket,deneme-B,32,bayt,1793531162553
+gonderilen_paket,deneme-B,60,bayt,1793531162693
+gonderilen_paket,deneme-B,61,bayt,1793531162799
+gonderilen_paket,deneme-B,67,bayt,1793531162928
+gonderilen_paket,deneme-B,31,bayt,1793531163064
+gonderilen_paket,deneme-B,31,bayt,1793531163184
+alinan_paket,deneme-B,31,bayt,1793531163327
+alinan_paket,deneme-B,73,bayt,1793531163439
+alinan_paket,deneme-B,66,bayt,1793531163569
+alinan_paket,deneme-B,57,bayt,1793531163679
+alinan_paket,deneme-B,62,bayt,1793531163773
+alinan_paket,deneme-B,45,bayt,1793531163873
+baglanti_suresi,deneme-B,4257,ms,1793531261700
+gonderilen_paket,deneme-B,51,bayt,1793531261826
+gonderilen_paket,deneme-B,51,bayt,1793531261923
+gonderilen_paket,deneme-B,31,bayt,1793531262029
+gonderilen_paket,deneme-B,44,bayt,1793531262123
+gonderilen_paket,deneme-B,68,bayt,1793531262240
+gonderilen_paket,deneme-B,45,bayt,1793531262376
+gonderilen_paket,deneme-B,63,bayt,1793531262519
+gonderilen_paket,deneme-B,50,bayt,1793531262624
+gonderilen_paket,deneme-B,63,bayt,1793531262736
+gonderilen_paket,deneme-B,68,bayt,1793531262835
+gonderilen_paket,deneme-B,80,bayt,1793531262960
+gonderilen_paket,deneme-B,49,bayt,1793531263065
+gonderilen_paket,deneme-B,28,bayt,1793531263200
+gonderilen_paket,deneme-B,26,bayt,1793531263311
+gonderilen_paket,deneme-B,43,bayt,1793531263454
+gonderilen_paket,deneme-B,44,bayt,1793531263583
+gonderilen_paket,deneme-B,45,bayt,1793531263723
+gonderilen_paket,deneme-B,59,bayt,1793531263828
+gonderilen_paket,deneme-B,60,bayt,1793531263924
+gonderilen_paket,deneme-B,35,bayt,1793531264053
+alinan_paket,deneme-B,32,bayt,1793531264153
+alinan_paket,deneme-B,58,bayt,1793531264265
+alinan_paket,deneme-B,26,bayt,1793531264382
+alinan_paket,deneme-B,47,bayt,1793531264498
+alinan_paket,deneme-B,49,bayt,1793531264603
+alinan_paket,deneme-B,67,bayt,1793531264707
+baglanti_suresi,deneme-B,6223,ms,1793531354977
+gonderilen_paket,deneme-B,67,bayt,1793531355095
+gonderilen_paket,deneme-B,41,bayt,1793531355243
+gonderilen_paket,deneme-B,39,bayt,1793531355338
+gonderilen_paket,deneme-B,42,bayt,1793531355447
+gonderilen_paket,deneme-B,51,bayt,1793531355558
+gonderilen_paket,deneme-B,33,bayt,1793531355696
+gonderilen_paket,deneme-B,78,bayt,1793531355798
+gonderilen_paket,deneme-B,66,bayt,1793531355913
+gonderilen_paket,deneme-B,46,bayt,1793531356041
+gonderilen_paket,deneme-B,28,bayt,1793531356183
+gonderilen_paket,deneme-B,65,bayt,1793531356273
+gonderilen_paket,deneme-B,28,bayt,1793531356388
+gonderilen_paket,deneme-B,72,bayt,1793531356496
+gonderilen_paket,deneme-B,75,bayt,1793531356603
+gonderilen_paket,deneme-B,46,bayt,1793531356702
+gonderilen_paket,deneme-B,47,bayt,1793531356818
+gonderilen_paket,deneme-B,60,bayt,1793531356943
+gonderilen_paket,deneme-B,37,bayt,1793531357039
+gonderilen_paket,deneme-B,34,bayt,1793531357173
+gonderilen_paket,deneme-B,47,bayt,1793531357283
+alinan_paket,deneme-B,75,bayt,1793531357393
+alinan_paket,deneme-B,30,bayt,1793531357502
+alinan_paket,deneme-B,59,bayt,1793531357638
+alinan_paket,deneme-B,33,bayt,1793531357773
+alinan_paket,deneme-B,26,bayt,1793531357897
+alinan_paket,deneme-B,79,bayt,1793531358031
+baglanti_suresi,deneme-B,6365,ms,1793531499451
+gonderilen_paket,deneme-B,49,bayt,1793531499649
+gonderilen_paket,deneme-B,57,bayt,1793531499805
+gonderilen_paket,deneme-B,34,bayt,1793531499986
+gonderilen_paket,deneme-B,60,bayt,1793531500160
+gonderilen_paket,deneme-B,27,bayt,1793531500378
+gonderilen_paket,deneme-B,35,bayt,1793531500552
+gonderilen_paket,deneme-B,59,bayt,1793531500726
+gonderilen_paket,deneme-B,33,bayt,1793531500920
+gonderilen_paket,deneme-B,72,bayt,1793531501146
+gonderilen_paket,deneme-B,79,bayt,1793531501348
+gonderilen_paket,deneme-B,52,bayt,1793531501543
+gonderilen_paket,deneme-B,71,bayt,1793531501754
+gonderilen_paket,deneme-B,36,bayt,1793531501930
+gonderilen_paket,deneme-B,35,bayt,1793531502074
+gonderilen_paket,deneme-B,57,bayt,1793531502206
+gonderilen_paket,deneme-B,29,bayt,1793531502395
+gonderilen_paket,deneme-B,38,bayt,1793531502608
+gonderilen_paket,deneme-B,63,bayt,1793531502823
+gonderilen_paket,deneme-B,33,bayt,1793531502973
+gonderilen_paket,deneme-B,56,bayt,1793531503134
+alinan_paket,deneme-B,49,bayt,1793531503314
+alinan_paket,deneme-B,66,bayt,1793531503469
+alinan_paket,deneme-B,55,bayt,1793531503672
+alinan_paket,deneme-B,60,bayt,1793531503878
+alinan_paket,deneme-B,78,bayt,1793531504063
+alinan_paket,deneme-B,62,bayt,1793531504247
+baglanti_suresi,deneme-B,12381,ms,1793531585676
+gonderilen_paket,deneme-B,76,bayt,1793531585865
+gonderilen_paket,deneme-B,41,bayt,1793531586037
+gonderilen_paket,deneme-B,45,bayt,1793531586227
+gonderilen_paket,deneme-B,45,bayt,1793531586428
+gonderilen_paket,deneme-B,45,bayt,1793531586596
+gonderilen_paket,deneme-B,76,bayt,1793531586794
+gonderilen_paket,deneme-B,80,bayt,1793531586974
+gonderilen_paket,deneme-B,51,bayt,1793531587188
+gonderilen_paket,deneme-B,38,bayt,1793531587345
+gonderilen_paket,deneme-B,72,bayt,1793531587567
+gonderilen_paket,deneme-B,52,bayt,1793531587735
+gonderilen_paket,deneme-B,78,bayt,1793531587890
+gonderilen_paket,deneme-B,42,bayt,1793531588088
+gonderilen_paket,deneme-B,34,bayt,1793531588297
+gonderilen_paket,deneme-B,39,bayt,1793531588483
+gonderilen_paket,deneme-B,60,bayt,1793531588634
+gonderilen_paket,deneme-B,43,bayt,1793531588841
+gonderilen_paket,deneme-B,65,bayt,1793531589034
+gonderilen_paket,deneme-B,26,bayt,1793531589246
+gonderilen_paket,deneme-B,68,bayt,1793531589438
+alinan_paket,deneme-B,31,bayt,1793531589656
+alinan_paket,deneme-B,52,bayt,1793531589841
+alinan_paket,deneme-B,28,bayt,1793531590032
+alinan_paket,deneme-B,25,bayt,1793531590206
+alinan_paket,deneme-B,33,bayt,1793531590388
+alinan_paket,deneme-B,78,bayt,1793531590588
+baglanti_suresi,deneme-B,6096,ms,1793531701084
+gonderilen_paket,deneme-B,73,bayt,1793531701244
+gonderilen_paket,deneme-B,67,bayt,1793531701411
+gonderilen_paket,deneme-B,26,bayt,1793531701573
+gonderilen_paket,deneme-B,57,bayt,1793531701751
+gonderilen_paket,deneme-B,30,bayt,1793531701967
+gonderilen_paket,deneme-B,59,bayt,1793531702111
+gonderilen_paket,deneme-B,34,bayt,1793531702289
+gonderilen_paket,deneme-B,54,bayt,1793531702457
+gonderilen_paket,deneme-B,70,bayt,1793531702639
+gonderilen_paket,deneme-B,61,bayt,1793531702830
+gonderilen_paket,deneme-B,31,bayt,1793531702969
+gonderilen_paket,deneme-B,51,bayt,1793531703117
+gonderilen_paket,deneme-B,60,bayt,1793531703320
+gonderilen_paket,deneme-B,55,bayt,1793531703500
+gonderilen_paket,deneme-B,47,bayt,1793531703675
+gonderilen_paket,deneme-B,41,bayt,1793531703882
+gonderilen_paket,deneme-B,78,bayt,1793531704063
+gonderilen_paket,deneme-B,66,bayt,1793531704262
+gonderilen_paket,deneme-B,26,bayt,1793531704456
+gonderilen_paket,deneme-B,41,bayt,1793531704660
+alinan_paket,deneme-B,48,bayt,1793531704846
+alinan_paket,deneme-B,44,bayt,1793531705013
+alinan_paket,deneme-B,77,bayt,1793531705205
+alinan_paket,deneme-B,71,bayt,1793531705410
+alinan_paket,deneme-B,55,bayt,1793531705628
+alinan_paket,deneme-B,79,bayt,1793531705833`;
+const ORNEK_B = `olay,karsi_cihaz,deger,birim,zaman
+baglanti_suresi,deneme-A,3514,ms,1793530803487
+alinan_paket,deneme-A,57,bayt,1793530803579
+alinan_paket,deneme-A,39,bayt,1793530803677
+alinan_paket,deneme-A,75,bayt,1793530803773
+alinan_paket,deneme-A,73,bayt,1793530803870
+alinan_paket,deneme-A,40,bayt,1793530803930
+alinan_paket,deneme-A,32,bayt,1793530804008
+alinan_paket,deneme-A,53,bayt,1793530804068
+alinan_paket,deneme-A,68,bayt,1793530804148
+alinan_paket,deneme-A,50,bayt,1793530804224
+alinan_paket,deneme-A,47,bayt,1793530804308
+alinan_paket,deneme-A,71,bayt,1793530804389
+alinan_paket,deneme-A,60,bayt,1793530804483
+alinan_paket,deneme-A,43,bayt,1793530804572
+alinan_paket,deneme-A,66,bayt,1793530804668
+alinan_paket,deneme-A,26,bayt,1793530804751
+alinan_paket,deneme-A,54,bayt,1793530804838
+alinan_paket,deneme-A,50,bayt,1793530804935
+alinan_paket,deneme-A,80,bayt,1793530805002
+alinan_paket,deneme-A,57,bayt,1793530805100
+alinan_paket,deneme-A,50,bayt,1793530805193
+gonderilen_paket,deneme-A,79,bayt,1793530805259
+gonderilen_paket,deneme-A,57,bayt,1793530805367
+gonderilen_paket,deneme-A,61,bayt,1793530805437
+gonderilen_paket,deneme-A,77,bayt,1793530805501
+gonderilen_paket,deneme-A,70,bayt,1793530805590
+gonderilen_paket,deneme-A,55,bayt,1793530805657
+baglanti_suresi,deneme-A,3761,ms,1793530985521
+alinan_paket,deneme-A,65,bayt,1793530985610
+alinan_paket,deneme-A,70,bayt,1793530985704
+alinan_paket,deneme-A,60,bayt,1793530985789
+alinan_paket,deneme-A,60,bayt,1793530985881
+alinan_paket,deneme-A,76,bayt,1793530985966
+alinan_paket,deneme-A,37,bayt,1793530986044
+alinan_paket,deneme-A,25,bayt,1793530986106
+alinan_paket,deneme-A,66,bayt,1793530986204
+alinan_paket,deneme-A,76,bayt,1793530986297
+alinan_paket,deneme-A,48,bayt,1793530986369
+alinan_paket,deneme-A,69,bayt,1793530986460
+alinan_paket,deneme-A,57,bayt,1793530986551
+alinan_paket,deneme-A,60,bayt,1793530986613
+alinan_paket,deneme-A,45,bayt,1793530986702
+alinan_paket,deneme-A,53,bayt,1793530986794
+alinan_paket,deneme-A,53,bayt,1793530986865
+alinan_paket,deneme-A,78,bayt,1793530986955
+alinan_paket,deneme-A,66,bayt,1793530987032
+alinan_paket,deneme-A,48,bayt,1793530987098
+alinan_paket,deneme-A,72,bayt,1793530987184
+gonderilen_paket,deneme-A,53,bayt,1793530987237
+gonderilen_paket,deneme-A,25,bayt,1793530987325
+gonderilen_paket,deneme-A,64,bayt,1793530987392
+gonderilen_paket,deneme-A,32,bayt,1793530987497
+gonderilen_paket,deneme-A,73,bayt,1793530987584
+gonderilen_paket,deneme-A,67,bayt,1793530987681
+baglanti_suresi,deneme-A,3041,ms,1793531071002
+alinan_paket,deneme-A,67,bayt,1793531071099
+alinan_paket,deneme-A,69,bayt,1793531071167
+alinan_paket,deneme-A,55,bayt,1793531071264
+alinan_paket,deneme-A,63,bayt,1793531071356
+alinan_paket,deneme-A,30,bayt,1793531071442
+alinan_paket,deneme-A,33,bayt,1793531071539
+alinan_paket,deneme-A,57,bayt,1793531071625
+alinan_paket,deneme-A,76,bayt,1793531071694
+alinan_paket,deneme-A,49,bayt,1793531071754
+alinan_paket,deneme-A,49,bayt,1793531071818
+alinan_paket,deneme-A,78,bayt,1793531071900
+alinan_paket,deneme-A,74,bayt,1793531071961
+alinan_paket,deneme-A,57,bayt,1793531072051
+alinan_paket,deneme-A,68,bayt,1793531072130
+alinan_paket,deneme-A,45,bayt,1793531072197
+alinan_paket,deneme-A,54,bayt,1793531072293
+alinan_paket,deneme-A,34,bayt,1793531072390
+alinan_paket,deneme-A,52,bayt,1793531072489
+alinan_paket,deneme-A,54,bayt,1793531072587
+alinan_paket,deneme-A,68,bayt,1793531072651
+gonderilen_paket,deneme-A,27,bayt,1793531072713
+gonderilen_paket,deneme-A,27,bayt,1793531072811
+gonderilen_paket,deneme-A,53,bayt,1793531072869
+gonderilen_paket,deneme-A,70,bayt,1793531072941
+gonderilen_paket,deneme-A,66,bayt,1793531073032
+gonderilen_paket,deneme-A,75,bayt,1793531073127
+baglanti_suresi,deneme-A,6598,ms,1793531160866
+alinan_paket,deneme-A,49,bayt,1793531160973
+alinan_paket,deneme-A,59,bayt,1793531161089
+alinan_paket,deneme-A,49,bayt,1793531161198
+alinan_paket,deneme-A,47,bayt,1793531161299
+alinan_paket,deneme-A,54,bayt,1793531161420
+alinan_paket,deneme-A,43,bayt,1793531161539
+alinan_paket,deneme-A,45,bayt,1793531161662
+alinan_paket,deneme-A,53,bayt,1793531161759
+alinan_paket,deneme-A,77,bayt,1793531161855
+alinan_paket,deneme-A,39,bayt,1793531161945
+alinan_paket,deneme-A,54,bayt,1793531162076
+alinan_paket,deneme-A,51,bayt,1793531162200
+alinan_paket,deneme-A,26,bayt,1793531162312
+alinan_paket,deneme-A,47,bayt,1793531162437
+alinan_paket,deneme-A,32,bayt,1793531162566
+alinan_paket,deneme-A,60,bayt,1793531162704
+alinan_paket,deneme-A,61,bayt,1793531162812
+alinan_paket,deneme-A,67,bayt,1793531162937
+alinan_paket,deneme-A,31,bayt,1793531163077
+alinan_paket,deneme-A,31,bayt,1793531163194
+gonderilen_paket,deneme-A,31,bayt,1793531163321
+gonderilen_paket,deneme-A,73,bayt,1793531163429
+gonderilen_paket,deneme-A,66,bayt,1793531163561
+gonderilen_paket,deneme-A,57,bayt,1793531163666
+gonderilen_paket,deneme-A,62,bayt,1793531163759
+gonderilen_paket,deneme-A,45,bayt,1793531163860
+baglanti_suresi,deneme-A,3971,ms,1793531261700
+alinan_paket,deneme-A,51,bayt,1793531261839
+alinan_paket,deneme-A,51,bayt,1793531261929
+alinan_paket,deneme-A,31,bayt,1793531262034
+alinan_paket,deneme-A,44,bayt,1793531262131
+alinan_paket,deneme-A,68,bayt,1793531262256
+alinan_paket,deneme-A,45,bayt,1793531262395
+alinan_paket,deneme-A,63,bayt,1793531262525
+alinan_paket,deneme-A,50,bayt,1793531262635
+alinan_paket,deneme-A,63,bayt,1793531262754
+alinan_paket,deneme-A,68,bayt,1793531262851
+alinan_paket,deneme-A,80,bayt,1793531262973
+alinan_paket,deneme-A,49,bayt,1793531263081
+alinan_paket,deneme-A,28,bayt,1793531263218
+alinan_paket,deneme-A,26,bayt,1793531263326
+alinan_paket,deneme-A,43,bayt,1793531263462
+alinan_paket,deneme-A,44,bayt,1793531263601
+alinan_paket,deneme-A,45,bayt,1793531263728
+alinan_paket,deneme-A,59,bayt,1793531263839
+alinan_paket,deneme-A,60,bayt,1793531263932
+alinan_paket,deneme-A,35,bayt,1793531264061
+gonderilen_paket,deneme-A,32,bayt,1793531264144
+gonderilen_paket,deneme-A,58,bayt,1793531264251
+gonderilen_paket,deneme-A,26,bayt,1793531264373
+gonderilen_paket,deneme-A,47,bayt,1793531264481
+gonderilen_paket,deneme-A,49,bayt,1793531264585
+gonderilen_paket,deneme-A,67,bayt,1793531264698
+baglanti_suresi,deneme-A,5952,ms,1793531354977
+alinan_paket,deneme-A,67,bayt,1793531355112
+alinan_paket,deneme-A,41,bayt,1793531355252
+alinan_paket,deneme-A,39,bayt,1793531355343
+alinan_paket,deneme-A,42,bayt,1793531355467
+alinan_paket,deneme-A,51,bayt,1793531355573
+alinan_paket,deneme-A,33,bayt,1793531355703
+alinan_paket,deneme-A,78,bayt,1793531355804
+alinan_paket,deneme-A,66,bayt,1793531355926
+alinan_paket,deneme-A,46,bayt,1793531356056
+alinan_paket,deneme-A,28,bayt,1793531356188
+alinan_paket,deneme-A,65,bayt,1793531356293
+alinan_paket,deneme-A,28,bayt,1793531356397
+alinan_paket,deneme-A,72,bayt,1793531356512
+alinan_paket,deneme-A,75,bayt,1793531356616
+alinan_paket,deneme-A,46,bayt,1793531356718
+alinan_paket,deneme-A,47,bayt,1793531356837
+alinan_paket,deneme-A,60,bayt,1793531356957
+alinan_paket,deneme-A,37,bayt,1793531357057
+alinan_paket,deneme-A,34,bayt,1793531357178
+alinan_paket,deneme-A,47,bayt,1793531357301
+gonderilen_paket,deneme-A,75,bayt,1793531357383
+gonderilen_paket,deneme-A,30,bayt,1793531357486
+gonderilen_paket,deneme-A,59,bayt,1793531357625
+gonderilen_paket,deneme-A,33,bayt,1793531357765
+gonderilen_paket,deneme-A,26,bayt,1793531357886
+gonderilen_paket,deneme-A,79,bayt,1793531358017
+baglanti_suresi,deneme-A,6467,ms,1793531499451
+alinan_paket,deneme-A,49,bayt,1793531499659
+alinan_paket,deneme-A,57,bayt,1793531499812
+alinan_paket,deneme-A,34,bayt,1793531500001
+alinan_paket,deneme-A,60,bayt,1793531500174
+alinan_paket,deneme-A,27,bayt,1793531500389
+alinan_paket,deneme-A,35,bayt,1793531500566
+alinan_paket,deneme-A,59,bayt,1793531500742
+alinan_paket,deneme-A,33,bayt,1793531500931
+alinan_paket,deneme-A,72,bayt,1793531501151
+alinan_paket,deneme-A,79,bayt,1793531501368
+alinan_paket,deneme-A,52,bayt,1793531501553
+alinan_paket,deneme-A,71,bayt,1793531501759
+alinan_paket,deneme-A,36,bayt,1793531501939
+alinan_paket,deneme-A,35,bayt,1793531502082
+alinan_paket,deneme-A,57,bayt,1793531502222
+alinan_paket,deneme-A,29,bayt,1793531502409
+alinan_paket,deneme-A,38,bayt,1793531502617
+alinan_paket,deneme-A,63,bayt,1793531502835
+alinan_paket,deneme-A,33,bayt,1793531502988
+alinan_paket,deneme-A,56,bayt,1793531503141
+gonderilen_paket,deneme-A,49,bayt,1793531503300
+gonderilen_paket,deneme-A,66,bayt,1793531503453
+gonderilen_paket,deneme-A,55,bayt,1793531503664
+gonderilen_paket,deneme-A,60,bayt,1793531503866
+gonderilen_paket,deneme-A,78,bayt,1793531504044
+gonderilen_paket,deneme-A,62,bayt,1793531504240
+baglanti_suresi,deneme-A,12170,ms,1793531585676
+alinan_paket,deneme-A,76,bayt,1793531585879
+alinan_paket,deneme-A,41,bayt,1793531586047
+alinan_paket,deneme-A,45,bayt,1793531586242
+alinan_paket,deneme-A,45,bayt,1793531586445
+alinan_paket,deneme-A,45,bayt,1793531586607
+alinan_paket,deneme-A,76,bayt,1793531586806
+alinan_paket,deneme-A,80,bayt,1793531586990
+alinan_paket,deneme-A,51,bayt,1793531587205
+alinan_paket,deneme-A,38,bayt,1793531587364
+alinan_paket,deneme-A,72,bayt,1793531587576
+alinan_paket,deneme-A,52,bayt,1793531587750
+alinan_paket,deneme-A,78,bayt,1793531587905
+alinan_paket,deneme-A,42,bayt,1793531588101
+alinan_paket,deneme-A,34,bayt,1793531588310
+alinan_paket,deneme-A,39,bayt,1793531588492
+alinan_paket,deneme-A,60,bayt,1793531588647
+alinan_paket,deneme-A,43,bayt,1793531588860
+alinan_paket,deneme-A,65,bayt,1793531589051
+alinan_paket,deneme-A,26,bayt,1793531589261
+alinan_paket,deneme-A,68,bayt,1793531589453
+gonderilen_paket,deneme-A,31,bayt,1793531589645
+gonderilen_paket,deneme-A,52,bayt,1793531589826
+gonderilen_paket,deneme-A,28,bayt,1793531590022
+gonderilen_paket,deneme-A,25,bayt,1793531590193
+gonderilen_paket,deneme-A,33,bayt,1793531590370
+gonderilen_paket,deneme-A,78,bayt,1793531590568
+baglanti_suresi,deneme-A,5834,ms,1793531701084
+alinan_paket,deneme-A,73,bayt,1793531701252
+alinan_paket,deneme-A,67,bayt,1793531701426
+alinan_paket,deneme-A,26,bayt,1793531701592
+alinan_paket,deneme-A,57,bayt,1793531701767
+alinan_paket,deneme-A,30,bayt,1793531701978
+alinan_paket,deneme-A,59,bayt,1793531702119
+alinan_paket,deneme-A,34,bayt,1793531702301
+alinan_paket,deneme-A,54,bayt,1793531702467
+alinan_paket,deneme-A,70,bayt,1793531702646
+alinan_paket,deneme-A,61,bayt,1793531702839
+alinan_paket,deneme-A,31,bayt,1793531702982
+alinan_paket,deneme-A,51,bayt,1793531703127
+alinan_paket,deneme-A,60,bayt,1793531703332
+alinan_paket,deneme-A,55,bayt,1793531703515
+alinan_paket,deneme-A,47,bayt,1793531703695
+alinan_paket,deneme-A,41,bayt,1793531703897
+alinan_paket,deneme-A,78,bayt,1793531704069
+alinan_paket,deneme-A,66,bayt,1793531704271
+alinan_paket,deneme-A,26,bayt,1793531704472
+alinan_paket,deneme-A,41,bayt,1793531704671
+gonderilen_paket,deneme-A,48,bayt,1793531704829
+gonderilen_paket,deneme-A,44,bayt,1793531705007
+gonderilen_paket,deneme-A,77,bayt,1793531705198
+gonderilen_paket,deneme-A,71,bayt,1793531705396
+gonderilen_paket,deneme-A,55,bayt,1793531705621
+gonderilen_paket,deneme-A,79,bayt,1793531705818`;
+
+// ---------------------------------------------------------------- ayarlar
+// Python AYARLAR'ın karşılığı (Python'daki güncel model)
+const VARSAYILAN = { alan: 2000, sureDk: 120, ekSureDk: 30, nAfetzede: 40, nYaya: 150, menzil: 40, kurulum: 8, hiz: 1000, ekBayt: 30, maksHop: 10,
+  maksBaglanti: 4, bostaKapat: true, paylasimliBant: true, zamanSiniriDk: 30,
+  yayaHizMin: 0.5, yayaHizMax: 1.5, beklemeMaks: 120, toplanmaYuzde: 30, afetzedeAralikDk: 15, yayaAralikDk: 60, tekrar: 30, tohum: 1 };
+const HAZIRLAR = {
+  varsayilan: {},
+  olculen: { hiz: 856, kurulum: 5.9 },     // iki telefonda ölçülen: tek yön 428 B/sn, kurulum medyanı 5,9 sn
+  dusuk: { hiz: 25 },
+  kalabalik: { nAfetzede: 80, nYaya: 400, hiz: 100 },
+  seyrek: { nAfetzede: 20, nYaya: 60, alan: 3000 },
+  eski: { ekSureDk: 0, maksBaglanti: 0, paylasimliBant: false },   // Python'daki ESKI_MODEL
+};
+const SECIMLER = ["bostaKapat", "paylasimliBant"];
+const ALANLAR = Object.keys(VARSAYILAN).filter(k => !SECIMLER.includes(k));
+function ayarlariYaz(d) {
+  for (const k of ALANLAR) $(k).value = d[k];
+  for (const k of SECIMLER) $(k).checked = !!d[k];
+}
+function ayarlariOku(kutularaYaz = true) {   // yazarken çağrılınca (false) kutudaki değer değiştirilmez
+  const P = {};
+  for (const k of ALANLAR) {
+    const el = $(k); let v = parseFloat(String(el.value).replace(",", "."));
+    if (!isFinite(v)) v = VARSAYILAN[k];
+    v = Math.min(parseFloat(el.max), Math.max(parseFloat(el.min), v));
+    if (kutularaYaz) el.value = v;
+    P[k] = v;
+  }
+  for (const k of SECIMLER) P[k] = $(k).checked;
+  for (const k of ["nAfetzede", "nYaya", "maksHop", "maksBaglanti", "tekrar", "tohum"]) P[k] = Math.round(P[k]);
+  if (P.yayaHizMax < P.yayaHizMin) [P.yayaHizMin, P.yayaHizMax] = [P.yayaHizMax, P.yayaHizMin];
+  P.toplanmaOlasilik = P.toplanmaYuzde / 100;
+  return P;
+}
+function boyutNotuYaz() {
+  const P = ayarlariOku(false), b = tahminiBoyut(P), oran = b.hucre / MAKS_HUCRE;
+  $("boyutNotu").textContent = `Tahmini ${Math.round(b.mesaj).toLocaleString("tr-TR")} mesaj, ${b.telefon.toLocaleString("tr-TR")} telefon` +
+    (oran > 0.8 ? " · tarayıcı için çok büyük, çalıştırılamaz" : oran > 0.3 ? " · büyük, yavaş çalışabilir" : "");
+}
+function hazirSec(ad) {
+  ayarlariYaz({ ...VARSAYILAN, tekrar: +$("tekrar").value || 30, tohum: +$("tohum").value || 1, ...HAZIRLAR[ad] });
+  document.querySelectorAll("[data-hazir]").forEach(b => b.setAttribute("aria-pressed", b.dataset.hazir === ad));
+  boyutNotuYaz();
+}
+document.querySelectorAll("[data-hazir]").forEach(b => b.addEventListener("click", () => { hazirSec(b.dataset.hazir); canliKur(); }));
+document.querySelectorAll("aside input[type=number], aside input[type=checkbox]").forEach(el => el.addEventListener("input", () => {
+  document.querySelectorAll("[data-hazir]").forEach(b => b.setAttribute("aria-pressed", "false"));
+  boyutNotuYaz();
+}));
+$("uygula").addEventListener("click", () => canliKur());
+
+// ---------------------------------------------------------------- ölçüm CSV
+let sonOlcum = null;
+function olcumGoster(metinler, kaynak) {
+  try {
+    const o = olcumleriOku(metinler); sonOlcum = o;
+    const satir = [];
+    satir.push(kaynak);
+    satir.push(o.kurulum != null ? `Kurulum süresi: ${o.kurulumSayisi} ölçüm, medyan ${o.kurulum.toFixed(1)} sn (en az ${o.kurulumMin.toFixed(1)}, en çok ${o.kurulumMaks.toFixed(1)})` : "Kurulum süresi ölçümü yok.");
+    satir.push(o.hizTekYon != null ? `Aktarım hızı (tek yön): ${o.seriSayisi} seri, medyan ${o.hizTekYon.toFixed(0)} B/sn\nModele girecek hız (iki yön): ${(2 * o.hizTekYon).toFixed(0)} B/sn` : "Aktarım hızı için yeterli seri yok (en az 5 paketlik seri gerekli).");
+    $("olcumSonuc").textContent = satir.join("\n");
+    $("olcumSonuc").classList.toggle("uyari", kaynak.startsWith("Örnek"));
+    $("olcumUygula").disabled = o.kurulum == null && o.hizTekYon == null;
+  } catch (e) { $("olcumSonuc").textContent = "Dosya okunamadı: " + e.message; $("olcumUygula").disabled = true; sonOlcum = null; }
+}
+$("csvSec").addEventListener("change", async e => {
+  const dosyalar = [...e.target.files]; if (!dosyalar.length) return;
+  olcumGoster(await Promise.all(dosyalar.map(f => f.text())), `${dosyalar.length} dosya: ${dosyalar.map(f => f.name).join(", ")}`);
+});
+$("ornekYukle").addEventListener("click", () => olcumGoster([ORNEK_A, ORNEK_B], "Örnek deneme verisi (gerçek ölçüm değildir)"));
+$("olcumUygula").addEventListener("click", () => {
+  if (!sonOlcum) return;
+  if (sonOlcum.kurulum != null) $("kurulum").value = sonOlcum.kurulum.toFixed(1);
+  if (sonOlcum.hizTekYon != null) $("hiz").value = Math.round(2 * sonOlcum.hizTekYon);
+  document.querySelectorAll("[data-hazir]").forEach(b => b.setAttribute("aria-pressed", "false"));
+  canliKur();
+});
+
+// ---------------------------------------------------------------- sekmeler
+const SEKMELER = ["canli", "toplu", "tarama"];
+function sekmeAc(ad) {
+  for (const s of SEKMELER) { $("sekme-" + s).setAttribute("aria-selected", s === ad); $(s).hidden = s !== ad; }
+  if (ad === "toplu") topluAciklama();
+}
+SEKMELER.forEach(s => $("sekme-" + s).addEventListener("click", () => sekmeAc(s)));
+
+// ---------------------------------------------------------------- canlı harita
+const canli = { sims: [], kartlar: [], calisiyor: true, mod: "dort", secili: null, fark: null };
+const ikiHane = v => String(Math.floor(v)).padStart(2, "0");
+const saatYaz = sn => `${ikiHane(sn / 3600)}:${ikiHane((sn % 3600) / 60)}`;
+
+function canliKur() {
+  const P = ayarlariOku();
+  const kodlar = canli.mod === "dort" ? ["A", "B", "C", "D"] : [$("tekSenaryo").value];
+  const kap = $("haritalar"); kap.innerHTML = ""; kap.classList.toggle("tek", kodlar.length === 1);
+  canli.sims = []; canli.kartlar = []; canli.secili = null; canli.fark = null;
+  try {
+    boyutKontrol(P);
+    // Dört senaryo aynı tohumu ve aynı mesaj listesini kullanır: aynı afet günü
+    const M = mesajlariOlustur(P, new Zar(P.tohum + 1000000));
+    canli.sims = kodlar.map(k => { const s = new Sim(P, k, P.tohum, M); s.kayitAc(); return s; });
+  } catch (e) {
+    const d = document.createElement("div"); d.className = "hata"; d.textContent = e.message; kap.appendChild(d);
+    $("farkOzet").textContent = ""; seciliYaz(); oynatYazi();
+    return;
+  }
+  canli.kartlar = kodlar.map(k => {
+    const kart = document.createElement("div"); kart.className = "harita-kart";
+    kart.innerHTML = `<div class="ust"><h3><i style="background:${SEN_RENK[k]}"></i>${SENARYOLAR[k].ad}</h3><span class="not">ort. paket <b class="pk"></b> bayt</span></div>
+      <canvas role="img" aria-label="${SENARYOLAR[k].ad} senaryosunun canlı haritası. Bir afetzedeye tıklayınca mesajlarının yolu çizilir."></canvas>
+      <div class="olcek"><div>Kritik ulaşan<b class="ku">0 / 0</b></div><div>Ulaşma oranı<b class="ko">–</b></div><div>${P.zamanSiniriDk} dk içinde<b class="kz">–</b></div><div>Bekleyen afetzede<b class="kb">–</b></div></div>`;
+    kap.appendChild(kart);
+    const canvas = kart.querySelector("canvas");
+    canvas.addEventListener("click", haritaTikla);
+    return { kart, canvas, ku: kart.querySelector(".ku"), ko: kart.querySelector(".ko"), kz: kart.querySelector(".kz"), kb: kart.querySelector(".kb"), pk: kart.querySelector(".pk") };
+  });
+  canli.sims.forEach((s, i) => canli.kartlar[i].pk.textContent = (s.boyut.reduce((a, b) => a + b, 0) / Math.max(1, s.boyut.length)).toFixed(0));
+  $("grafikLejant").innerHTML = kodlar.map(k => `<span><i class="kare" style="background:${SEN_RENK[k]}"></i>${SENARYOLAR[k].ad}</span>`).join("") +
+    `<span>┄ yazılan kritik mesaj</span>`;
+  $("saat").innerHTML = `00:00 <small>/ ${saatYaz(canli.sims[0].SURE)}</small>`;
+  canli.calisiyor = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  canliOzetGuncelle();
+  oynatYazi();
+}
+function oynatYazi() {
+  const bitti = !canli.sims.length || canli.sims.every(s => s.bitti());
+  $("oynat").textContent = bitti ? "Bitti" : (canli.calisiyor ? "Duraklat" : "Oynat");
+  $("oynat").disabled = bitti;
+}
+$("oynat").addEventListener("click", () => { canli.calisiyor = !canli.calisiyor; oynatYazi(); });
+$("bastan").addEventListener("click", () => canliKur());
+$("modDort").addEventListener("click", () => modSec("dort"));
+$("modTek").addEventListener("click", () => modSec("tek"));
+$("tekSenaryo").addEventListener("change", () => canliKur());
+function modSec(m) {
+  canli.mod = m;
+  $("modDort").setAttribute("aria-pressed", m === "dort"); $("modTek").setAttribute("aria-pressed", m === "tek");
+  $("tekSenaryo").hidden = $("tekSenaryoEt").hidden = m !== "tek";
+  canliKur();
+}
+function hizYazi() { const v = +$("hizKaydir").value; $("hizEt").textContent = `1 sn'de ≈ ${(v * 60 / 60).toFixed(0)} dk`; }
+$("hizKaydir").addEventListener("input", hizYazi);
+
+// Ekrandaki renkler: yayalar henüz kurtarmaya ULAŞMAMIŞ en acil mesajın rengini alır;
+// afetzedeler kendi kritik çağrılarının durumunu gösterir (bekliyor / ulaştı).
+function renkDurumu(s) {
+  const n = s.H.n, na = s.H.na, ul = s.ulasma, tas = new Int8Array(n), cagri = new Int8Array(na);
+  for (let p = 0; p < n; p++) {
+    const L = s.liste[p]; let e = 0;
+    for (let q = 0; q < L.length; q++) { const m = L[q]; if (!ul.has(m) && s.D[m] > e) { e = s.D[m]; if (e === 4) break; } }
+    tas[p] = e;
+  }
+  for (let m = 0; m < s.k; m++) {
+    const src = s.M[m].k;
+    if (src < na && kritikMi(s.D[m])) { if (!ul.has(m)) cagri[src] = 1; else if (cagri[src] === 0) cagri[src] = 2; }
+  }
+  let bekleyen = 0; for (let i = 0; i < na; i++) if (cagri[i] === 1) bekleyen++;
+  return { tas, cagri, bekleyen };
+}
+function haritaCiz(k, s) {
+  const c = k.canvas, dpr = window.devicePixelRatio || 1, w = c.clientWidth;
+  if (!w) return;
+  if (c.width !== Math.round(w * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(w * dpr); }
+  const ctx = c.getContext("2d"), W = c.width, P = s.P, H = s.H, olc = W / P.alan;
+  const rd = s.renkOnbellek || (s.renkOnbellek = renkDurumu(s));
+  ctx.fillStyle = RENK("--harita"); ctx.fillRect(0, 0, W, W);
+  // ızgara: 500 m (küçük alanlarda 100 m)
+  const adim = P.alan > 1500 ? 500 : 100;
+  ctx.strokeStyle = "rgba(151,168,185,0.10)"; ctx.lineWidth = 1;
+  for (let v = adim; v < P.alan; v += adim) { ctx.beginPath(); ctx.moveTo(v * olc, 0); ctx.lineTo(v * olc, W); ctx.moveTo(0, v * olc); ctx.lineTo(W, v * olc); ctx.stroke(); }
+  const X = i => H.x[i] * olc, Y = i => W - H.y[i] * olc;
+  // bağlantılar
+  const n = H.n;
+  for (const [key, b] of s.bag) {
+    const a = Math.floor(key / n), bb = key % n, kuruluyor = s.t - b.bas < P.kurulum;
+    ctx.strokeStyle = kuruluyor ? "rgba(151,168,185,0.45)" : "rgba(90,169,255,0.55)";
+    ctx.lineWidth = Math.max(1, dpr * 0.8); ctx.setLineDash(kuruluyor ? [3 * dpr, 3 * dpr] : []);
+    ctx.beginPath(); ctx.moveTo(X(a), Y(a)); ctx.lineTo(X(bb), Y(bb)); ctx.stroke();
+  }
+  ctx.setLineDash([]);
+  // mesaj aktarımları: kısa süre parlayan çizgiler
+  const pencere = Math.max(20, +$("hizKaydir").value * 6);
+  s.olaylar = s.olaylar.filter(o => s.t - o[3] < pencere);
+  for (const [g, a, d, t] of s.olaylar) {
+    ctx.globalAlpha = 1 - (s.t - t) / pencere; ctx.strokeStyle = DURUM_RENK[d]; ctx.lineWidth = 2.5 * dpr;
+    ctx.beginPath(); ctx.moveTo(X(g), Y(g)); ctx.lineTo(X(a), Y(a)); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  // kurtarma ekipleri ve menzilleri
+  const r0 = Math.max(2.2, Math.min(4, W / 260)) * (dpr > 1 ? 1 : 1);
+  for (let i = H.na + H.ny; i < n; i++) {
+    ctx.strokeStyle = "rgba(255,255,255,0.25)"; ctx.lineWidth = dpr;
+    ctx.beginPath(); ctx.arc(X(i), Y(i), P.menzil * olc, 0, 2 * Math.PI); ctx.stroke();
+    const k2 = r0 * 2.2; ctx.fillStyle = "#ffffff"; ctx.fillRect(X(i) - k2, Y(i) - k2, 2 * k2, 2 * k2);
+  }
+  // yayalar
+  for (let i = H.na; i < H.na + H.ny; i++) {
+    ctx.fillStyle = DURUM_RENK[rd.tas[i]];
+    ctx.beginPath(); ctx.arc(X(i), Y(i), r0, 0, 2 * Math.PI); ctx.fill();
+  }
+  // afetzedeler (eşkenar dörtgen)
+  for (let i = 0; i < H.na; i++) {
+    const r = r0 * 1.9, x = X(i), y = Y(i), d = rd.cagri[i];
+    ctx.beginPath(); ctx.moveTo(x, y - r); ctx.lineTo(x + r, y); ctx.lineTo(x, y + r); ctx.lineTo(x - r, y); ctx.closePath();
+    if (d === 1) { ctx.fillStyle = DURUM_RENK[4]; ctx.fill(); }                       // çağrısı bekliyor
+    else { ctx.strokeStyle = d === 2 ? DURUM_RENK[1] : DURUM_RENK[0]; ctx.lineWidth = 1.6 * dpr; ctx.stroke(); }   // ulaştı / kritik çağrısı yok
+  }
+  // senaryoya göre farklı sonuçlanan afetzedeler
+  if (canli.fark && $("farkVurgu").checked) {
+    ctx.strokeStyle = RENK("--vurgu"); ctx.lineWidth = 1.5 * dpr;
+    for (let i = 0; i < H.na; i++) if (canli.fark[i]) { ctx.beginPath(); ctx.arc(X(i), Y(i), r0 * 3.6, 0, 2 * Math.PI); ctx.stroke(); }
+  }
+  // seçili afetzedenin mesajları
+  if (canli.secili != null) seciliCiz(ctx, s, olc, W, r0, dpr);
+  // ölçek çubuğu
+  const ol = P.alan >= 1500 ? 500 : 100, x0 = 10 * dpr, y0 = W - 12 * dpr;
+  ctx.strokeStyle = "rgba(228,235,242,0.7)"; ctx.lineWidth = 2 * dpr;
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + ol * olc, y0); ctx.stroke();
+  ctx.fillStyle = "rgba(228,235,242,0.8)"; ctx.font = `${11 * dpr}px "IBM Plex Sans", sans-serif`;
+  ctx.fillText(`${ol} m`, x0, y0 - 5 * dpr);
+}
+function canliIstatistik(k, s) {
+  k.ku.textContent = `${s.kritikUlasan} / ${s.kritikOlusan}`;
+  k.ko.textContent = s.kritikOlusan ? `%${(100 * s.kritikUlasan / s.kritikOlusan).toFixed(0)}` : "–";
+  const z = s.zamanindaOnbellek;
+  k.kz.textContent = z && z[1] >= 5 ? `%${(100 * z[0] / z[1]).toFixed(0)}` : "–";   // çok az mesajla oran yanıltır
+  if (s.renkOnbellek) k.kb.textContent = `${s.renkOnbellek.bekleyen} / ${s.H.na}`;
+}
+// "Zaman sınırı içinde ulaşma" canlı hesabı: yalnızca yazılalı en az zaman sınırı kadar olmuş kritik
+// mesajlar sayılır. Yeni yazılan mesajlar henüz şansını kullanmadığı için oranı haksız yere düşürmez.
+function zamanindaAnlik(s) {
+  const sinir = s.zamanSiniri; let pay = 0, payda = 0;
+  for (let m = 0; m < s.k; m++) {
+    if (!kritikMi(s.D[m]) || s.t - s.M[m].t < sinir) continue;
+    payda++;
+    const u = s.ulasma.get(m);
+    if (u !== undefined && u - s.M[m].t <= sinir) pay++;
+  }
+  return [pay, payda];
+}
+// Saniyede 5 kez: renk durumları, senaryolar arası farklar, seçili afetzede paneli
+function canliOzetGuncelle() {
+  const sims = canli.sims;
+  if (!sims.length) return;
+  for (const s of sims) { s.renkOnbellek = renkDurumu(s); s.zamanindaOnbellek = zamanindaAnlik(s); }
+  if (sims.length > 1) {
+    const na = sims[0].H.na, f = new Uint8Array(na);
+    let farkli = 0;
+    for (let i = 0; i < na; i++) {
+      const c0 = sims[0].renkOnbellek.cagri[i];
+      if (sims.some(s => s.renkOnbellek.cagri[i] !== c0)) { f[i] = 1; farkli++; }
+    }
+    canli.fark = f;
+    const A = sims.find(s => s.kod === "A"), D = sims.find(s => s.kod === "D");
+    let dUlasti = 0;
+    for (let i = 0; i < na; i++) if (D.renkOnbellek.cagri[i] === 2 && A.renkOnbellek.cagri[i] === 1) dUlasti++;
+    $("farkOzet").textContent = `Şu an ${farkli} afetzedenin durumu senaryoya göre farklı. ` +
+      `Kritik çağrısı D'de kurtarma ekibine ulaşmış ama A'da hâlâ yolda olan afetzede: ${dUlasti}.`;
+  } else { canli.fark = null; $("farkOzet").textContent = ""; }
+  seciliYaz();
+}
+function haritaTikla(e) {
+  const s = canli.sims[0]; if (!s) return;
+  const r = e.currentTarget.getBoundingClientRect(), olc = r.width / s.P.alan;
+  const wx = (e.clientX - r.left) / olc, wy = (r.bottom - e.clientY) / olc;   // haritada y yukarı doğru artar
+  let en = -1, enUzak = (16 / olc) ** 2;                                       // en fazla 16 piksel uzağa tıklanabilir
+  for (let i = 0; i < s.H.na; i++) {
+    const d = (s.H.x[i] - wx) ** 2 + (s.H.y[i] - wy) ** 2;
+    if (d < enUzak) { enUzak = d; en = i; }
+  }
+  canli.secili = en < 0 || en === canli.secili ? null : en;
+  seciliYaz();
+}
+function seciliMesajlar(s, i) {   // afetzedenin şu ana kadar yazdığı kritik mesajlar
+  const l = [];
+  for (let m = 0; m < s.k; m++) if (s.M[m].k === i && kritikMi(s.D[m])) l.push(m);
+  return l;
+}
+function seciliYaz() {
+  const el = $("seciliBilgi"), i = canli.secili;
+  if (i == null || !canli.sims.length) {
+    el.innerHTML = `<p class="not">Haritada bir afetzedeye (◆) tıkla. Kritik mesajlarının dört senaryoda izlediği yol beyaz çizgiyle çizilir; henüz ulaşmamış mesajları taşıyan telefonlar beyaz halkayla gösterilir. Tekrar tıklayınca seçim kalkar.</p>`;
+    return;
+  }
+  const mesajlar = seciliMesajlar(canli.sims[0], i);
+  let html = `<p class="not">Afetzede ${i} · şu ana kadar ${mesajlar.length} kritik mesaj yazdı.</p>`;
+  if (!mesajlar.length) html += `<p class="not">Henüz kritik mesajı yok; simülasyon ilerledikçe burası dolar.</p>`;
+  else for (const s of canli.sims) {
+    let ul = 0, enHizli = Infinity, sicrama = 0; const tasiyan = new Set();
+    for (const m of mesajlar) {
+      if (s.ulasma.has(m)) {
+        ul++;
+        enHizli = Math.min(enHizli, (s.ulasma.get(m) - s.M[m].t) / 60);
+        const yol = s.mesajYolu(m); sicrama += yol ? yol.length : 0;
+      } else for (const p of s.tasiyanlar(m)) tasiyan.add(p);
+    }
+    const yolda = mesajlar.length - ul;
+    html += `<div class="secili-satir"><i style="background:${SEN_RENK[s.kod]}"></i><div><b>${SENARYOLAR[s.kod].ad}</b>: ${ul} / ${mesajlar.length} ulaştı` +
+      (ul ? `<br><small>en hızlısı ${enHizli.toFixed(0)} dk · ortalama ${(sicrama / ul).toFixed(1)} sıçrama</small>` : "") +
+      (yolda ? `<br><small>${yolda} mesaj yolda, ${tasiyan.size} telefonda</small>` : "") + `</div></div>`;
+  }
+  el.innerHTML = html;
+}
+function seciliCiz(ctx, s, olc, W, r0, dpr) {
+  const i = canli.secili, H = s.H, X = v => v * olc, Y = v => W - v * olc;
+  ctx.save();
+  ctx.strokeStyle = "#ffffff"; ctx.fillStyle = "#ffffff";
+  for (const m of seciliMesajlar(s, i)) {
+    const yol = s.mesajYolu(m);
+    if (yol) {
+      // her sıçrama: veren telefonun konumundan alanın konumuna; aradaki parça taşıyıcının yürüdüğü yol
+      ctx.globalAlpha = 0.9; ctx.lineWidth = 2 * dpr;
+      ctx.beginPath(); ctx.moveTo(X(yol[0][2]), Y(yol[0][3]));
+      for (const e of yol) { ctx.lineTo(X(e[2]), Y(e[3])); ctx.lineTo(X(e[4]), Y(e[5])); }
+      ctx.stroke();
+      for (const e of yol) { ctx.beginPath(); ctx.arc(X(e[4]), Y(e[5]), r0 * 0.9, 0, 2 * Math.PI); ctx.fill(); }
+    } else {
+      ctx.globalAlpha = 0.8; ctx.lineWidth = 1.4 * dpr;
+      for (const p of s.tasiyanlar(m)) if (p !== i) { ctx.beginPath(); ctx.arc(X(H.x[p]), Y(H.y[p]), r0 * 2.4, 0, 2 * Math.PI); ctx.stroke(); }
+    }
+  }
+  // seçili afetzedenin çevresine nişangâh
+  ctx.globalAlpha = 1; ctx.lineWidth = 2 * dpr;
+  const x = X(H.x[i]), y = Y(H.y[i]), r = r0 * 4.2;
+  ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI);
+  ctx.moveTo(x - r * 1.6, y); ctx.lineTo(x - r * 0.6, y); ctx.moveTo(x + r * 0.6, y); ctx.lineTo(x + r * 1.6, y);
+  ctx.moveTo(x, y - r * 1.6); ctx.lineTo(x, y - r * 0.6); ctx.moveTo(x, y + r * 0.6); ctx.lineTo(x, y + r * 1.6);
+  ctx.stroke();
+  ctx.restore();
+}
+function guzelAdim(maks, hedefCizgi) {   // eksen için 1, 2, 5 × 10^k adımları
+  const kaba = maks / hedefCizgi, us = 10 ** Math.floor(Math.log10(kaba));
+  return [1, 2, 5, 10].map(c => c * us).find(a => a >= kaba);
+}
+function grafikCiz() {
+  const c = $("canliGrafik"), sims = canli.sims;
+  const dpr = window.devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
+  if (!w || !sims.length) return;
+  if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+  const ctx = c.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+  const s0 = sims[0], T = s0.SURE, sol = 42, sag = 14, ust = 12, alt = 26;
+  const adimY = guzelAdim(Math.max(10, s0.kritikOlusan) * 1.08, 4);
+  const yTepe = Math.ceil(Math.max(10, s0.kritikOlusan) * 1.08 / adimY) * adimY;
+  const xx = t => sol + (w - sol - sag) * t / T, yy = v => ust + (h - ust - alt) * (1 - v / yTepe);
+  ctx.font = `11px "IBM Plex Sans", system-ui, sans-serif`; ctx.lineWidth = 1;
+  // ızgara ve eksen etiketleri
+  ctx.fillStyle = RENK("--yazi2"); ctx.strokeStyle = "rgba(151,168,185,0.16)";
+  ctx.textAlign = "right"; ctx.textBaseline = "middle";
+  for (let v = 0; v <= yTepe + 1e-9; v += adimY) {
+    ctx.beginPath(); ctx.moveTo(sol, yy(v)); ctx.lineTo(w - sag, yy(v)); ctx.stroke();
+    ctx.fillText(String(v), sol - 6, yy(v));
+  }
+  const adimX = T > 6 * 3600 ? 3600 : T > 2 * 3600 ? 1800 : 900;
+  ctx.textAlign = "center"; ctx.textBaseline = "top";
+  for (let t = 0; t <= T; t += adimX) ctx.fillText(saatYaz(t), xx(t), h - alt + 8);
+  // mesaj üretiminin bittiği an
+  if (s0.URETIM < T) {
+    ctx.strokeStyle = "rgba(151,168,185,0.5)"; ctx.setLineDash([2, 3]);
+    ctx.beginPath(); ctx.moveTo(xx(s0.URETIM), ust); ctx.lineTo(xx(s0.URETIM), h - alt); ctx.stroke();
+    ctx.setLineDash([]); ctx.textAlign = "right"; ctx.fillText("yeni mesaj yok →", xx(s0.URETIM) - 4, ust);
+  }
+  // şimdiki an
+  ctx.strokeStyle = "rgba(228,235,242,0.25)";
+  ctx.beginPath(); ctx.moveTo(xx(s0.t), ust); ctx.lineTo(xx(s0.t), h - alt); ctx.stroke();
+  const ciz = (nokta, renk, kesikli, kalinlik) => {
+    ctx.strokeStyle = renk; ctx.lineWidth = kalinlik; ctx.setLineDash(kesikli ? [4, 4] : []); ctx.lineJoin = "round";
+    ctx.beginPath(); nokta.forEach(([t, v], j) => j ? ctx.lineTo(xx(t), yy(v)) : ctx.moveTo(xx(t), yy(v))); ctx.stroke();
+    ctx.setLineDash([]);
+  };
+  ciz([...s0.seri.map(r => [r[0], r[1]]), [s0.t, s0.kritikOlusan]], RENK("--yazi2"), true, 1.5);
+  for (const s of sims) ciz([...s.seri.map(r => [r[0], r[2]]), [s.t, s.kritikUlasan]], SEN_RENK[s.kod], false, 2.2);
+}
+let sonOzet = 0;
+function kare() {
+  const gorunur = !$("canli").hidden && canli.sims.length > 0;
+  if (canli.calisiyor && gorunur) {
+    const adim = +$("hizKaydir").value;
+    for (const s of canli.sims) for (let i = 0; i < adim; i++) if (!s.step()) break;
+    if (canli.sims.every(s => s.bitti())) { canli.calisiyor = false; oynatYazi(); }
+  }
+  if (gorunur) {
+    const simdi = performance.now();
+    if (simdi - sonOzet > 200) { canliOzetGuncelle(); sonOzet = simdi; }
+    canli.sims.forEach((s, i) => { haritaCiz(canli.kartlar[i], s); canliIstatistik(canli.kartlar[i], s); });
+    grafikCiz();
+    const s0 = canli.sims[0];
+    $("saat").innerHTML = `${saatYaz(s0.t)} <small>/ ${saatYaz(s0.SURE)}${s0.t >= s0.URETIM && s0.URETIM < s0.SURE ? " · ek süre" : ""}</small>`;
+  }
+  requestAnimationFrame(kare);
+}
+
+// ---------------------------------------------------------------- yardımcılar: SVG ve ipucu
+const SVGNS = "http://www.w3.org/2000/svg";
+function svgEl(ad, ozellik = {}, ust) { const e = document.createElementNS(SVGNS, ad); for (const k in ozellik) e.setAttribute(k, ozellik[k]); if (ust) ust.appendChild(e); return e; }
+const ipucu = $("ipucu");
+function ipucuBagla(el, metin) {
+  el.addEventListener("pointerenter", () => { ipucu.textContent = metin; ipucu.style.display = "block"; });
+  el.addEventListener("pointermove", e => { ipucu.style.left = Math.min(innerWidth - 220, e.clientX + 12) + "px"; ipucu.style.top = (e.clientY + 12) + "px"; });
+  el.addEventListener("pointerleave", () => ipucu.style.display = "none");
+}
+function yuvarlakAralik(min, max) {
+  const pay = Math.max(1, (max - min) * 0.08);
+  let a = Math.floor((min - pay) / 5) * 5, b = Math.ceil((max + pay) / 5) * 5;
+  a = Math.max(0, a); b = Math.min(100, b); if (b - a < 10) { a = Math.max(0, b - 10); }
+  return [a, b];
+}
+const yuzde = v => isFinite(v) ? v.toFixed(1) : "–";
+function kopyalaDugmesi(metin, etiket) {
+  const b = document.createElement("button"); b.type = "button"; b.className = "dugme"; b.textContent = etiket;
+  b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(metin); b.textContent = "Kopyalandı"; }
+    catch { const t = document.createElement("textarea"); t.value = metin; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); b.textContent = "Kopyalandı"; } catch { b.textContent = "Kopyalanamadı"; } t.remove(); }
+    setTimeout(() => b.textContent = etiket, 1800);
+  });
+  return b;
+}
+const bekle = () => new Promise(r => setTimeout(r, 0));
+
+// ---------------------------------------------------------------- toplu deney
+let topluIptal = false;
+function topluAciklama() {
+  const P = ayarlariOku();
+  $("topluAciklama").textContent = `Soldaki ayarlarla A, B, C ve D senaryoları ${P.tekrar}'ar kez çalışır (toplam ${4 * P.tekrar} simülasyon). Her tekrarda dört senaryo aynı tohumu, yani aynı hareketleri ve aynı mesajları kullanır. Aktarım hızı: ${P.hiz} B/sn, kurulum: ${P.kurulum} sn.`;
+}
+$("topluDur").addEventListener("click", () => topluIptal = true);
+$("topluBasla").addEventListener("click", async () => {
+  const P = ayarlariOku(); topluAciklama();
+  try { boyutKontrol(P); } catch (e) { $("topluDurum").textContent = e.message; return; }
+  topluIptal = false; $("topluBasla").disabled = true; $("topluDur").disabled = false; $("topluSonuc").innerHTML = "";
+  const satirlar = [], toplam = P.tekrar * 4; let yapilan = 0; const bas = performance.now();
+  dongu: for (let tohum = P.tohum; tohum < P.tohum + P.tekrar; tohum++) {
+    const M = mesajlariOlustur(P, new Zar(tohum + 1000000));   // dört senaryo aynı mesajları paylaşır
+    for (const k of "ABCD") {
+      if (topluIptal) break dongu;
+      satirlar.push({ senaryo: k, tohum, ...new Sim(P, k, tohum, M).calistir() });
+      yapilan++;
+      $("topluCubuk").style.width = (100 * yapilan / toplam) + "%";
+      const gecen = (performance.now() - bas) / 1000, kalan = gecen / yapilan * (toplam - yapilan);
+      $("topluDurum").textContent = `${yapilan} / ${toplam} simülasyon · yaklaşık ${Math.ceil(kalan)} sn kaldı`;
+      await bekle();
+    }
+  }
+  $("topluBasla").disabled = false; $("topluDur").disabled = true;
+  const tamTekrar = Math.floor(satirlar.length / 4);
+  $("topluDurum").textContent = topluIptal ? `Durduruldu: ${tamTekrar} tam tekrar gösteriliyor.` : `Bitti: ${toplam} simülasyon, ${((performance.now() - bas) / 1000).toFixed(0)} sn.`;
+  if (tamTekrar > 0) topluGoster(satirlar.slice(0, tamTekrar * 4), P);
+});
+
+function topluGoster(satirlar, P) {
+  const kap = $("topluSonuc"); kap.innerHTML = "";
+  const by = k => satirlar.filter(s => s.senaryo === k);
+  // özet tablo
+  const kart1 = document.createElement("div"); kart1.className = "kart";
+  kart1.innerHTML = `<h2>Sonuçlar (${by("A").length} tekrar, ortalama ± standart sapma)</h2>`;
+  const kap1 = document.createElement("div"); kap1.className = "tablo-kap";
+  const sutunlar = [["ort_paket_bayt", "Ort. paket (bayt)"], ["kritik_ulasma", "Kritik ulaşma (%)"], ["kritik_zamaninda", `${P.zamanSiniriDk} dk içinde (%)`],
+    ["kritik_gecikme_dk", "Kritik gecikme (dk, ulaşanlar)"], ["tum_ulasma", "Tüm mesaj ulaşma (%)"]];
+  let html = `<table><thead><tr><th>Senaryo</th>${sutunlar.map(s => `<th>${s[1]}</th>`).join("")}</tr></thead><tbody>`;
+  for (const k of "ABCD") {
+    const r = by(k);
+    html += `<tr><td><span style="color:${SEN_RENK[k]}">■</span> ${SENARYOLAR[k].ad}</td>` + sutunlar.map(([c]) => {
+      const v = r.map(x => x[c]).filter(isFinite); return `<td>${yuzde(ortalama(v))} ± ${yuzde(stdSapma(v))}</td>`;
+    }).join("") + "</tr>";
+  }
+  kap1.innerHTML = html + "</tbody></table>"; kart1.appendChild(kap1); kap.appendChild(kart1);
+
+  // nokta grafiği: her tekrar bir nokta, kalın çizgi ortalama
+  const kart2 = document.createElement("div"); kart2.className = "kart grafik";
+  kart2.innerHTML = `<h2>Kritik mesajların ulaşma oranı, her tekrar bir nokta</h2>`;
+  const W = 680, Hh = 300, sol = 48, sag = 16, ust = 16, alt = 34;
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${Hh}`, role: "img", "aria-label": "Senaryolara göre kritik mesaj ulaşma oranı" }, kart2);
+  const tum = satirlar.map(s => s.kritik_ulasma);
+  const [y0, y1] = yuvarlakAralik(Math.min(...tum), Math.max(...tum));
+  const yy = v => ust + (Hh - ust - alt) * (1 - (v - y0) / (y1 - y0));
+  const adimY = (y1 - y0) > 40 ? 10 : 5;
+  for (let v = y0; v <= y1 + 1e-9; v += adimY) {
+    svgEl("line", { x1: sol, x2: W - sag, y1: yy(v), y2: yy(v), class: "izgara" }, svg);
+    const t = svgEl("text", { x: sol - 8, y: yy(v) + 4, "text-anchor": "end" }, svg); t.textContent = v;
+  }
+  const bant = (W - sol - sag) / 4;
+  [..."ABCD"].forEach((k, i) => {
+    const cx = sol + bant * (i + 0.5), r = by(k);
+    r.forEach((x, j) => {
+      const titre = ((j * 37) % 23 / 22 - 0.5) * bant * 0.45;
+      const nok = svgEl("circle", { cx: cx + titre, cy: yy(x.kritik_ulasma), r: 4.5, fill: SEN_RENK[k], "fill-opacity": 0.75, stroke: RENK("--panel"), "stroke-width": 1.5 }, svg);
+      ipucuBagla(nok, `${SENARYOLAR[k].ad} · tohum ${x.tohum}: %${x.kritik_ulasma.toFixed(1)}`);
+    });
+    const ort = ortalama(r.map(x => x.kritik_ulasma));
+    svgEl("line", { x1: cx - bant * 0.3, x2: cx + bant * 0.3, y1: yy(ort), y2: yy(ort), stroke: RENK("--yazi"), "stroke-width": 3, "stroke-linecap": "round" }, svg);
+    const ot = svgEl("text", { x: cx + bant * 0.32, y: yy(ort) - 6, "text-anchor": "start", style: `fill:${RENK("--yazi")}` }, svg); ot.textContent = `%${ort.toFixed(1)}`;
+    const et = svgEl("text", { x: cx, y: Hh - 10, "text-anchor": "middle" }, svg); et.textContent = SENARYOLAR[k].ad;
+  });
+  svgEl("line", { x1: sol, x2: W - sag, y1: Hh - alt, y2: Hh - alt, class: "eksen" }, svg);
+  kap.appendChild(kart2);
+
+  // istatistik testleri
+  const kart3 = document.createElement("div"); kart3.className = "kart";
+  kart3.innerHTML = `<h2>İstatistik testleri</h2>`;
+  const satirEkle = (liste, ad, deger, anlamli) => {
+    const d = document.createElement("div");
+    d.innerHTML = `<span>${ad}</span><span><b>${deger}</b> <span class="rozet ${anlamli ? "evet" : "hayir"}">${anlamli ? "anlamlı" : "anlamlı değil"}</span></span>`;
+    liste.appendChild(d);
+  };
+  // Hem "sonunda ulaştı mı?" hem "zamanında ulaştı mı?" ölçütü için aynı testler (Python Hücre 6)
+  for (const [olcut, baslik] of [["kritik_ulasma", "Kritik mesaj ulaşma oranı"], ["kritik_zamaninda", `Kritik mesajların ${P.zamanSiniriDk} dk içinde ulaşma oranı`]]) {
+    const h3 = document.createElement("h3"); h3.textContent = baslik; h3.style.fontSize = "14px"; kart3.appendChild(h3);
+    const listesi = document.createElement("div"); listesi.className = "testler";
+    const kw = kruskalWallis([..."ABCD"].map(k => by(k).map(x => x[olcut])));
+    satirEkle(listesi, "Kruskal-Wallis: dört senaryo arasında fark var mı?", `H = ${kw.H.toFixed(2)}, p = ${pYaz(kw.p)}`, kw.p < 0.05);
+    const es = k => by(k).sort((a, b) => a.tohum - b.tohum).map(x => x[olcut]);
+    for (const [a, b, ad] of [["A", "C", "H1: Ham metin → Anlamsal"], ["B", "C", "H1: gzip → Anlamsal"], ["C", "D", "H2: Anlamsal → Anlamsal + öncelik"]]) {
+      const x = es(a), y = es(b), w = wilcoxon(x, y), fark = ortalama(y.map((v, i) => v - x[i]));
+      satirEkle(listesi, `Wilcoxon, ${ad}`, `fark ${fark >= 0 ? "+" : ""}${fark.toFixed(1)} puan, p = ${pYaz(w.p)}`, w.p < 0.05);
+    }
+    kart3.appendChild(listesi);
+  }
+  kart3.insertAdjacentHTML("beforeend", `<p class="not">p değerleri normal yaklaşımla hesaplanır; Python'daki SciPy sonuçlarıyla küçük farklar olabilir. Ayrıca rastgele sayı üreteci farklı olduğu için aynı tohum Python'da başka bir afet gününe karşılık gelir. Rapordaki kesin sonuçlar için Python not defterini kullan.</p>`);
+  const csv = ["senaryo,tohum,mesaj_sayisi,kritik_sayisi,kritik_ulasma,kritik_zamaninda,tum_ulasma,kritik_gecikme_dk,ort_paket_bayt",
+    ...satirlar.map(s => [SENARYOLAR[s.senaryo].ad, s.tohum, s.mesaj_sayisi, s.kritik_sayisi, s.kritik_ulasma.toFixed(3), s.kritik_zamaninda.toFixed(3), s.tum_ulasma.toFixed(3), isFinite(s.kritik_gecikme_dk) ? s.kritik_gecikme_dk.toFixed(3) : "", s.ort_paket_bayt.toFixed(2)].join(","))].join("\n");
+  const ar = document.createElement("div"); ar.className = "arac"; ar.appendChild(kopyalaDugmesi(csv, "Sonuçları CSV olarak kopyala"));
+  kart3.appendChild(ar);
+  kap.appendChild(kart3);
+}
+const pYaz = p => p < 0.001 ? "< 0,001" : p.toFixed(3).replace(".", ",");
+
+// ---------------------------------------------------------------- hız taraması
+let taramaIptal = false;
+$("taramaDur").addEventListener("click", () => taramaIptal = true);
+$("taramaBasla").addEventListener("click", async () => {
+  const P = ayarlariOku();
+  const hizlar = [...new Set($("taramaHizlar").value.split(/[,;\s]+/).map(Number).filter(v => v > 0))].sort((a, b) => a - b);
+  const tekrar = Math.max(1, Math.min(100, Math.round(+$("taramaTekrar").value || 5)));
+  if (hizlar.length < 2) { $("taramaDurum").textContent = "En az iki farklı hız yaz, virgülle ayır (örnek: 25, 100, 400)."; return; }
+  try { boyutKontrol(P); } catch (e) { $("taramaDurum").textContent = e.message; return; }
+  taramaIptal = false; $("taramaBasla").disabled = true; $("taramaDur").disabled = false; $("taramaSonuc").innerHTML = "";
+  const sonuc = {}, toplam = hizlar.length * tekrar * 4; let yapilan = 0; const bas = performance.now();
+  const mesajOnbellek = new Map();   // mesajlar hıza bağlı değil: her tohum için bir kez üretilir
+  dongu: for (const h of hizlar) {
+    sonuc[h] = { A: [], B: [], C: [], D: [] };
+    for (let tohum = P.tohum; tohum < P.tohum + tekrar; tohum++) for (const k of "ABCD") {
+      if (taramaIptal) break dongu;
+      if (!mesajOnbellek.has(tohum)) mesajOnbellek.set(tohum, mesajlariOlustur(P, new Zar(tohum + 1000000)));
+      const r = new Sim({ ...P, hiz: h }, k, tohum, mesajOnbellek.get(tohum)).calistir();
+      sonuc[h][k].push({ u: r.kritik_ulasma, z: r.kritik_zamaninda });
+      yapilan++; $("taramaCubuk").style.width = (100 * yapilan / toplam) + "%";
+      const gecen = (performance.now() - bas) / 1000;
+      $("taramaDurum").textContent = `${yapilan} / ${toplam} simülasyon · yaklaşık ${Math.ceil(gecen / yapilan * (toplam - yapilan))} sn kaldı`;
+      await bekle();
+    }
+  }
+  $("taramaBasla").disabled = false; $("taramaDur").disabled = true;
+  const tamam = hizlar.filter(h => sonuc[h] && "ABCD".split("").every(k => sonuc[h][k].length === tekrar));
+  $("taramaDurum").textContent = taramaIptal ? `Durduruldu: ${tamam.length} hız tamamlandı.` : `Bitti: ${toplam} simülasyon.`;
+  if (tamam.length >= 2) {
+    $("taramaSonuc").innerHTML = "";
+    taramaGoster(tamam, sonuc, tekrar, P, "u", "Kritik mesaj ulaşma oranı");
+    taramaGoster(tamam, sonuc, tekrar, P, "z", `Kritik mesajların ${P.zamanSiniriDk} dk içinde ulaşma oranı`);
+  }
+});
+
+function taramaGoster(hizlar, sonuc, tekrar, P, olcut, baslik) {
+  const kap = $("taramaSonuc");
+  const ort = (h, k) => ortalama(sonuc[h][k].map(r => r[olcut]));
+  const kart = document.createElement("div"); kart.className = "kart grafik";
+  kart.innerHTML = `<h2>${baslik} (her nokta ${tekrar} tekrarın ortalaması)</h2>
+    <div class="lejant">${[..."ABCD"].map(k => `<span><i style="background:${SEN_RENK[k]}"></i>${SENARYOLAR[k].ad}</span>`).join("")}${sonOlcumHiz() ? `<span>┆ Ölçülen hız (${sonOlcumHiz().toFixed(0)} B/sn)</span>` : ""}</div>`;
+  const W = 680, Hh = 320, sol = 48, sag = 20, ust = 14, alt = 44;
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${Hh}`, role: "img", "aria-label": "Aktarım hızına göre kritik mesaj ulaşma oranı" }, kart);
+  const tum = hizlar.flatMap(h => [..."ABCD"].map(k => ort(h, k)));
+  const [y0, y1] = yuvarlakAralik(Math.min(...tum), Math.max(...tum));
+  const lx0 = Math.log(hizlar[0]), lx1 = Math.log(hizlar[hizlar.length - 1]);
+  const xx = h => sol + (W - sol - sag) * (Math.log(h) - lx0) / (lx1 - lx0);
+  const yy = v => ust + (Hh - ust - alt) * (1 - (v - y0) / (y1 - y0));
+  const adimY = (y1 - y0) > 40 ? 10 : 5;
+  for (let v = y0; v <= y1 + 1e-9; v += adimY) {
+    svgEl("line", { x1: sol, x2: W - sag, y1: yy(v), y2: yy(v), class: "izgara" }, svg);
+    const t = svgEl("text", { x: sol - 8, y: yy(v) + 4, "text-anchor": "end" }, svg); t.textContent = v;
+  }
+  for (const h of hizlar) { const t = svgEl("text", { x: xx(h), y: Hh - alt + 18, "text-anchor": "middle" }, svg); t.textContent = h; }
+  const et = svgEl("text", { x: (sol + W - sag) / 2, y: Hh - 6, "text-anchor": "middle" }, svg); et.textContent = "Aktarım hızı (bayt/sn, logaritmik ölçek)";
+  svgEl("line", { x1: sol, x2: W - sag, y1: Hh - alt, y2: Hh - alt, class: "eksen" }, svg);
+  const oh = sonOlcumHiz();
+  if (oh && oh >= hizlar[0] && oh <= hizlar[hizlar.length - 1]) svgEl("line", { x1: xx(oh), x2: xx(oh), y1: ust, y2: Hh - alt, stroke: RENK("--yazi2"), "stroke-dasharray": "5 4", "stroke-width": 1.5 }, svg);
+  for (const k of "ABCD") {
+    svgEl("polyline", { points: hizlar.map(h => `${xx(h)},${yy(ort(h, k))}`).join(" "), fill: "none", stroke: SEN_RENK[k], "stroke-width": 2, "stroke-linejoin": "round" }, svg);
+    for (const h of hizlar) {
+      const c = svgEl("circle", { cx: xx(h), cy: yy(ort(h, k)), r: 4.5, fill: SEN_RENK[k], stroke: RENK("--panel"), "stroke-width": 2 }, svg);
+      ipucuBagla(c, `${SENARYOLAR[k].ad} · ${h} B/sn: %${ort(h, k).toFixed(1)}`);
+    }
+  }
+  kap.appendChild(kart);
+  // tablo görünümü
+  const kart2 = document.createElement("div"); kart2.className = "kart";
+  kart2.innerHTML = `<h2>Tablo: ${baslik.toLocaleLowerCase("tr-TR")} (%)</h2>`;
+  const tk = document.createElement("div"); tk.className = "tablo-kap";
+  tk.innerHTML = `<table><thead><tr><th>Hız (B/sn)</th>${[..."ABCD"].map(k => `<th>${SENARYOLAR[k].ad}</th>`).join("")}</tr></thead><tbody>` +
+    hizlar.map(h => `<tr><td>${h}</td>${[..."ABCD"].map(k => `<td>${ort(h, k).toFixed(1)}</td>`).join("")}</tr>`).join("") + `</tbody></table>`;
+  kart2.appendChild(tk);
+  const csv = ["hiz," + [..."ABCD"].map(k => SENARYOLAR[k].ad).join(","), ...hizlar.map(h => [h, ...[..."ABCD"].map(k => ort(h, k).toFixed(2))].join(","))].join("\n");
+  const ar = document.createElement("div"); ar.className = "arac"; ar.appendChild(kopyalaDugmesi(csv, "Tabloyu CSV olarak kopyala"));
+  kart2.appendChild(ar);
+  kap.appendChild(kart2);
+}
+function sonOlcumHiz() { return sonOlcum && sonOlcum.hizTekYon != null && +$("hiz").value === Math.round(2 * sonOlcum.hizTekYon) ? 2 * sonOlcum.hizTekYon : null; }
+
+// ---------------------------------------------------------------- açılış
+hazirSec("dusuk");
+hizYazi();
+canliKur();
+// Açılışta sahne boş görünmesin: ilk 30 dakikayı hızlıca ilerlet
+for (const s of canli.sims) for (let i = 0; i < Math.min(1800, s.SURE); i++) s.step();
+requestAnimationFrame(kare);
+</script>
+</body>
+</html>
