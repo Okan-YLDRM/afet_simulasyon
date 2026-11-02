@@ -1,0 +1,6 @@
+numpy>=2.0
+pandas>=2.2
+matplotlib>=3.9   # boxplot(tick_labels=...) için en az 3.9 gerekli
+scipy>=1.13
+joblib>=1.4       # deneyleri birden çok çekirdekte paralel çalıştırmak için
+ipykernel         # notebook'u VS Code / Jupyter'de çalıştırmak için
