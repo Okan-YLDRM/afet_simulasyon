@@ -10,8 +10,10 @@ kritik mesajların ulaşmasına etkisini ölçmektir.
 | | |
 |---|---|
 | Alan / süre | 2 km × 2 km mahalle, 2 saat mesaj üretimi + 30 dk ek süre |
-| Kişiler | 40 afetzede (sabit), 150 yaya (rastgele hedef modeliyle yürür), 5 toplanma alanında kurtarma ekibi |
+| Kişiler | 40 afetzede (yerinden kıpırdamaz), 150 yaya (rastgele hedef modeliyle yürür), 5 toplanma alanında kurtarma ekibi |
+| Afetzede durumu | Her afetzedenin durumu baştan belirlenir ve değişmez: %30 enkaz altı, %30 yaralı, %25 ihtiyaç, %15 güvende. Bütün mesajları bu türdedir |
 | Bağlantı | 40 m menzil, 8 sn kurulum; uzaklaşınca kopar ve yarım kalan paket kaybolur |
+| Enkaz altında menzil | Enkaz altındaki telefonun menzili 5–10 m arasında rastgeledir (projede ölçüldü). İki telefon, kısa menzilli olanın menzili kadar yaklaşınca bağlanır |
 | Kapasite | Her telefonun toplam hızı `HIZ`; bağlantıları arasında paylaşılır |
 | Bağlantı sınırı | Bir telefon aynı anda en fazla 4 bağlantı sürdürür; aktaracak bir şey kalmayınca bağlantı kapanır. Uygulama Nearby Connections `P2P_CLUSTER` kullandığı için gerçek sınır bilinmiyor; Hücre 8b'ye göre sonuçlar bu değere neredeyse duyarsız |
 | Mesajlar | Enkaz altı, Yaralı (kritik), İhtiyaç, Güvende; en fazla 10 sıçrama |
@@ -27,7 +29,8 @@ Her senaryo 30 tohumla çalıştırılır. Aynı tohum aynı hareketleri ve ayn�
 karşılaştırmalar eşleştirilmiştir (Wilcoxon işaretli sıra testi, Kruskal-Wallis).
 
 Tüm ayarlar notebook'un ilk kod hücresindeki `AYARLAR` sözlüğündedir. `ESKI_MODEL` ayarları önceki sürümün
-davranışını (çift başına tam hız, sınırsız bağlantı, ek süre yok) birebir yeniden üretir.
+davranışını (çift başına tam hız, sınırsız bağlantı, ek süre yok, her mesajın türü ayrı rastgele, enkaz altında
+menzil kısalmaz) birebir yeniden üretir.
 
 ## Ölçütler
 
@@ -37,13 +40,16 @@ davranışını (çift başına tam hız, sınırsız bağlantı, ek süre yok) 
 
 ## Öne çıkan sonuçlar
 
-- Telefonlarda ölçülen hızda (kurulum 5,9 sn, tek yönde 428 B/sn) dört senaryo arasında **anlamlı fark yok**.
-  Kritik mesajların yaklaşık %92'si ulaşıyor. Bu hızda darboğaz bant genişliği değil, insanların karşılaşma fırsatı.
+- Enkaz altındaki telefonun menzili 5–10 m'ye düşünce kritik mesajların ulaşma oranı yaklaşık %92'den %75'e iniyor.
+  Enkaz altındaki birinin mesajını alabilmek için yanından çok yakın geçmek gerekiyor; bu en büyük darboğaz.
+- Varsayılan hızda (1000 B/sn) anlamsal kodlama ham metne göre küçük ama istatistiksel olarak anlamlı bir kazanç sağlıyor
+  (kritik ulaşmada +1,0 puan, Wilcoxon p < 0,001). Sebebi: Enkaz yanından yürüyerek geçen biriyle temas yalnızca birkaç saniye
+  sürüyor ve bu sürede küçük paket geçebiliyor, büyük paket geçemiyor. Öncelik bu hızda ek kazanç sağlamıyor.
 - Hız düştükçe senaryolar belirgin şekilde ayrışıyor. 25 B/sn'de kritik mesajların 30 dk içinde ulaşma oranı
-  ham metinde %19, anlamsal kodlamada %36, anlamsal kodlama + öncelikte %69.
+  ham metinde %10, anlamsal kodlamada %19, anlamsal kodlama + öncelikte %32.
 - Bağlantı sınırı (1, 2, 4, 8, sınırsız) sonuçları neredeyse değiştirmiyor. Tek istisna: Telefon aynı anda
   yalnızca 1 bağlantı tutabiliyor ve bu bağlantıyı aktarım bitince kapatmıyorsa kritik mesajların ulaşma oranı
-  %95'ten %88'e düşüyor. Uygulama bu davranışa sahipse, aktarım bitince bağlantıyı kapatmak faydalı olur.
+  yaklaşık %80'den %70'e düşüyor. Uygulama bu davranışa sahipse, aktarım bitince bağlantıyı kapatmak faydalı olur.
 - Kısa mesajlarda gzip mesajı küçültmek yerine büyütüyor (gzip başlığı yaklaşık 18 bayt).
 
 ## Çalıştırma

@@ -121,6 +121,13 @@ td:first-child { font-family: var(--govde); }
 .secili-satir i { width: 10px; height: 10px; border-radius: 2px; margin-top: 4px; }
 .secili-satir small { color: var(--yazi2); }
 .fark-ozet { font-size: 13px; color: var(--yazi); }
+.aciklama { display: grid; gap: 6px; background: var(--panel); border: 1px solid var(--cizgi); border-radius: 10px; padding: 10px 14px; font-size: 13px; color: var(--yazi2); }
+.aciklama-satir { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+.aciklama-satir b { color: var(--yazi); font-family: var(--baslik); font-weight: 600; min-width: 64px; }
+.aciklama-satir span { display: inline-flex; align-items: center; gap: 6px; color: var(--yazi); }
+.aciklama-satir i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.aciklama-satir svg { width: 14px; height: 14px; flex: none; }
+.aciklama-satir small { font-size: 12px; }
 @media (max-width: 1100px) { .canli-alt { grid-template-columns: 1fr; } }
 .ipucu { position: fixed; pointer-events: none; background: #0b1016; border: 1px solid var(--cizgi); border-radius: 6px; padding: 6px 8px; font: 12.5px var(--govde); color: var(--yazi); z-index: 10; display: none; }
 
@@ -187,6 +194,10 @@ td:first-child { font-family: var(--govde); }
     <label class="secim"><input type="checkbox" id="bostaKapat"><span>Aktarım bitince bağlantıyı kapat<small>yeri boşalır; yeni mesaj olunca yeniden kurulur (sınır varken)</small></span></label>
     <label class="secim"><input type="checkbox" id="paylasimliBant"><span>Hız bağlantılar arasında paylaşılsın<small>kapalıysa her telefon çifti ayrı ayrı tam hız alır (eski model)</small></span></label>
     <div class="alan"><label for="zamanSiniriDk">Zaman sınırı<small>“zamanında ulaştı” ölçütü, dakika</small></label><input type="number" id="zamanSiniriDk" min="1" max="600" step="1"></div>
+    <label class="secim"><input type="checkbox" id="sabitDurum"><span>Afetzedenin durumu sabit<small>enkaz altındaki hep enkaz altı mesajı yazar; kapalıysa her mesajın türü rastgele (eski model)</small></span></label>
+    <label class="secim"><input type="checkbox" id="enkazMenzil"><span>Enkaz altında menzil kısalır<small>moloz sinyali zayıflatır; projede 5–10 m ölçüldü</small></span></label>
+    <div class="alan"><label for="enkazMenzilMin">Enkaz menzili, en az<small>metre</small></label><input type="number" id="enkazMenzilMin" min="1" max="500" step="1"></div>
+    <div class="alan"><label for="enkazMenzilMax">Enkaz menzili, en çok<small>metre</small></label><input type="number" id="enkazMenzilMax" min="1" max="500" step="1"></div>
   </fieldset>
 
   <fieldset>
@@ -244,6 +255,34 @@ td:first-child { font-family: var(--govde); }
       <label class="secim"><input type="checkbox" id="farkVurgu" checked><span>Farkları vurgula</span></label>
       <div class="saat" id="saat">00:00 <small>/ 02:00</small></div>
     </div>
+    <div class="aciklama" aria-label="Harita açıklaması">
+      <div class="aciklama-satir">
+        <b>Renkler</b>
+        <span><i style="background:var(--enkaz)"></i>Enkaz altı</span>
+        <span><i style="background:var(--yarali)"></i>Yaralı</span>
+        <span><i style="background:var(--ihtiyac)"></i>İhtiyaç</span>
+        <span><i style="background:var(--guvende)"></i>Güvende</span>
+      </div>
+      <div class="aciklama-satir">
+        <b>Afetzede</b>
+        <span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 6 6 11 1 6Z" fill="var(--enkaz)"/></svg>Yeri henüz bilinmiyor</span>
+        <span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.8 10.2 6 6 10.2 1.8 6Z" fill="none" stroke="var(--enkaz)" stroke-width="1.6"/></svg>Yeri tespit edildi</span>
+        <small id="afetzedeNotu">yerinden kıpırdamaz</small>
+      </div>
+      <div class="aciklama-satir">
+        <b>Yaya</b>
+        <span><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="3.5" fill="var(--yarali)"/></svg>Taşıdığı en acil mesajın rengi</span>
+        <span><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="3.5" fill="var(--bos)"/></svg>Taşıdığı mesaj yok</span>
+      </div>
+      <div class="aciklama-satir">
+        <b>Diğer</b>
+        <span><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="2.5" width="7" height="7" fill="#fff"/></svg>Kurtarma ekibi</span>
+        <span><svg viewBox="0 0 16 12" aria-hidden="true"><line x1="1" y1="6" x2="15" y2="6" stroke="var(--vurgu)" stroke-width="1.6"/></svg>Bağlantı</span>
+        <span><svg viewBox="0 0 16 12" aria-hidden="true"><line x1="1" y1="6" x2="15" y2="6" stroke="var(--yazi2)" stroke-width="1.6" stroke-dasharray="3 2"/></svg>Bağlantı kuruluyor</span>
+        <span><svg viewBox="0 0 16 12" aria-hidden="true"><line x1="1" y1="6" x2="15" y2="6" stroke="var(--yarali)" stroke-width="2.6"/></svg>Mesaj geçti</span>
+        <span><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="none" stroke="var(--vurgu)" stroke-width="1.4"/></svg>Senaryoya göre sonucu değişen afetzede</span>
+      </div>
+    </div>
     <div class="haritalar" id="haritalar"></div>
     <div class="canli-alt">
       <div class="kart">
@@ -257,19 +296,6 @@ td:first-child { font-family: var(--govde); }
         <h2>Seçili afetzede</h2>
         <div id="seciliBilgi"><p class="not">Haritada bir afetzedeye (◆) tıkla. Kritik mesajlarının dört senaryoda izlediği yol beyaz çizgiyle çizilir; henüz ulaşmamış mesajları taşıyan telefonlar beyaz halkayla gösterilir. Tekrar tıklayınca seçim kalkar.</p></div>
       </div>
-    </div>
-    <div class="lejant" aria-label="Harita açıklaması">
-      <span><i style="background:var(--enkaz)"></i>Enkaz altı</span>
-      <span><i style="background:var(--yarali)"></i>Yaralı</span>
-      <span><i style="background:var(--ihtiyac)"></i>İhtiyaç</span>
-      <span><i style="background:var(--guvende)"></i>Güvende</span>
-      <span><i style="background:var(--bos)"></i>Bekleyen mesajı yok</span>
-      <span>(yayanın taşıdığı, kurtarmaya henüz ulaşmamış en acil mesaj)</span>
-      <span><b style="color:var(--enkaz)">◆</b> Çağrısı bekleyen afetzede</span>
-      <span><b style="color:var(--guvende)">◇</b> Çağrısı ulaşan afetzede</span>
-      <span><i class="kare" style="background:#ffffff"></i>Kurtarma ekibi (halka: menzil)</span>
-      <span>— bağlantı · - - kuruluyor · parlayan çizgi: mesaj geçişi</span>
-      <span><b style="color:var(--vurgu)">◯</b> Senaryolara göre farklı sonuçlanan afetzede</span>
     </div>
   </section>
 
@@ -392,16 +418,37 @@ function mesajBoyutlari(durum, zar) {
   return { ham: b.length, gzip: gzipBoyutu(b), anlamsal: 20 + Math.min(60, KODLAYICI.encode(not).length) };
 }
 
-function mesajlariOlustur(P, zar) {
+// Afetzedelerin durum dağılımı (sabit durumda kişiye, değilse her mesaja uygulanır)
+const AFETZEDE_TURLERI = [ENKAZ, YARALI, IHTIYAC, GUVENDE], AFETZEDE_OLASILIK = [0.3, 0.3, 0.25, 0.15];
+
+// Python: afetzede_ozellikleri. Her afetzedenin sabit durumu ve her telefonun menzili.
+// Enkaz altındaki telefonun sinyali molozdan dolayı zayıflar (projede 5-10 m ölçüldü).
+function afetzedeOzellikleri(P, zar) {
+  const na = P.nAfetzede, n = na + P.nYaya + TOPLANMA_ORAN.length;
+  const durum = new Int8Array(na), menzil = new Float64Array(n).fill(P.menzil);
+  for (let i = 0; i < na; i++) durum[i] = zar.secOlasilik(AFETZEDE_TURLERI, AFETZEDE_OLASILIK);
+  if (P.enkazMenzil) for (let i = 0; i < na; i++) if (durum[i] === ENKAZ)
+    menzil[i] = Math.min(P.menzil, zar.uniform(P.enkazMenzilMin, P.enkazMenzilMax));
+  return { durum, menzil };
+}
+// Python: gunu_hazirla. Bir afet günü: afetzede durumları, menziller, mesajlar. Aynı tohum = aynı gün;
+// her parça ayrı zarla üretilir. Dört senaryo aynı günü paylaşır.
+function gunuHazirla(P, tohum) {
+  const { durum, menzil } = afetzedeOzellikleri(P, new Zar(tohum + 2000000));
+  return { durum, menzil, M: mesajlariOlustur(P, new Zar(tohum + 1000000), durum) };
+}
+
+function mesajlariOlustur(P, zar, afetzedeDurum) {
   const m = [];
   const SURE = P.sureDk * 60;
+  const sabit = P.sabitDurum && afetzedeDurum ? afetzedeDurum : null;
   const kisiler = [];
-  for (let i = 0; i < P.nAfetzede; i++) kisiler.push([i, P.afetzedeAralikDk * 60, [ENKAZ, YARALI, IHTIYAC, GUVENDE], [0.3, 0.3, 0.25, 0.15]]);
+  for (let i = 0; i < P.nAfetzede; i++) kisiler.push([i, P.afetzedeAralikDk * 60, AFETZEDE_TURLERI, AFETZEDE_OLASILIK]);
   for (let i = P.nAfetzede; i < P.nAfetzede + P.nYaya; i++) kisiler.push([i, P.yayaAralikDk * 60, [IHTIYAC, GUVENDE], [0.4, 0.6]]);
   for (const [kaynak, aralik, turler, p] of kisiler) {
     let t = zar.exp(aralik);
     while (t < SURE) {
-      const d = zar.secOlasilik(turler, p);
+      const d = sabit && kaynak < P.nAfetzede ? sabit[kaynak] : zar.secOlasilik(turler, p);
       m.push({ t: Math.floor(t), k: kaynak, d, ...mesajBoyutlari(d, zar) });
       t += zar.exp(aralik);
     }
@@ -412,8 +459,10 @@ function mesajlariOlustur(P, zar) {
 
 // ---------------------------------------------------------------- hareket
 class Hareket {
-  constructor(P, zar) {
+  // menzil: her telefonun menzili (metre); verilmezse herkes P.menzil kadar uzağı görür
+  constructor(P, zar, menzil) {
     this.P = P; this.zar = zar;
+    this.r = menzil && menzil.some(v => v < P.menzil) ? menzil : null;   // kısa menzilli telefon yoksa hız için null
     const na = P.nAfetzede, ny = P.nYaya;
     this.na = na; this.ny = ny; this.n = na + ny + TOPLANMA_ORAN.length;
     this.x = new Float64Array(this.n); this.y = new Float64Array(this.n);
@@ -450,7 +499,7 @@ class Hareket {
   yakinCiftler(cikti) {
     // Menzildeki çiftleri (anahtar = i * n + j, i < j) `cikti` dizisine yazar.
     // Alan, kenarı menzil kadar olan karelere bölünür; her telefon yalnızca komşu karelere bakar.
-    const R = this.P.menzil, R2 = R * R, n = this.n, x = this.x, y = this.y;
+    const R = this.P.menzil, R2 = R * R, n = this.n, x = this.x, y = this.y, r = this.r;
     if (!this.izg) {
       const G = Math.ceil(this.P.alan / R) + 3;
       this.izg = { G, hucre: new Int32Array(n), bas: new Int32Array(G * G + 1), yaz: new Int32Array(G * G), sira: new Int32Array(n) };
@@ -473,8 +522,11 @@ class Hareket {
           for (let q = bas[h]; q < bas[h + 1]; q++) {
             const j = sira[q];
             if (j <= i) continue;
-            const dx = x[i] - x[j], dy = y[i] - y[j];
-            if (dx * dx + dy * dy <= R2) cikti.push(i * n + j);
+            const dx = x[i] - x[j], dy = y[i] - y[j], d2 = dx * dx + dy * dy;
+            if (d2 > R2) continue;
+            // kısa menzilli (enkaz altındaki) telefon: iki menzilden kısa olanı kadar yakında olmalı
+            if (r && (r[i] < R || r[j] < R)) { const k = Math.min(r[i], r[j]); if (d2 > k * k) continue; }
+            cikti.push(i * n + j);
           }
         }
       }
@@ -501,14 +553,16 @@ function boyutKontrol(P) {
 }
 
 class Sim {
-  // M verilirse mesajlar yeniden üretilmez (aynı tohumlu dört senaryo aynı mesaj listesini paylaşır).
-  constructor(P, senaryoKodu, tohum, M) {
+  // gun: gunuHazirla(P, tohum) sonucu. Verilirse yeniden üretilmez (dört senaryo aynı günü paylaşır).
+  constructor(P, senaryoKodu, tohum, gun) {
     const S = SENARYOLAR[senaryoKodu];
     this.P = P; this.kod = senaryoKodu; this.oncelikli = S.oncelikli;
     this.URETIM = Math.round(P.sureDk * 60);                    // mesajlar bu süre içinde üretilir
     this.SURE = this.URETIM + Math.round(P.ekSureDk * 60);      // sonra ek süre boyunca yalnızca taşınır
-    this.H = new Hareket(P, new Zar(tohum));
-    this.M = M || mesajlariOlustur(P, new Zar(tohum + 1000000));
+    gun = gun || gunuHazirla(P, tohum);
+    this.H = new Hareket(P, new Zar(tohum), gun.menzil);
+    this.M = gun.M;
+    this.durum = gun.durum;                   // afetzedelerin sabit durumu (ekranda renk)
     const n = this.H.n, Mn = this.M.length;
     if (n * Mn > MAKS_HUCRE) throw new Error(`Bu ayarlar tarayıcı için çok büyük (${Mn} mesaj × ${n} telefon).`);
     this.boyut = Float64Array.from(this.M, m => m[S.bicim] + P.ekBayt);
@@ -780,7 +834,7 @@ function olcumleriOku(metinler) {
   };
 }
 
-if (typeof module !== "undefined") module.exports = { Sim, Zar, SENARYOLAR, mesajlariOlustur, tahminiBoyut, boyutKontrol, kruskalWallis, wilcoxon, olcumleriOku, ortalama, stdSapma, medyan };
+if (typeof module !== "undefined") module.exports = { Sim, Zar, SENARYOLAR, mesajlariOlustur, gunuHazirla, tahminiBoyut, boyutKontrol, kruskalWallis, wilcoxon, olcumleriOku, ortalama, stdSapma, medyan };
 
 </script>
 <script>
@@ -1285,6 +1339,7 @@ gonderilen_paket,deneme-A,79,bayt,1793531705818`;
 // Python AYARLAR'ın karşılığı (Python'daki güncel model)
 const VARSAYILAN = { alan: 2000, sureDk: 120, ekSureDk: 30, nAfetzede: 40, nYaya: 150, menzil: 40, kurulum: 8, hiz: 1000, ekBayt: 30, maksHop: 10,
   maksBaglanti: 4, bostaKapat: true, paylasimliBant: true, zamanSiniriDk: 30,
+  sabitDurum: true, enkazMenzil: true, enkazMenzilMin: 5, enkazMenzilMax: 10,
   yayaHizMin: 0.5, yayaHizMax: 1.5, beklemeMaks: 120, toplanmaYuzde: 30, afetzedeAralikDk: 15, yayaAralikDk: 60, tekrar: 30, tohum: 1 };
 const HAZIRLAR = {
   varsayilan: {},
@@ -1292,9 +1347,9 @@ const HAZIRLAR = {
   dusuk: { hiz: 25 },
   kalabalik: { nAfetzede: 80, nYaya: 400, hiz: 100 },
   seyrek: { nAfetzede: 20, nYaya: 60, alan: 3000 },
-  eski: { ekSureDk: 0, maksBaglanti: 0, paylasimliBant: false },   // Python'daki ESKI_MODEL
+  eski: { ekSureDk: 0, maksBaglanti: 0, paylasimliBant: false, sabitDurum: false, enkazMenzil: false },   // Python'daki ESKI_MODEL
 };
-const SECIMLER = ["bostaKapat", "paylasimliBant"];
+const SECIMLER = ["bostaKapat", "paylasimliBant", "sabitDurum", "enkazMenzil"];
 const ALANLAR = Object.keys(VARSAYILAN).filter(k => !SECIMLER.includes(k));
 function ayarlariYaz(d) {
   for (const k of ALANLAR) $(k).value = d[k];
@@ -1312,6 +1367,7 @@ function ayarlariOku(kutularaYaz = true) {   // yazarken çağrılınca (false) 
   for (const k of SECIMLER) P[k] = $(k).checked;
   for (const k of ["nAfetzede", "nYaya", "maksHop", "maksBaglanti", "tekrar", "tohum"]) P[k] = Math.round(P[k]);
   if (P.yayaHizMax < P.yayaHizMin) [P.yayaHizMin, P.yayaHizMax] = [P.yayaHizMax, P.yayaHizMin];
+  if (P.enkazMenzilMax < P.enkazMenzilMin) [P.enkazMenzilMin, P.enkazMenzilMax] = [P.enkazMenzilMax, P.enkazMenzilMin];
   P.toplanmaOlasilik = P.toplanmaYuzde / 100;
   return P;
 }
@@ -1379,9 +1435,9 @@ function canliKur() {
   canli.sims = []; canli.kartlar = []; canli.secili = null; canli.fark = null;
   try {
     boyutKontrol(P);
-    // Dört senaryo aynı tohumu ve aynı mesaj listesini kullanır: aynı afet günü
-    const M = mesajlariOlustur(P, new Zar(P.tohum + 1000000));
-    canli.sims = kodlar.map(k => { const s = new Sim(P, k, P.tohum, M); s.kayitAc(); return s; });
+    // Dört senaryo aynı afet gününü paylaşır: aynı durumlar, menziller, hareketler ve mesajlar
+    const gun = gunuHazirla(P, P.tohum);
+    canli.sims = kodlar.map(k => { const s = new Sim(P, k, P.tohum, gun); s.kayitAc(); return s; });
   } catch (e) {
     const d = document.createElement("div"); d.className = "hata"; d.textContent = e.message; kap.appendChild(d);
     $("farkOzet").textContent = ""; seciliYaz(); oynatYazi();
@@ -1391,7 +1447,7 @@ function canliKur() {
     const kart = document.createElement("div"); kart.className = "harita-kart";
     kart.innerHTML = `<div class="ust"><h3><i style="background:${SEN_RENK[k]}"></i>${SENARYOLAR[k].ad}</h3><span class="not">ort. paket <b class="pk"></b> bayt</span></div>
       <canvas role="img" aria-label="${SENARYOLAR[k].ad} senaryosunun canlı haritası. Bir afetzedeye tıklayınca mesajlarının yolu çizilir."></canvas>
-      <div class="olcek"><div>Kritik ulaşan<b class="ku">0 / 0</b></div><div>Ulaşma oranı<b class="ko">–</b></div><div>${P.zamanSiniriDk} dk içinde<b class="kz">–</b></div><div>Bekleyen afetzede<b class="kb">–</b></div></div>`;
+      <div class="olcek"><div>Kritik ulaşan<b class="ku">0 / 0</b></div><div>Ulaşma oranı<b class="ko">–</b></div><div>${P.zamanSiniriDk} dk içinde<b class="kz">–</b></div><div>Yeri bilinen kritik kişi<b class="kb">–</b></div></div>`;
     kap.appendChild(kart);
     const canvas = kart.querySelector("canvas");
     canvas.addEventListener("click", haritaTikla);
@@ -1401,6 +1457,8 @@ function canliKur() {
   $("grafikLejant").innerHTML = kodlar.map(k => `<span><i class="kare" style="background:${SEN_RENK[k]}"></i>${SENARYOLAR[k].ad}</span>`).join("") +
     `<span>┄ yazılan kritik mesaj</span>`;
   $("saat").innerHTML = `00:00 <small>/ ${saatYaz(canli.sims[0].SURE)}</small>`;
+  $("afetzedeNotu").textContent = "yerinden kıpırdamaz" + (P.enkazMenzil
+    ? ` · enkaz altındakinin telefonu yalnızca ${P.enkazMenzilMin}–${P.enkazMenzilMax} m uzağa ulaşır` : "");
   canli.calisiyor = !matchMedia("(prefers-reduced-motion: reduce)").matches;
   canliOzetGuncelle();
   oynatYazi();
@@ -1424,21 +1482,19 @@ function modSec(m) {
 function hizYazi() { const v = +$("hizKaydir").value; $("hizEt").textContent = `1 sn'de ≈ ${(v * 60 / 60).toFixed(0)} dk`; }
 $("hizKaydir").addEventListener("input", hizYazi);
 
-// Ekrandaki renkler: yayalar henüz kurtarmaya ULAŞMAMIŞ en acil mesajın rengini alır;
-// afetzedeler kendi kritik çağrılarının durumunu gösterir (bekliyor / ulaştı).
+// Ekrandaki durum: yayalar henüz kurtarmaya ULAŞMAMIŞ en acil mesajın rengini alır;
+// bir afetzedenin herhangi bir mesajı kurtarma ekibine ulaştıysa yeri tespit edilmiş sayılır.
 function renkDurumu(s) {
-  const n = s.H.n, na = s.H.na, ul = s.ulasma, tas = new Int8Array(n), cagri = new Int8Array(na);
+  const n = s.H.n, na = s.H.na, ul = s.ulasma, tas = new Int8Array(n), tespit = new Uint8Array(na);
   for (let p = 0; p < n; p++) {
     const L = s.liste[p]; let e = 0;
     for (let q = 0; q < L.length; q++) { const m = L[q]; if (!ul.has(m) && s.D[m] > e) { e = s.D[m]; if (e === 4) break; } }
     tas[p] = e;
   }
-  for (let m = 0; m < s.k; m++) {
-    const src = s.M[m].k;
-    if (src < na && kritikMi(s.D[m])) { if (!ul.has(m)) cagri[src] = 1; else if (cagri[src] === 0) cagri[src] = 2; }
-  }
-  let bekleyen = 0; for (let i = 0; i < na; i++) if (cagri[i] === 1) bekleyen++;
-  return { tas, cagri, bekleyen };
+  for (const m of ul.keys()) { const src = s.M[m].k; if (src < na) tespit[src] = 1; }
+  let kritik = 0, kritikTespit = 0;
+  for (let i = 0; i < na; i++) if (kritikMi(s.durum[i])) { kritik++; if (tespit[i]) kritikTespit++; }
+  return { tas, tespit, kritik, kritikTespit };
 }
 function haritaCiz(k, s) {
   const c = k.canvas, dpr = window.devicePixelRatio || 1, w = c.clientWidth;
@@ -1481,12 +1537,12 @@ function haritaCiz(k, s) {
     ctx.fillStyle = DURUM_RENK[rd.tas[i]];
     ctx.beginPath(); ctx.arc(X(i), Y(i), r0, 0, 2 * Math.PI); ctx.fill();
   }
-  // afetzedeler (eşkenar dörtgen)
+  // afetzedeler (eşkenar dörtgen): renk kendi durumu; dolu = yeri henüz bilinmiyor, içi boş = yeri tespit edildi
   for (let i = 0; i < H.na; i++) {
-    const r = r0 * 1.9, x = X(i), y = Y(i), d = rd.cagri[i];
+    const r = r0 * 1.9, x = X(i), y = Y(i), renk = DURUM_RENK[s.durum[i]];
     ctx.beginPath(); ctx.moveTo(x, y - r); ctx.lineTo(x + r, y); ctx.lineTo(x, y + r); ctx.lineTo(x - r, y); ctx.closePath();
-    if (d === 1) { ctx.fillStyle = DURUM_RENK[4]; ctx.fill(); }                       // çağrısı bekliyor
-    else { ctx.strokeStyle = d === 2 ? DURUM_RENK[1] : DURUM_RENK[0]; ctx.lineWidth = 1.6 * dpr; ctx.stroke(); }   // ulaştı / kritik çağrısı yok
+    if (rd.tespit[i]) { ctx.strokeStyle = renk; ctx.lineWidth = 1.6 * dpr; ctx.stroke(); }
+    else { ctx.fillStyle = renk; ctx.fill(); }
   }
   // senaryoya göre farklı sonuçlanan afetzedeler
   if (canli.fark && $("farkVurgu").checked) {
@@ -1507,7 +1563,7 @@ function canliIstatistik(k, s) {
   k.ko.textContent = s.kritikOlusan ? `%${(100 * s.kritikUlasan / s.kritikOlusan).toFixed(0)}` : "–";
   const z = s.zamanindaOnbellek;
   k.kz.textContent = z && z[1] >= 5 ? `%${(100 * z[0] / z[1]).toFixed(0)}` : "–";   // çok az mesajla oran yanıltır
-  if (s.renkOnbellek) k.kb.textContent = `${s.renkOnbellek.bekleyen} / ${s.H.na}`;
+  if (s.renkOnbellek) k.kb.textContent = `${s.renkOnbellek.kritikTespit} / ${s.renkOnbellek.kritik}`;
 }
 // "Zaman sınırı içinde ulaşma" canlı hesabı: yalnızca yazılalı en az zaman sınırı kadar olmuş kritik
 // mesajlar sayılır. Yeni yazılan mesajlar henüz şansını kullanmadığı için oranı haksız yere düşürmez.
@@ -1530,15 +1586,15 @@ function canliOzetGuncelle() {
     const na = sims[0].H.na, f = new Uint8Array(na);
     let farkli = 0;
     for (let i = 0; i < na; i++) {
-      const c0 = sims[0].renkOnbellek.cagri[i];
-      if (sims.some(s => s.renkOnbellek.cagri[i] !== c0)) { f[i] = 1; farkli++; }
+      const t0 = sims[0].renkOnbellek.tespit[i];
+      if (sims.some(s => s.renkOnbellek.tespit[i] !== t0)) { f[i] = 1; farkli++; }
     }
     canli.fark = f;
-    const A = sims.find(s => s.kod === "A"), D = sims.find(s => s.kod === "D");
-    let dUlasti = 0;
-    for (let i = 0; i < na; i++) if (D.renkOnbellek.cagri[i] === 2 && A.renkOnbellek.cagri[i] === 1) dUlasti++;
-    $("farkOzet").textContent = `Şu an ${farkli} afetzedenin durumu senaryoya göre farklı. ` +
-      `Kritik çağrısı D'de kurtarma ekibine ulaşmış ama A'da hâlâ yolda olan afetzede: ${dUlasti}.`;
+    const A = sims.find(s => s.kod === "A"), D = sims.find(s => s.kod === "D"), durum = sims[0].durum;
+    let sadeceD = 0;
+    for (let i = 0; i < na; i++) if (kritikMi(durum[i]) && D.renkOnbellek.tespit[i] && !A.renkOnbellek.tespit[i]) sadeceD++;
+    $("farkOzet").textContent = `Şu an ${farkli} afetzedenin yerinin bilinip bilinmediği senaryoya göre değişiyor. ` +
+      `Yeri D'de tespit edilmiş ama A'da henüz bilinmeyen kritik afetzede (enkaz altı ya da yaralı): ${sadeceD}.`;
   } else { canli.fark = null; $("farkOzet").textContent = ""; }
   seciliYaz();
 }
@@ -1566,8 +1622,10 @@ function seciliYaz() {
     return;
   }
   const mesajlar = seciliMesajlar(canli.sims[0], i);
-  let html = `<p class="not">Afetzede ${i} · şu ana kadar ${mesajlar.length} kritik mesaj yazdı.</p>`;
-  if (!mesajlar.length) html += `<p class="not">Henüz kritik mesajı yok; simülasyon ilerledikçe burası dolar.</p>`;
+  const s0 = canli.sims[0], menzil = s0.H.r ? s0.H.r[i] : s0.P.menzil;
+  let html = `<p class="not">Afetzede ${i} · <b style="color:${DURUM_RENK[s0.durum[i]]}">${DURUM_ADI[s0.durum[i]]}</b> · telefon menzili ${menzil.toFixed(0)} m · şu ana kadar ${mesajlar.length} kritik mesaj yazdı.</p>`;
+  if (!kritikMi(s0.durum[i])) html += `<p class="not">Bu kişi kritik durumda değil; yalnızca enkaz altı ve yaralı mesajları izlenir.</p>`;
+  if (!mesajlar.length && kritikMi(s0.durum[i])) html += `<p class="not">Henüz mesaj yazmadı; simülasyon ilerledikçe burası dolar.</p>`;
   else for (const s of canli.sims) {
     let ul = 0, enHizli = Infinity, sicrama = 0; const tasiyan = new Set();
     for (const m of mesajlar) {
@@ -1713,10 +1771,10 @@ $("topluBasla").addEventListener("click", async () => {
   topluIptal = false; $("topluBasla").disabled = true; $("topluDur").disabled = false; $("topluSonuc").innerHTML = "";
   const satirlar = [], toplam = P.tekrar * 4; let yapilan = 0; const bas = performance.now();
   dongu: for (let tohum = P.tohum; tohum < P.tohum + P.tekrar; tohum++) {
-    const M = mesajlariOlustur(P, new Zar(tohum + 1000000));   // dört senaryo aynı mesajları paylaşır
+    const gun = gunuHazirla(P, tohum);   // dört senaryo aynı afet gününü paylaşır
     for (const k of "ABCD") {
       if (topluIptal) break dongu;
-      satirlar.push({ senaryo: k, tohum, ...new Sim(P, k, tohum, M).calistir() });
+      satirlar.push({ senaryo: k, tohum, ...new Sim(P, k, tohum, gun).calistir() });
       yapilan++;
       $("topluCubuk").style.width = (100 * yapilan / toplam) + "%";
       const gecen = (performance.now() - bas) / 1000, kalan = gecen / yapilan * (toplam - yapilan);
@@ -1818,13 +1876,13 @@ $("taramaBasla").addEventListener("click", async () => {
   try { boyutKontrol(P); } catch (e) { $("taramaDurum").textContent = e.message; return; }
   taramaIptal = false; $("taramaBasla").disabled = true; $("taramaDur").disabled = false; $("taramaSonuc").innerHTML = "";
   const sonuc = {}, toplam = hizlar.length * tekrar * 4; let yapilan = 0; const bas = performance.now();
-  const mesajOnbellek = new Map();   // mesajlar hıza bağlı değil: her tohum için bir kez üretilir
+  const gunOnbellek = new Map();   // afet günü hıza bağlı değil: her tohum için bir kez hazırlanır
   dongu: for (const h of hizlar) {
     sonuc[h] = { A: [], B: [], C: [], D: [] };
     for (let tohum = P.tohum; tohum < P.tohum + tekrar; tohum++) for (const k of "ABCD") {
       if (taramaIptal) break dongu;
-      if (!mesajOnbellek.has(tohum)) mesajOnbellek.set(tohum, mesajlariOlustur(P, new Zar(tohum + 1000000)));
-      const r = new Sim({ ...P, hiz: h }, k, tohum, mesajOnbellek.get(tohum)).calistir();
+      if (!gunOnbellek.has(tohum)) gunOnbellek.set(tohum, gunuHazirla(P, tohum));
+      const r = new Sim({ ...P, hiz: h }, k, tohum, gunOnbellek.get(tohum)).calistir();
       sonuc[h][k].push({ u: r.kritik_ulasma, z: r.kritik_zamaninda });
       yapilan++; $("taramaCubuk").style.width = (100 * yapilan / toplam) + "%";
       const gecen = (performance.now() - bas) / 1000;

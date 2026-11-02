@@ -1,8 +1,13 @@
 // JavaScript simülasyon çekirdeğini Python not defterinin sonuçlarıyla karşılaştırır.
 // Kullanım (afet_simulasyon klasöründen):  node uygulama/dogrula.js
 // index.html içindeki <script id="fflate"> ve <script id="cekirdek"> bloklarını aynen çalıştırır,
-// yani tarayıcıdaki kodun kendisi test edilir.
+// yani tarayıcıdaki kodun kendisi test edilir. Python sonuçları not defterinin yazdığı CSV'lerden okunur:
+// sonuclar.csv (varsayılan, 30 tekrar), sonuclar_eski.csv (eski model, 30 tekrar), duyarlilik.csv (hız, 10 tekrar).
+//
+// Not: Rastgele sayı üreteçleri farklı olduğu için aynı tohum iki dilde farklı bir afet gününe karşılık gelir.
+// Bu yüzden tek tek tohumlar değil, ortalamalar karşılaştırılır. 10 tekrarlık satırlarda birkaç puanlık fark normaldir.
 const fs = require("fs"), path = require("path"), vm = require("vm");
+const kok = path.join(__dirname, "..");
 
 const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
 const blok = id => {
@@ -14,52 +19,56 @@ const ctx = vm.createContext({ TextEncoder, console });
 ctx.self = ctx;
 vm.runInContext(blok("fflate"), ctx);
 vm.runInContext(blok("cekirdek"), ctx);
-const { Sim, Zar, mesajlariOlustur } = vm.runInContext("({ Sim, Zar, mesajlariOlustur })", ctx);
+const { Sim, gunuHazirla } = vm.runInContext("({ Sim, gunuHazirla })", ctx);
 
 // Python AYARLAR'ın karşılığı
 const VARSAYILAN = {
   alan: 2000, sureDk: 120, ekSureDk: 30, nAfetzede: 40, nYaya: 150, menzil: 40, kurulum: 8, hiz: 1000,
   paylasimliBant: true, maksBaglanti: 4, bostaKapat: true, ekBayt: 30, maksHop: 10,
+  sabitDurum: true, enkazMenzil: true, enkazMenzilMin: 5, enkazMenzilMax: 10,
   yayaHizMin: 0.5, yayaHizMax: 1.5, beklemeMaks: 120, toplanmaOlasilik: 0.3,
   afetzedeAralikDk: 15, yayaAralikDk: 60, zamanSiniriDk: 30,
 };
-const ESKI = { ...VARSAYILAN, ekSureDk: 0, maksBaglanti: 0, paylasimliBant: false };
+const ESKI = { ...VARSAYILAN, ekSureDk: 0, maksBaglanti: 0, paylasimliBant: false, sabitDurum: false, enkazMenzil: false };
 
-function calistir(P, tekrar) {
-  const top = {}, bas = Date.now();
-  for (const k of "ABCD") top[k] = { kritik_ulasma: 0, kritik_zamaninda: 0, ort_paket_bayt: 0 };
+function csvOku(dosya) {
+  const satirlar = fs.readFileSync(path.join(kok, dosya), "utf8").replace(/^﻿/, "").trim().split(/\r?\n/);
+  const bas = satirlar[0].split(",");
+  return satirlar.slice(1).map(s => Object.fromEntries(s.split(",").map((v, i) => [bas[i], v])));
+}
+function pythonOrtalama(satirlar, filtre = () => true) {
+  const o = {};
+  for (const k of "ABCD") {
+    const r = satirlar.filter(s => s.senaryo.startsWith(k + ":") && filtre(s));
+    o[k] = ["kritik_ulasma", "kritik_zamaninda", "ort_paket_bayt"].map(c => r.reduce((a, s) => a + +s[c], 0) / r.length);
+  }
+  return o;
+}
+function jsOrtalama(P, tekrar) {
+  const o = {};
+  for (const k of "ABCD") o[k] = [0, 0, 0];
   for (let tohum = 1; tohum <= tekrar; tohum++) {
-    const M = mesajlariOlustur(P, new Zar(tohum + 1000000));   // dört senaryo aynı mesajları paylaşır
+    const gun = gunuHazirla(P, tohum);   // dört senaryo aynı afet gününü paylaşır
     for (const k of "ABCD") {
-      const s = new Sim(P, k, tohum, M).calistir();
-      for (const c in top[k]) top[k][c] += s[c] / tekrar;
+      const s = new Sim(P, k, tohum, gun).calistir();
+      o[k][0] += s.kritik_ulasma / tekrar; o[k][1] += s.kritik_zamaninda / tekrar; o[k][2] += s.ort_paket_bayt / tekrar;
     }
   }
-  return { top, sn: (Date.now() - bas) / 1000 };
+  return o;
 }
 
-// Python sonuçları: sonuclar.csv (30 tekrar) ve duyarlilik.csv (10 tekrar), not defterinin çıktısından
-const PYTHON = [
-  ["Varsayılan (1000 B/sn), 30 tekrar", VARSAYILAN, 30,
-    { A: [92.1, 74.6, 148.3], B: [92.1, 74.6, 160.3], C: [92.1, 74.7, 78.0], D: [92.1, 74.7, 78.0] }],
-  ["Eski model, 30 tekrar", ESKI, 30,
-    { A: [78.2, 66.7], B: [78.2, 66.7], C: [78.2, 66.9], D: [78.2, 66.9] }],
-  ["HIZ = 25 B/sn, 10 tekrar", { ...VARSAYILAN, hiz: 25 }, 10,
-    { A: [52.9, 18.7], B: [49.5, 17.3], C: [75.0, 35.7], D: [92.1, 68.6] }],
-  ["HIZ = 50 B/sn, 10 tekrar", { ...VARSAYILAN, hiz: 50 }, 10,
-    { A: [76.1, 38.0], B: [74.3, 35.2], C: [91.0, 65.8], D: [94.1, 75.4] }],
-  ["HIZ = 100 B/sn, 10 tekrar", { ...VARSAYILAN, hiz: 100 }, 10,
-    { A: [91.5, 67.4], B: [90.4, 65.1], C: [94.3, 75.0], D: [94.4, 76.5] }],
+const sonuclar = csvOku("sonuclar.csv"), eski = csvOku("sonuclar_eski.csv"), duy = csvOku("duyarlilik.csv");
+const DENEMELER = [
+  ["Varsayılan (1000 B/sn), 30 tekrar", VARSAYILAN, 30, pythonOrtalama(sonuclar)],
+  ["Eski model, 30 tekrar", ESKI, 30, pythonOrtalama(eski)],
+  ...[25, 50, 100, 400].map(h => [`HIZ = ${h} B/sn, 10 tekrar`, { ...VARSAYILAN, hiz: h }, 10, pythonOrtalama(duy, s => +s.HIZ === h)]),
 ];
 
 const f = v => v.toFixed(1).padStart(6);
-for (const [ad, P, tekrar, py] of PYTHON) {
-  const { top, sn } = calistir(P, tekrar);
-  console.log(`\n=== ${ad}  (${sn.toFixed(1)} sn) ===`);
+for (const [ad, P, tekrar, py] of DENEMELER) {
+  const bas = Date.now(), js = jsOrtalama(P, tekrar);
+  console.log(`\n=== ${ad}  (${((Date.now() - bas) / 1000).toFixed(1)} sn) ===`);
   console.log("senaryo   ulaşma JS / Py     30dk JS / Py     paket JS / Py");
-  for (const k of "ABCD") {
-    const j = top[k], p = py[k];
-    console.log(`   ${k}     ${f(j.kritik_ulasma)} /${f(p[0])}   ${f(j.kritik_zamaninda)} /${f(p[1])}` +
-      (p[2] ? `   ${f(j.ort_paket_bayt)} /${f(p[2])}` : ""));
-  }
+  for (const k of "ABCD")
+    console.log(`   ${k}     ${f(js[k][0])} /${f(py[k][0])}   ${f(js[k][1])} /${f(py[k][1])}   ${f(js[k][2])} /${f(py[k][2])}`);
 }
