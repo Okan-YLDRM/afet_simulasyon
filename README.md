@@ -13,7 +13,7 @@ kritik mesajların ulaşmasına etkisini ölçmektir.
 | Kişiler | 40 afetzede (sabit), 150 yaya (rastgele hedef modeliyle yürür), 5 toplanma alanında kurtarma ekibi |
 | Bağlantı | 40 m menzil, 8 sn kurulum; uzaklaşınca kopar ve yarım kalan paket kaybolur |
 | Kapasite | Her telefonun toplam hızı `HIZ`; bağlantıları arasında paylaşılır |
-| Bağlantı sınırı | Bir telefon aynı anda en fazla 4 bağlantı sürdürür; aktaracak bir şey kalmayınca bağlantı kapanır |
+| Bağlantı sınırı | Bir telefon aynı anda en fazla 4 bağlantı sürdürür; aktaracak bir şey kalmayınca bağlantı kapanır. Uygulama Nearby Connections `P2P_CLUSTER` kullandığı için gerçek sınır bilinmiyor; Hücre 8b'ye göre sonuçlar bu değere neredeyse duyarsız |
 | Mesajlar | Enkaz altı, Yaralı (kritik), İhtiyaç, Güvende; en fazla 10 sıçrama |
 
 Karşılaştırılan senaryolar:
@@ -41,6 +41,9 @@ davranışını (çift başına tam hız, sınırsız bağlantı, ek süre yok) 
   Kritik mesajların yaklaşık %92'si ulaşıyor. Bu hızda darboğaz bant genişliği değil, insanların karşılaşma fırsatı.
 - Hız düştükçe senaryolar belirgin şekilde ayrışıyor. 25 B/sn'de kritik mesajların 30 dk içinde ulaşma oranı
   ham metinde %19, anlamsal kodlamada %36, anlamsal kodlama + öncelikte %69.
+- Bağlantı sınırı (1, 2, 4, 8, sınırsız) sonuçları neredeyse değiştirmiyor. Tek istisna: Telefon aynı anda
+  yalnızca 1 bağlantı tutabiliyor ve bu bağlantıyı aktarım bitince kapatmıyorsa kritik mesajların ulaşma oranı
+  %95'ten %88'e düşüyor. Uygulama bu davranışa sahipse, aktarım bitince bağlantıyı kapatmak faydalı olur.
 - Kısa mesajlarda gzip mesajı küçültmek yerine büyütüyor (gzip başlığı yaklaşık 18 bayt).
 
 ## Çalıştırma
@@ -52,7 +55,8 @@ pip install -r requirements.txt
 ```
 
 Ardından `AfetMesaj_Simulasyon.ipynb` dosyasını VS Code veya Jupyter'de açıp hücreleri sırayla çalıştırın.
-Deneyler tüm işlemci çekirdeklerinde paralel çalışır; 16 çekirdekte notebook'un tamamı yaklaşık 3 dakika sürer.
+Deneyler tüm işlemci çekirdeklerinde paralel çalışır; 16 çekirdekte notebook'un tamamı yaklaşık 8-9 dakika sürer
+(bunun yaklaşık 5 dakikası Hücre 8b'deki bağlantı sınırı analizi).
 
 Notebook'u komut satırından çalıştırmak için:
 
@@ -70,4 +74,5 @@ jupyter nbconvert --to notebook --execute --inplace AfetMesaj_Simulasyon.ipynb
 | `sonuclar.csv` | 4 senaryo × 30 tekrar (varsayılan ayarlar) |
 | `sonuclar_olculen.csv` | Aynı deney, telefonlarda ölçülen kurulum süresi ve hızla |
 | `duyarlilik.csv` | 6 farklı hız × 4 senaryo × 10 tekrar |
+| `baglanti_duyarlilik.csv` | Bağlantı sınırı ve boşta kapatma seçenekleri × 2 hız × 4 senaryo × 10 tekrar |
 | `sonuc_grafik.png`, `duyarlilik_grafik.png`, `harita.png` | Grafikler |
