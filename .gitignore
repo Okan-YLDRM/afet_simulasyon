@@ -1,0 +1,16 @@
+# Python sanal ortamı
+.venv/
+venv/
+
+# Python önbellek dosyaları
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editör / işletim sistemi
+.vscode/
+Thumbs.db
+Desktop.ini
+.DS_Store
