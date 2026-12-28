@@ -1,8 +1,9 @@
-"""Rapordaki 280 simülasyon çalıştırmasını yapar ve sonuçları veri/sonuclar_saha_kalibre.csv dosyasına yazar.
+"""Rapordaki 420 simülasyon çalıştırmasını yapar ve sonuçları veri/sonuclar_saha_kalibre.csv dosyasına yazar.
 
-E1: afetzedeler ağır enkaz altında (N4), hız 25-1000 bayt/sn, 4 senaryo x 10 tohum
-E2: hız 50 bayt/sn, afetzedeler açık alanda ve hafif enkaz altında (N3), 4 senaryo x 10 tohum
-Yarıda kalırsa yeniden çalıştırın: bitmiş çalıştırmaları atlar. İki çekirdekte yaklaşık 15-20 dakika sürer.
+E1: afetzedeler ağır enkaz altında (N4), hız 25-1000 bayt/sn, 6 senaryo x 10 tohum
+E2: hız 50 bayt/sn, afetzedeler açık alanda ve hafif enkaz altında (N3), 6 senaryo x 10 tohum
+(A-D ana karşılaştırma; E-F yapılandırılmış metin ek analizi)
+Yarıda kalırsa yeniden çalıştırın: bitmiş çalıştırmaları atlar. İki çekirdekte yaklaşık 25-30 dakika sürer.
 """
 import sys, itertools, pandas as pd
 from multiprocessing import Pool

@@ -13,7 +13,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 os.makedirs("grafikler", exist_ok=True)
-pd.set_option("display.width", 140)
+pd.set_option("display.width", 220)
+pd.set_option("display.max_columns", None)
 
 
 def baslik(metin):
@@ -65,10 +66,13 @@ plt.tight_layout()
 plt.savefig("grafikler/sekil7_baglanma_suresi.png", dpi=200)
 
 # ---------------------------------------------------------------- Simülasyon
-sim = pd.read_csv("veri/sonuclar_saha_kalibre.csv")
+sim_tum = pd.read_csv("veri/sonuclar_saha_kalibre.csv")
+DORT = ["A: Ham metin", "B: gzip", "C: Anlamsal", "D: Anlamsal + öncelik"]
+# Ana karşılaştırma dört senaryo üzerinden yapılır; E ve F (yapılandırılmış metin) en sonda ayrıca incelenir.
+sim = sim_tum[sim_tum.senaryo.isin(DORT)].copy()
 sim["kritik_disi"] = ((sim.tum_ulasma * sim.mesaj_sayisi - sim.kritik_ulasma * sim.kritik_sayisi)
                       / (sim.mesaj_sayisi - sim.kritik_sayisi))
-print(f"\nToplam çalıştırma sayısı: {len(sim)}")
+print(f"\nToplam çalıştırma sayısı: {len(sim_tum)} (ana karşılaştırma A-D: {len(sim)})")
 
 baslik("Ortalama paket boyutu (bayt, 30 baytlık taşıma ek yükü hariç)")
 print((sim.groupby("senaryo").ort_paket_bayt.mean() - 30).round(1))
@@ -113,4 +117,28 @@ plt.legend(frameon=False)
 plt.ylim(0, 70)
 plt.tight_layout()
 plt.savefig("grafikler/sekil8_kritik_ulasma.png", dpi=200)
+
+# ---------------------------------------------------------------- Ek analiz: yapılandırılmış metin
+baslik("Tablo 7 - Farkın kaynağı: ikili kodlama mı, forma dönüştürme mi? (ağır enkaz)")
+EF = ["E: Yapılandırılmış metin", "F: Yapılandırılmış metin + öncelik"]
+if sim_tum.senaryo.isin(EF).any():
+    tum = sim_tum.copy()
+    tum["kritik_disi"] = ((tum.tum_ulasma * tum.mesaj_sayisi - tum.kritik_ulasma * tum.kritik_sayisi)
+                          / (tum.mesaj_sayisi - tum.kritik_sayisi))
+    print("Ortalama paket boyutu (bayt, ek yük hariç):")
+    print((tum.groupby("senaryo").ort_paket_bayt.mean() - 30).round(1))
+    t1 = tum[tum.deney == "E1"]
+    sec = ["A: Ham metin", "E: Yapılandırılmış metin", "C: Anlamsal", "F: Yapılandırılmış metin + öncelik", "D: Anlamsal + öncelik"]
+    print(t1.pivot_table(index="HIZ", columns="senaryo", values="kritik_ulasma")[sec].round(1))
+    print("\nEşleştirilmiş Wilcoxon testleri (10 tohum):")
+    for h, g in t1.groupby("HIZ"):
+        p = g.pivot(index="tohum", columns="senaryo", values="kritik_ulasma")
+        def w(x, y):
+            return stats.wilcoxon(p[x], p[y]).pvalue if (p[x] != p[y]).any() else float("nan")
+        print(f"{h:>5} bayt/sn: E-A p = {w(EF[0], 'A: Ham metin'):.4f} | C-E p = {w('C: Anlamsal', EF[0]):.4f}"
+              f" | D-F p = {w('D: Anlamsal + öncelik', EF[1]):.4f} | F-E p = {w(EF[1], EF[0]):.4f}")
+    print("\n50 bayt/sn, ortama göre:")
+    t2 = pd.concat([tum[tum.deney == "E2"], t1[t1.HIZ == 50]])
+    print(t2.pivot_table(index="ortam", columns="senaryo", values="kritik_ulasma")[sec].round(1))
+
 print("\nGrafikler grafikler/ klasörüne kaydedildi.")

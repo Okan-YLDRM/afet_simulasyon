@@ -4,6 +4,8 @@ Deprem sonrası 2 km x 2 km'lik bir mahallede internetsiz telefon ağını 1 san
 adımlarla canlandırır. Dört senaryo karşılaştırılır:
   A: ham metin, geliş sırası     B: gzip, geliş sırası
   C: anlamsal paket, geliş sırası D: anlamsal paket, öncelik sırası (uygulamadaki yöntem)
+  E: kısa yapılandırılmış metin (anlamsal paketle aynı bilgiler, metin olarak), geliş sırası
+  F: kısa yapılandırılmış metin, öncelik sırası
 
 Saha ölçümleri iki ayarla aktarılır:
   MENZIL / KURULUM              : açık alandaki telefonlar (AFAD N1: 57,3 m, 2,0 sn)
@@ -49,7 +51,11 @@ SENARYOLAR = {
     "B: gzip": ("gzip", False),
     "C: Anlamsal": ("anlamsal", False),
     "D: Anlamsal + öncelik": ("anlamsal", True),
+    "E: Yapılandırılmış metin": ("yapisal", False),
+    "F: Yapılandırılmış metin + öncelik": ("yapisal", True),
 }
+# E ve F, farkın ikili kodlamadan mı yoksa mesajın forma dönüştürülmesinden mi geldiğini ayırmak için eklenmiştir.
+DURUM_KISA = {ENKAZ: "ENKAZ", YARALI: "YARALI", IHTIYAC: "IHTIYAC", GUVENDE: "GUVENDE"}
 
 
 # ----- Gerçekçi mesajlar ve boyutları -----
@@ -82,7 +88,7 @@ IHTIYACLAR = ["su ve battaniye", "çadır", "bebek maması", "ilaç", "ekmek ve 
 
 
 def mesaj_boyutlari(durum, rng):
-    """Bir mesaj üretir; üç biçimdeki boyutunu (bayt) döndürür: ham, gzip, anlamsal."""
+    """Bir mesaj üretir; dört biçimdeki boyutunu (bayt) döndürür: ham, gzip, anlamsal, yapılandırılmış metin."""
     alanlar = dict(
         kim=rng.choice(KIMLER), kat=int(rng.integers(1, 8)), sayi=int(rng.integers(1, 9)),
         ihtiyac=rng.choice(IHTIYACLAR),
@@ -94,7 +100,12 @@ def mesaj_boyutlari(durum, rng):
     ham = len(metin.encode("utf-8"))
     sikistirilmis = len(gzip.compress(metin.encode("utf-8"), mtime=0))
     anlamsal = 20 + min(60, len(not_.encode("utf-8")))   # uygulamadaki PaketKodlayici ile aynı
-    return ham, sikistirilmis, anlamsal
+    # Yapılandırılmış metin: paketteki bilgilerin aynısı, ayırıcılı düz metin olarak.
+    # durum;kişi;enlem,boylam;zaman;mesaj kimliği;sıçrama;not  (yeni rastgele sayı çekilmez, diğer sonuçlar değişmez)
+    enlem, boylam = alanlar["konum"].split(", ")
+    yapisal_metin = f"{DURUM_KISA[durum]};{alanlar['sayi']};{enlem},{boylam};1675900800;1a2b3c4d;0;{not_}"
+    yapisal = len(yapisal_metin.encode("utf-8"))
+    return ham, sikistirilmis, anlamsal, yapisal
 
 
 
@@ -161,7 +172,7 @@ class Hareket:
 # ----- Simülasyonun kalbi -----
 def mesajlari_olustur(A, rng):
     """Kim, ne zaman, hangi türde mesaj gönderecek? Hepsini baştan belirler."""
-    mesajlar = []   # her eleman: (zaman, kaynak, durum, ham, gzip, anlamsal)
+    mesajlar = []   # her eleman: (zaman, kaynak, durum, ham, gzip, anlamsal, yapisal)
     na, ny = A["N_AFETZEDE"], A["N_YAYA"]
     kisiler = [(i, A["AFETZEDE_ARALIK"], [ENKAZ, YARALI, IHTIYAC, GUVENDE], [0.3, 0.3, 0.25, 0.15])
                for i in range(na)]
@@ -180,12 +191,12 @@ def mesajlari_olustur(A, rng):
 def simule_et(bicim, oncelikli, tohum, A=AYARLAR):
     """Tek bir simülasyon çalıştırır ve sonuçları sözlük olarak döndürür.
 
-    bicim: "ham", "gzip" veya "anlamsal"   |   oncelikli: True ise acil mesajlar önce gider
+    bicim: "ham", "gzip", "anlamsal" veya "yapisal"   |   oncelikli: True ise acil mesajlar önce gider
     tohum: rastgelelik tohumu. Aynı tohum = aynı hareketler ve aynı mesajlar.
     """
     H = Hareket(A, np.random.default_rng(tohum))                  # hareket için ayrı zar
     mesajlar = mesajlari_olustur(A, np.random.default_rng(tohum + 1_000_000))  # mesajlar için ayrı zar
-    sutun = {"ham": 3, "gzip": 4, "anlamsal": 5}[bicim]
+    sutun = {"ham": 3, "gzip": 4, "anlamsal": 5, "yapisal": 6}[bicim]
     boyut = [m[sutun] + A["EK_BAYT"] for m in mesajlar]
     durum = [m[2] for m in mesajlar]
     olusma = [m[0] for m in mesajlar]

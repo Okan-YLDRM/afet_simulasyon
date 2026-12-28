@@ -7,12 +7,12 @@ Bu paket, "Deprem Sonrası İnternetsiz Akıllı Telefon Ağlarında Anlamsal S�
 | Dosya | Açıklama |
 | --- | --- |
 | `AfetMesaj_Rapor_Sonuclari.ipynb` | Google Colab defteri. Tek başına çalışır, diğer dosyalara ihtiyaç duymaz. |
-| `simulasyon.py` | Simülasyon çekirdeği: hareket modeli, mesaj üretimi, taşı-ilet, 4 senaryo |
-| `deneyler.py` | Rapordaki 280 çalıştırmayı yapar (E1: 5 hız, E2: 3 ortam; 4 senaryo × 10 tohum) |
+| `simulasyon.py` | Simülasyon çekirdeği: hareket modeli, mesaj üretimi, taşı-ilet, 6 senaryo (A-D ana karşılaştırma, E-F yapılandırılmış metin) |
+| `deneyler.py` | Rapordaki 420 çalıştırmayı yapar (E1: 5 hız, E2: 3 ortam; 6 senaryo × 10 tohum) |
 | `analiz.py` | Tablo 5, Tablo 6, istatistiksel testler, Şekil 7 ve Şekil 8 |
 | `veri/saha_baglanma_olcumleri.csv` | AFAD saha ölçümleri: her denemenin bağlanma süresi (ms) |
 | `veri/saha_menzil_olcumleri.csv` | AFAD saha ölçümleri: menzil denemeleri (m) |
-| `veri/sonuclar_saha_kalibre.csv` | 280 simülasyon çalıştırmasının sonuçları |
+| `veri/sonuclar_saha_kalibre.csv` | 420 simülasyon çalıştırmasının sonuçları |
 | `grafikler/` | analiz.py'nin ürettiği grafikler |
 
 ## Çalıştırma
@@ -23,7 +23,7 @@ Bu paket, "Deprem Sonrası İnternetsiz Akıllı Telefon Ağlarında Anlamsal S�
 
 ```
 pip install numpy pandas scipy matplotlib
-python deneyler.py   # 280 çalıştırma, yaklaşık 15-20 dakika (kayıtlı sonuçlar varsa atlanır)
+python deneyler.py   # 420 çalıştırma, yaklaşık 25-30 dakika (kayıtlı sonuçlar varsa atlanır)
 python analiz.py     # tablolar, testler ve grafikler
 ```
 
