@@ -23,7 +23,7 @@
   /* mesaj türleri (uygulamadaki renklerle aynı) */
   --enkaz: #e5484d; --yarali: #f2803a; --ihtiyac: #f2c94c; --guvende: #3fb37f; --bos: #4f5f70;
   /* senaryolar (kategorik sıra) */
-  --sA: #3987e5; --sB: #d95926; --sC: #199e70; --sD: #c98500;
+  --sA: #3987e5; --sB: #d95926; --sC: #199e70; --sD: #c98500; --sE: #8a5cc7; --sF: #c2417a;
   --baslik: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
   --govde: "IBM Plex Sans", system-ui, sans-serif;
   --sayi: "IBM Plex Mono", ui-monospace, monospace;
@@ -75,6 +75,13 @@ input[type=number]:hover, select:hover { border-color: #3b4b5d; }
 .hizbant .durum { color: var(--yazi2); font-size: 13px; }
 .saha { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12.5px; color: var(--yazi2); }
 .saha b { color: var(--yazi); font-family: var(--sayi); font-weight: 600; }
+.ek-kutu { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: var(--yazi2); cursor: pointer; }
+.ek-kutu input { margin-top: 3px; }
+.ayrisim { display: grid; gap: 10px; }
+.ayrisim .satir { display: grid; grid-template-columns: 90px 1fr 70px; gap: 10px; align-items: center; font-size: 13px; }
+.ayrisim .cubuk { display: flex; height: 26px; border-radius: 6px; overflow: hidden; background: var(--panel2); }
+.ayrisim .cubuk span { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; font-family: var(--sayi); white-space: nowrap; overflow: hidden; }
+.ayrisim .toplam { font-family: var(--sayi); font-weight: 600; text-align: right; }
 
 
 .sekmeler { display: flex; gap: 4px; border-bottom: 1px solid var(--cizgi); }
@@ -225,6 +232,7 @@ td:first-child { font-family: var(--govde); }
     </div>
     <p class="ana-mesaj">Bağlantı yavaşken anlamsal paket ve öncelik fark yaratır; hızlıyken bütün yöntemler aynı sonucu verir. Raporda bu eşik <b>100 bayt/sn</b> olarak bulunmuştur.</p>
     <p class="durum" id="hizDurum" aria-live="polite"></p>
+    <label class="ek-kutu"><input type="checkbox" id="ekSenaryo"><span>Ek senaryoları da göster: <b>E</b> yapılandırılmış kısa metin, <b>F</b> yapılandırılmış metin + öncelik (raporun Tablo 7'si). Bu iki senaryo, farkın mesajı forma dönüştürmekten mi yoksa ikili kodlamadan mı geldiğini ayırır.</span></label>
     <div class="saha"><span>Saha ölçümleri (AFAD):</span><span>açık alan <b>57,3 m</b> · <b>2,0 sn</b></span><span>hafif enkaz <b>23,0 m</b> · <b>2,6 sn</b></span><span>ağır enkaz <b>12,7 m</b> · <b>4,4 sn</b></span></div>
   </section>
   <div class="sekmeler" role="tablist" aria-label="Görünümler">
@@ -244,6 +252,7 @@ td:first-child { font-family: var(--govde); }
       <select id="tekSenaryo" hidden style="width:auto">
         <option value="A">A: Ham metin</option><option value="B">B: gzip</option>
         <option value="C">C: Anlamsal</option><option value="D" selected>D: Anlamsal + öncelik</option>
+        <option value="E">E: Yapılandırılmış metin</option><option value="F">F: Yapılandırılmış metin + öncelik</option>
       </select>
       <button type="button" class="dugme ana" id="oynat">Duraklat</button>
       <button type="button" class="dugme" id="bastan">Baştan başlat</button>
@@ -285,6 +294,7 @@ td:first-child { font-family: var(--govde); }
   <section class="sayfa" id="tarama" role="tabpanel" aria-labelledby="sekme-tarama" hidden>
     <div class="kart">
       <h2>Aktarım hızı düştükçe senaryolar nasıl ayrışıyor?</h2>
+      <p class="not">Üstteki “Ek senaryoları da göster” kutusu işaretlenirse grafik ve tablo E ve F senaryolarını da içerir; tarama da altı senaryoyla çalışır.</p>
       <p class="not">Aşağıdaki grafik raporun Şekil 8'idir (Python, ağır enkaz, her nokta 10 tekrar). “Taramayı başlat” aynı deneyi bu tarayıcıda soldaki ayarlarla yeniden çalıştırır; sonuçlarınız düz çizgiyle, rapordaki değerler kesikli çizgiyle gösterilir. Tohumlar farklı olduğu için birkaç puanlık sapma olağandır.</p>
       <div class="arac">
         <label for="taramaHizlar">Hızlar (bayt/sn)</label>
@@ -309,7 +319,8 @@ td:first-child { font-family: var(--govde); }
 // ============================================================================
 // AfetMesaj simülasyon çekirdeği (Python'daki Hücre 1-4'ün JavaScript karşılığı)
 // Aynı mantık: rastgele hedef hareketi, menzil + kurulum süresi + hız sınırlı
-// bağlantılar, taşı-ilet, 4 senaryo (A ham, B gzip, C anlamsal, D anlamsal+öncelik).
+// bağlantılar, taşı-ilet, 4 ana senaryo (A ham, B gzip, C anlamsal, D anlamsal+öncelik)
+// ve 2 ek senaryo (E yapılandırılmış kısa metin, F yapılandırılmış metin+öncelik).
 // ============================================================================
 const GUVENDE = 1, IHTIYAC = 2, YARALI = 3, ENKAZ = 4;
 const DURUM_ADI = { 1: "Güvende", 2: "İhtiyaç", 3: "Yaralı", 4: "Enkaz altı" };
@@ -320,7 +331,11 @@ const SENARYOLAR = {
   B: { ad: "B: gzip", bicim: "gzip", oncelikli: false },
   C: { ad: "C: Anlamsal", bicim: "anlamsal", oncelikli: false },
   D: { ad: "D: Anlamsal + öncelik", bicim: "anlamsal", oncelikli: true },
+  // Ek senaryolar: paketle aynı bilgiler, noktalı virgülle ayrılmış kısa metin olarak (raporun Tablo 7'si)
+  E: { ad: "E: Yapılandırılmış metin", bicim: "yapisal", oncelikli: false },
+  F: { ad: "F: Yapılandırılmış metin + öncelik", bicim: "yapisal", oncelikli: true },
 };
+const DURUM_KISA = { 1: "GUVENDE", 2: "IHTIYAC", 3: "YARALI", 4: "ENKAZ" };
 
 // Toplanma alanları, alan kenarına oranla (Python'daki 400/1600/1000 m konumları, 2 km için)
 const TOPLANMA_ORAN = [[0.2, 0.2], [0.8, 0.2], [0.5, 0.5], [0.2, 0.8], [0.8, 0.8]];
@@ -380,7 +395,10 @@ function mesajBoyutlari(durum, zar) {
   const metin = doldur(zar.sec(SABLONLAR[durum]), a);
   const not = doldur(zar.sec(NOT_SABLONLARI[durum]), a);
   const b = KODLAYICI.encode(metin);
-  return { ham: b.length, gzip: gzipBoyutu(b), anlamsal: 20 + Math.min(60, KODLAYICI.encode(not).length) };
+  // Yapılandırılmış metin: durum;kişi;enlem,boylam;zaman;kimlik;sıçrama;not (Python'daki simulasyon.py ile aynı)
+  const [enlem, boylam] = a.konum.split(", ");
+  const yapisal = KODLAYICI.encode(`${DURUM_KISA[durum]};${a.sayi};${enlem},${boylam};1675900800;1a2b3c4d;0;${not}`).length;
+  return { ham: b.length, gzip: gzipBoyutu(b), anlamsal: 20 + Math.min(60, KODLAYICI.encode(not).length), yapisal };
 }
 
 function mesajlariOlustur(P, zar) {
@@ -671,7 +689,10 @@ const $ = id => document.getElementById(id);
 const css = getComputedStyle(document.documentElement);
 const RENK = k => css.getPropertyValue(k).trim();
 const DURUM_RENK = { 0: RENK("--bos"), 1: RENK("--guvende"), 2: RENK("--ihtiyac"), 3: RENK("--yarali"), 4: RENK("--enkaz") };
-const SEN_RENK = { A: RENK("--sA"), B: RENK("--sB"), C: RENK("--sC"), D: RENK("--sD") };
+const SEN_RENK = { A: RENK("--sA"), B: RENK("--sB"), C: RENK("--sC"), D: RENK("--sD"), E: RENK("--sE"), F: RENK("--sF") };
+// Ek senaryolar (E, F) isteğe bağlıdır; ana karşılaştırma ve Kruskal-Wallis testi her zaman A-D üzerindedir.
+const ekAcik = () => $("ekSenaryo").checked;
+const LISTE = () => ekAcik() ? "ABCDEF" : "ABCD";
 const ORNEK_A = `/*ORNEK_A*/`;
 const ORNEK_B = `/*ORNEK_B*/`;
 
@@ -688,13 +709,15 @@ const HAZIRLAR = {
 };
 // Raporun Şekil 8'i ve Tablo 5'i (Python, E1 ağır enkaz, 10 tekrar): kritik mesaj ulaşma oranı, %
 const RAPOR_TARAMA = {
-  25:   { A: 22.0, B: 18.7, C: 43.2, D: 55.7 },
-  50:   { A: 44.8, B: 42.0, C: 58.7, D: 62.8 },
-  100:  { A: 59.0, B: 58.3, C: 64.2, D: 65.0 },
-  200:  { A: 64.4, B: 64.1, C: 65.1, D: 65.4 },
-  1000: { A: 65.7, B: 65.7, C: 66.0, D: 66.1 },
+  25:   { A: 22.0, B: 18.7, C: 43.2, D: 55.7 , E: 32.7, F: 50.0 },
+  50:   { A: 44.8, B: 42.0, C: 58.7, D: 62.8 , E: 52.9, F: 60.4 },
+  100:  { A: 59.0, B: 58.3, C: 64.2, D: 65.0 , E: 62.0, F: 64.2 },
+  200:  { A: 64.4, B: 64.1, C: 65.1, D: 65.4 , E: 64.7, F: 65.1 },
+  1000: { A: 65.7, B: 65.7, C: 66.0, D: 66.1 , E: 65.8, F: 66.0 },
 };
 const vg = (v, n = 1) => v.toFixed(n).replace(".", ",");
+// Tablo 7: A ile D arasındaki farkın kaynakları (puan): forma dönüştürme (E-A), ikili kodlama (C-E), öncelik (D-C)
+const RAPOR_AYRISIM = { 25: [10.7, 10.5, 12.6], 50: [8.1, 5.8, 4.1], 100: [3.0, 2.3, 0.8], 200: [0.4, 0.4, 0.3], 1000: [0.2, 0.2, 0.1] };
 const RAPOR_P = { 25: "p < 0,001", 50: "p < 0,001", 100: "p = 0,030", 200: "p = 0,746", 1000: "p = 0,995" };
 const ALANLAR = Object.keys(VARSAYILAN);
 function ayarlariYaz(d) { for (const k of ALANLAR) $(k).value = d[k]; }
@@ -754,11 +777,17 @@ function hizDurumYaz() {
   $("hizDurum").textContent = r
     ? `Raporda bu hızda (ağır enkaz) kritik mesajların ulaşma oranı: A ham metin %${vg(r.A)}, B gzip %${vg(r.B)}, C anlamsal %${vg(r.C)}, D anlamsal + öncelik %${vg(r.D)} · D ile A arasındaki fark ${vg(r.D - r.A)} puan (Kruskal-Wallis ${RAPOR_P[h]}).`
     : `Seçilen hız: ${h} bayt/sn. Bu hız raporda denenmemiştir.`;
+  if (r && ekAcik()) $("hizDurum").textContent += ` Ek senaryolar: E yapılandırılmış metin %${vg(r.E)}, F yapılandırılmış metin + öncelik %${vg(r.F)}. Farkın ${vg(RAPOR_AYRISIM[h][0])} puanı forma dönüştürmeden, ${vg(RAPOR_AYRISIM[h][1])} puanı ikili kodlamadan, ${vg(RAPOR_AYRISIM[h][2])} puanı öncelikten gelir.`;
 }
 document.querySelectorAll("[data-hiz]").forEach(b => b.addEventListener("click", () => {
   $("hiz").value = b.dataset.hiz; hizDurumYaz(); canliKur(); hizliIlerlet(); topluAciklama();
 }));
 $("hiz").addEventListener("change", hizDurumYaz);
+$("ekSenaryo").addEventListener("change", () => {
+  hizDurumYaz(); topluAciklama();
+  // Rapor grafiği gösteriliyorsa (tarama çalıştırılmadıysa) yeni listeyle yeniden çiz
+  if (!$("taramaSonuc").dataset.benim) taramaGoster([25, 50, 100, 200, 1000], null, 0, ayarlariOku());
+});
 function hizliIlerlet() { for (const s of canli.sims) for (let i = 0; i < Math.min(1800, s.SURE); i++) s.step(); }
 
 // ---------------------------------------------------------------- sekmeler
@@ -919,15 +948,15 @@ const bekle = () => new Promise(r => setTimeout(r, 0));
 let topluIptal = false;
 function topluAciklama() {
   const P = ayarlariOku();
-  $("topluAciklama").textContent = `Soldaki ayarlarla A, B, C ve D senaryoları ${P.tekrar}'ar kez çalışır (toplam ${4 * P.tekrar} simülasyon). Her tekrarda dört senaryo aynı tohumu, yani aynı hareketleri ve aynı mesajları kullanır. Aktarım hızı: ${P.hiz} B/sn (üstten değiştirilir). Menzil/kurulum: açık alan ${P.menzil} m / ${P.kurulum} sn, enkaz altı ${P.menzilEnkaz} m / ${P.kurulumEnkaz} sn.`;
+  $("topluAciklama").textContent = `Soldaki ayarlarla ${LISTE().split('').join(', ')} senaryoları ${P.tekrar}'ar kez çalışır (toplam ${LISTE().length * P.tekrar} simülasyon). Her tekrarda senaryolar aynı tohumu, yani aynı hareketleri ve aynı mesajları kullanır. Aktarım hızı: ${P.hiz} B/sn (üstten değiştirilir). Menzil/kurulum: açık alan ${P.menzil} m / ${P.kurulum} sn, enkaz altı ${P.menzilEnkaz} m / ${P.kurulumEnkaz} sn.`;
 }
 $("topluDur").addEventListener("click", () => topluIptal = true);
 $("topluBasla").addEventListener("click", async () => {
   const P = ayarlariOku(); topluAciklama();
   topluIptal = false; $("topluBasla").disabled = true; $("topluDur").disabled = false; $("topluSonuc").innerHTML = "";
-  const satirlar = [], toplam = P.tekrar * 4; let yapilan = 0; const bas = performance.now();
+  const liste = LISTE(), satirlar = [], toplam = P.tekrar * liste.length; let yapilan = 0; const bas = performance.now();
   dongu: for (let tohum = P.tohum; tohum < P.tohum + P.tekrar; tohum++) {
-    for (const k of "ABCD") {
+    for (const k of liste) {
       if (topluIptal) break dongu;
       satirlar.push({ senaryo: k, tohum, ...new Sim(P, k, tohum).calistir() });
       yapilan++;
@@ -938,21 +967,22 @@ $("topluBasla").addEventListener("click", async () => {
     }
   }
   $("topluBasla").disabled = false; $("topluDur").disabled = true;
-  const tamTekrar = Math.floor(satirlar.length / 4);
+  const tamTekrar = Math.floor(satirlar.length / liste.length);
   $("topluDurum").textContent = topluIptal ? `Durduruldu: ${tamTekrar} tam tekrar gösteriliyor.` : `Bitti: ${toplam} simülasyon, ${((performance.now() - bas) / 1000).toFixed(0)} sn.`;
-  if (tamTekrar > 0) topluGoster(satirlar.slice(0, tamTekrar * 4), P);
+  if (tamTekrar > 0) topluGoster(satirlar.slice(0, tamTekrar * liste.length), P);
 });
 
 function topluGoster(satirlar, P) {
   const kap = $("topluSonuc"); kap.innerHTML = "";
   const by = k => satirlar.filter(s => s.senaryo === k);
+  const mevcut = [..."ABCDEF"].filter(k => by(k).length);
   // özet tablo
   const kart1 = document.createElement("div"); kart1.className = "kart";
   kart1.innerHTML = `<h2>Sonuçlar (${by("A").length} tekrar, ortalama ± standart sapma)</h2>`;
   const kap1 = document.createElement("div"); kap1.className = "tablo-kap";
   const sutunlar = [["ort_paket_bayt", "Ort. paket (bayt)"], ["kritik_ulasma", "Kritik ulaşma (%)"], ["kritik_gecikme_dk", "Kritik gecikme (dk)"], ["tum_ulasma", "Tüm mesaj ulaşma (%)"]];
   let html = `<table><thead><tr><th>Senaryo</th>${sutunlar.map(s => `<th>${s[1]}</th>`).join("")}</tr></thead><tbody>`;
-  for (const k of "ABCD") {
+  for (const k of mevcut) {
     const r = by(k);
     html += `<tr><td><span style="color:${SEN_RENK[k]}">■</span> ${SENARYOLAR[k].ad}</td>` + sutunlar.map(([c]) => {
       const v = r.map(x => x[c]).filter(isFinite); return `<td>${yuzde(ortalama(v))} ± ${yuzde(stdSapma(v))}</td>`;
@@ -973,8 +1003,8 @@ function topluGoster(satirlar, P) {
     svgEl("line", { x1: sol, x2: W - sag, y1: yy(v), y2: yy(v), class: "izgara" }, svg);
     const t = svgEl("text", { x: sol - 8, y: yy(v) + 4, "text-anchor": "end" }, svg); t.textContent = v;
   }
-  const bant = (W - sol - sag) / 4;
-  [..."ABCD"].forEach((k, i) => {
+  const bant = (W - sol - sag) / mevcut.length;
+  mevcut.forEach((k, i) => {
     const cx = sol + bant * (i + 0.5), r = by(k);
     r.forEach((x, j) => {
       const titre = ((j * 37) % 23 / 22 - 0.5) * bant * 0.45;
@@ -984,7 +1014,7 @@ function topluGoster(satirlar, P) {
     const ort = ortalama(r.map(x => x.kritik_ulasma));
     svgEl("line", { x1: cx - bant * 0.3, x2: cx + bant * 0.3, y1: yy(ort), y2: yy(ort), stroke: RENK("--yazi"), "stroke-width": 3, "stroke-linecap": "round" }, svg);
     const ot = svgEl("text", { x: cx + bant * 0.32, y: yy(ort) - 6, "text-anchor": "start", style: `fill:${RENK("--yazi")}` }, svg); ot.textContent = `%${ort.toFixed(1)}`;
-    const et = svgEl("text", { x: cx, y: Hh - 10, "text-anchor": "middle" }, svg); et.textContent = SENARYOLAR[k].ad;
+    const et = svgEl("text", { x: cx, y: Hh - 10, "text-anchor": "middle" }, svg); et.textContent = mevcut.length > 4 ? SENARYOLAR[k].ad.split(":")[0] : SENARYOLAR[k].ad;
   });
   svgEl("line", { x1: sol, x2: W - sag, y1: Hh - alt, y2: Hh - alt, class: "eksen" }, svg);
   kap.appendChild(kart2);
@@ -1001,7 +1031,9 @@ function topluGoster(satirlar, P) {
   const kw = kruskalWallis([..."ABCD"].map(k => by(k).map(x => x.kritik_ulasma)));
   satirEkle("Kruskal-Wallis: dört senaryo arasında fark var mı?", `H = ${kw.H.toFixed(2)}, p = ${pYaz(kw.p)}`, kw.p < 0.05);
   const es = k => by(k).sort((a, b) => a.tohum - b.tohum).map(x => x.kritik_ulasma);
-  for (const [a, b, ad] of [["A", "C", "H1: Ham metin → Anlamsal"], ["B", "C", "H1: gzip → Anlamsal"], ["C", "D", "H2: Anlamsal → Anlamsal + öncelik"]]) {
+  const ciftler = [["A", "C", "H1: Ham metin → Anlamsal"], ["B", "C", "H1: gzip → Anlamsal"], ["C", "D", "H2: Anlamsal → Anlamsal + öncelik"]];
+  if (mevcut.includes("E")) ciftler.push(["A", "E", "Ek: Ham metin → Yapılandırılmış metin (forma dönüştürme)"], ["E", "C", "Ek: Yapılandırılmış metin → Anlamsal (ikili kodlama)"], ["F", "D", "Ek: Yapılandırılmış + öncelik → Anlamsal + öncelik"]);
+  for (const [a, b, ad] of ciftler) {
     const x = es(a), y = es(b), w = wilcoxon(x, y), fark = ortalama(y.map((v, i) => v - x[i]));
     satirEkle(`Wilcoxon, ${ad}`, `fark ${fark >= 0 ? "+" : ""}${fark.toFixed(1)} puan, p = ${pYaz(w.p)}`, w.p < 0.05);
   }
@@ -1024,10 +1056,10 @@ $("taramaBasla").addEventListener("click", async () => {
   const tekrar = Math.max(1, Math.min(100, Math.round(+$("taramaTekrar").value || 5)));
   if (hizlar.length < 2) { $("taramaDurum").textContent = "En az iki farklı hız yaz, virgülle ayır (örnek: 25, 100, 400)."; return; }
   taramaIptal = false; $("taramaBasla").disabled = true; $("taramaDur").disabled = false; $("taramaSonuc").innerHTML = "";
-  const sonuc = {}, toplam = hizlar.length * tekrar * 4; let yapilan = 0; const bas = performance.now();
+  const liste = LISTE(), sonuc = {}, toplam = hizlar.length * tekrar * liste.length; let yapilan = 0; const bas = performance.now();
   dongu: for (const h of hizlar) {
-    sonuc[h] = { A: [], B: [], C: [], D: [] };
-    for (let tohum = P.tohum; tohum < P.tohum + tekrar; tohum++) for (const k of "ABCD") {
+    sonuc[h] = Object.fromEntries([...liste].map(k => [k, []]));
+    for (let tohum = P.tohum; tohum < P.tohum + tekrar; tohum++) for (const k of liste) {
       if (taramaIptal) break dongu;
       sonuc[h][k].push(new Sim({ ...P, hiz: h }, k, tohum).calistir().kritik_ulasma);
       yapilan++; $("taramaCubuk").style.width = (100 * yapilan / toplam) + "%";
@@ -1037,9 +1069,9 @@ $("taramaBasla").addEventListener("click", async () => {
     }
   }
   $("taramaBasla").disabled = false; $("taramaDur").disabled = true;
-  const tamam = hizlar.filter(h => sonuc[h] && "ABCD".split("").every(k => sonuc[h][k].length === tekrar));
+  const tamam = hizlar.filter(h => sonuc[h] && liste.split("").every(k => sonuc[h][k].length === tekrar));
   $("taramaDurum").textContent = taramaIptal ? `Durduruldu: ${tamam.length} hız tamamlandı.` : `Bitti: ${toplam} simülasyon.`;
-  if (tamam.length >= 2) taramaGoster(tamam, sonuc, tekrar, P);
+  if (tamam.length >= 2) { taramaGoster(tamam, sonuc, tekrar, P); $("taramaSonuc").dataset.benim = "1"; }
 });
 
 function taramaGoster(hizlar, sonuc, tekrar, P) {
@@ -1048,13 +1080,14 @@ function taramaGoster(hizlar, sonuc, tekrar, P) {
   const benim = sonuc ? (h, k) => ortalama(sonuc[h][k]) : null;
   const raporHiz = Object.keys(RAPOR_TARAMA).map(Number);
   const rapor = (h, k) => RAPOR_TARAMA[h][k];
+  const L = sonuc ? Object.keys(sonuc[hizlar[0]]).join("") : LISTE();
   const kart = document.createElement("div"); kart.className = "kart grafik";
   kart.innerHTML = `<h2>${sonuc ? `Kritik mesaj ulaşma oranı: bu tarayıcıda ${tekrar} tekrar (düz) ve rapor (kesikli)` : "Raporun Şekil 8'i: kritik mesaj ulaşma oranı, ağır enkaz, 10 tekrar"}</h2>
-    <div class="lejant">${[..."ABCD"].map(k => `<span><i style="background:${SEN_RENK[k]}"></i>${SENARYOLAR[k].ad}</span>`).join("")}${sonuc ? "<span>— bu tarayıcı · - - rapor</span>" : ""}<span>┆ 100 B/sn eşiği</span></div>`;
+    <div class="lejant">${[...L].map(k => `<span><i style="background:${SEN_RENK[k]}"></i>${SENARYOLAR[k].ad}</span>`).join("")}${sonuc ? "<span>— bu tarayıcı · - - rapor</span>" : ""}<span>┆ 100 B/sn eşiği</span></div>`;
   const W = 680, Hh = 340, sol = 48, sag = 20, ust = 30, alt = 44;
   const svg = svgEl("svg", { viewBox: `0 0 ${W} ${Hh}`, role: "img", "aria-label": "Aktarım hızına göre kritik mesaj ulaşma oranı" }, kart);
   const tumHiz = [...new Set([...hizlar, ...raporHiz])].sort((x, y) => x - y);
-  const tum = [...raporHiz.flatMap(h => [..."ABCD"].map(k => rapor(h, k))), ...(benim ? hizlar.flatMap(h => [..."ABCD"].map(k => benim(h, k))) : [])];
+  const tum = [...raporHiz.flatMap(h => [...L].map(k => rapor(h, k))), ...(benim ? hizlar.flatMap(h => [...L].map(k => benim(h, k))) : [])];
   const [y0, y1] = yuvarlakAralik(Math.min(0, ...tum), Math.max(70, ...tum));
   const lx0 = Math.log(tumHiz[0]), lx1 = Math.log(tumHiz[tumHiz.length - 1]);
   const xx = h => sol + (W - sol - sag) * (Math.log(h) - lx0) / (lx1 - lx0);
@@ -1073,7 +1106,7 @@ function taramaGoster(hizlar, sonuc, tekrar, P) {
   svgEl("line", { x1: sol, x2: W - sag, y1: Hh - alt, y2: Hh - alt, class: "eksen" }, svg);
   const oh = sonOlcumHiz();
   if (oh && oh >= tumHiz[0] && oh <= tumHiz[tumHiz.length - 1]) svgEl("line", { x1: xx(oh), x2: xx(oh), y1: ust, y2: Hh - alt, stroke: RENK("--yazi2"), "stroke-dasharray": "5 4", "stroke-width": 1.5 }, svg);
-  const ciz = (f, hs, kesik, etiket) => { for (const k of "ABCD") {
+  const ciz = (f, hs, kesik, etiket) => { for (const k of L) {
     svgEl("polyline", { points: hs.map(h => `${xx(h)},${yy(f(h, k))}`).join(" "), fill: "none", stroke: SEN_RENK[k], "stroke-width": kesik ? 1.6 : 2.4, "stroke-dasharray": kesik ? "6 4" : "", opacity: kesik && benim ? 0.7 : 1, "stroke-linejoin": "round" }, svg);
     for (const h of hs) {
       const c = svgEl("circle", { cx: xx(h), cy: yy(f(h, k)), r: kesik ? 3.5 : 4.5, fill: kesik && benim ? RENK("--panel") : SEN_RENK[k], stroke: kesik && benim ? SEN_RENK[k] : RENK("--panel"), "stroke-width": 2 }, svg);
@@ -1093,16 +1126,28 @@ function taramaGoster(hizlar, sonuc, tekrar, P) {
   kart2.innerHTML = `<h2>Tablo: kritik ulaşma oranı (%) ve D ile A arasındaki fark</h2>`;
   const tk = document.createElement("div"); tk.className = "tablo-kap";
   const satirH = benim ? hizlar : raporHiz;
-  tk.innerHTML = `<table><thead><tr><th>Hız (B/sn)</th>${[..."ABCD"].map(k => `<th>${SENARYOLAR[k].ad}</th>`).join("")}<th>D − A</th><th>Rapor: D − A</th><th>Rapor: Kruskal-Wallis</th></tr></thead><tbody>` +
+  tk.innerHTML = `<table><thead><tr><th>Hız (B/sn)</th>${[...L].map(k => `<th>${SENARYOLAR[k].ad}</th>`).join("")}<th>D − A</th><th>Rapor: D − A</th><th>Rapor: Kruskal-Wallis</th></tr></thead><tbody>` +
     satirH.map(h => { const f = benim || rapor, r = RAPOR_TARAMA[h];
-      return `<tr><td>${h}</td>${[..."ABCD"].map(k => `<td>${vg(f(h, k))}</td>`).join("")}<td><b>${vg(f(h, "D") - f(h, "A"))}</b></td><td>${r ? vg(r.D - r.A) : "–"}</td><td>${RAPOR_P[h] || "–"}</td></tr>`; }).join("") + `</tbody></table>`;
+      return `<tr><td>${h}</td>${[...L].map(k => `<td>${vg(f(h, k))}</td>`).join("")}<td><b>${vg(f(h, "D") - f(h, "A"))}</b></td><td>${r ? vg(r.D - r.A) : "–"}</td><td>${RAPOR_P[h] || "–"}</td></tr>`; }).join("") + `</tbody></table>`;
   kart2.appendChild(tk);
   if (benim) {
-    const csv = ["hiz," + [..."ABCD"].map(k => SENARYOLAR[k].ad).join(","), ...hizlar.map(h => [h, ...[..."ABCD"].map(k => benim(h, k).toFixed(2))].join(","))].join("\n");
+    const csv = ["hiz," + [...L].map(k => SENARYOLAR[k].ad).join(","), ...hizlar.map(h => [h, ...[...L].map(k => benim(h, k).toFixed(2))].join(","))].join("\n");
     const ar = document.createElement("div"); ar.className = "arac"; ar.appendChild(kopyalaDugmesi(csv, "Tabloyu CSV olarak kopyala"));
     kart2.appendChild(ar);
   }
   kap.appendChild(kart2);
+  // Farkın kaynağı (raporun Tablo 7'si): A ile D arasındaki fark üç parçaya ayrılır
+  const kart3 = document.createElement("div"); kart3.className = "kart";
+  const PARCA = [["Forma dönüştürme (A→E)", RENK("--sE")], ["İkili kodlama (E→C)", RENK("--sC")], ["Öncelik (C→D)", RENK("--sD")]];
+  const enBuyuk = Math.max(...Object.values(RAPOR_AYRISIM).map(v => v[0] + v[1] + v[2]));
+  kart3.innerHTML = `<h2>Farkın kaynağı: ham metinden yöntemimize kazanç nereden geliyor? (raporun Tablo 7'si)</h2>
+    <p class="not">Aynı bilgiler kısa ve yapılandırılmış bir metinle (E) gönderildiğinde de kazanç olur; ama ikili paket (C) bu kazancı yaklaşık iki katına çıkarır, öncelik (D) de üstüne ekler. Yavaş bağlantıda üç bileşenin katkısı yaklaşık eşittir. Değerler kritik mesaj ulaşma oranındaki puan farkıdır (Python, ağır enkaz, 10 tekrar).</p>
+    <div class="lejant">${PARCA.map(([a, r]) => `<span><i style="background:${r}"></i>${a}</span>`).join("")}</div>
+    <div class="ayrisim">${Object.entries(RAPOR_AYRISIM).map(([h, v]) => {
+      const top = v[0] + v[1] + v[2], fark = RAPOR_TARAMA[h].D - RAPOR_TARAMA[h].A;
+      return `<div class="satir"><span>${Number(h).toLocaleString("tr-TR")} B/sn</span><div class="cubuk" style="width:${Math.max(4, 100 * top / enBuyuk)}%">${v.map((x, i) => `<span style="width:${100 * x / top}%;background:${PARCA[i][1]}" title="${PARCA[i][0]}: ${vg(x)} puan">${x >= 2 ? vg(x) : ""}</span>`).join("")}</div><span class="toplam">${vg(fark)} puan</span></div>`;
+    }).join("")}</div>`;
+  kap.appendChild(kart3);
 }
 function sonOlcumHiz() { return sonOlcum && sonOlcum.hizTekYon != null && +$("hiz").value === Math.round(2 * sonOlcum.hizTekYon) ? 2 * sonOlcum.hizTekYon : null; }
 

@@ -16,6 +16,9 @@
 > 25 bayt/sn seçilidir. Üstteki düğmelerle hız değiştirildiğinde, yavaş bağlantıda anlamsal paket ve önceliğin
 > fark yarattığı, 100 bayt/sn'nin üzerinde yöntemlerin eşitlendiği görülür. "Hız taraması" sekmesi raporun Şekil 8'ini
 > gösterir ve aynı deneyi tarayıcıda yeniden çalıştırır.
+> "Ek senaryoları da göster" kutusu işaretlenince E (yapılandırılmış kısa metin) ve F (yapılandırılmış metin + öncelik)
+> senaryoları da eklenir; "Farkın kaynağı" kartı raporun Tablo 7'sini, yani kazancın ne kadarının mesajı forma
+> dönüştürmekten, ne kadarının ikili kodlamadan ve öncelikten geldiğini gösterir.
 >
 > Kök klasördeki notebook ve `gelistirilmis_model/` klasöründeki simülatör, modelin rapordan bağımsız, daha sonra
 > denenmiş bir sürümüdür (telefon başına paylaşılan hız, bağlantı sınırı, 30 tohum). Bu sürümün sonuçları rapordaki sayılardan farklıdır.
