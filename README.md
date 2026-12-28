@@ -1,5 +1,18 @@
 # AfetMesaj Simülasyonu
 
+> **TÜBİTAK 2204-A proje raporunda kullanılan sürüm: [`rapor_2026_12/`](rapor_2026_12/)**
+>
+> Rapordaki simülasyon bulguları (Tablo 6, Şekil 8) ve saha ölçümü istatistikleri (Tablo 5, Şekil 7) bu klasördeki
+> kod ve verilerle üretilmiştir. Klasördeki model, AFAD Bursa Afet Eğitim Merkezi'nde 7 Aralık 2026'da yapılan saha
+> ölçümleriyle (açık alan menzili 57,3 m, ağır enkaz altında 12,7 m) beslenir. Sonuçları yeniden üretmek için
+> [`rapor_2026_12/AfetMesaj_Rapor_Sonuclari.ipynb`](rapor_2026_12/AfetMesaj_Rapor_Sonuclari.ipynb) defterini Google Colab'da açıp
+> "Tümünü çalıştır" demek yeterlidir
+> ([Colab'da aç](https://colab.research.google.com/github/Okan-YLDRM/afet_simulasyon/blob/main/rapor_2026_12/AfetMesaj_Rapor_Sonuclari.ipynb)). Ayrıntılar: [`rapor_2026_12/OKUBENI.md`](rapor_2026_12/OKUBENI.md).
+>
+> Kök klasördeki notebook ve `uygulama/` klasöründeki tarayıcı simülatörü, modelin daha sonra geliştirilmiş bir
+> sürümüdür (telefon başına paylaşılan hız, bağlantı sınırı, 30 tohum). Bu sürümün sonuçları rapordaki sayılardan farklıdır.
+
+
 Afet sonrasında internet ve baz istasyonu çalışmazken, telefonların mesajları birbirine
 (Bluetooth / Wi-Fi Direct ile) elden ele aktararak kurtarma ekiplerine ulaştırmasını simüle eder.
 Amaç, **mesaj biçiminin** (ham metin, gzip, anlamsal kodlama) ve **acil mesajlara öncelik vermenin**
