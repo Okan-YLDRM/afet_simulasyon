@@ -39,3 +39,11 @@ python analiz.py     # tablolar, testler ve grafikler
 
 Aktarım hızı sahada ölçülemediği için 25, 50, 100, 200 ve 1.000 bayt/sn değerleri denenmiştir.
 Aynı tohum aynı hareketleri ve aynı mesajları ürettiğinden sonuçlar her çalıştırmada aynıdır.
+
+## Ek analizler
+
+| Dosya | İçerik |
+|---|---|
+| `duyarlilik.py` | Yaya (75, 300) ve afetzede (20, 80) sayısına duyarlılık; 25 bayt/sn, A / C / D, 10 tohum (120 çalıştırma) → `veri/duyarlilik.csv` |
+| `tavan.py` | En yüksek hızda bile ulaşmayan kritik mesajların nedeni: oluşturulduktan sonra afetzedenin menziline hiç telefon girmeyen mesajların payı → `veri/tavan_analizi.csv` |
+
