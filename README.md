@@ -9,10 +9,16 @@
 > "Tümünü çalıştır" demek yeterlidir
 > ([Colab'da aç](https://colab.research.google.com/github/Okan-YLDRM/afet_simulasyon/blob/main/rapor_2026_12/AfetMesaj_Rapor_Sonuclari.ipynb)). Ayrıntılar: [`rapor_2026_12/OKUBENI.md`](rapor_2026_12/OKUBENI.md).
 >
-> Kök klasördeki notebook ve `uygulama/` klasöründeki tarayıcı simülatörü, modelin daha sonra geliştirilmiş bir
-> sürümüdür (telefon başına paylaşılan hız, bağlantı sınırı, 30 tohum). Bu sürümün sonuçları rapordaki sayılardan farklıdır.
->
 > **Web simülatörünü tarayıcıda aç:** https://okan-yldrm.github.io/afet_simulasyon/uygulama/
+>
+> `uygulama/` klasöründeki web simülatörü rapordaki modelin (`rapor_2026_12/simulasyon.py`) tarayıcıdaki karşılığıdır.
+> AFAD saha ölçümleri (açık alan 57,3 m / 2,0 sn, ağır enkaz 12,7 m / 4,4 sn) varsayılan ayardır ve açılışta
+> 25 bayt/sn seçilidir. Üstteki düğmelerle hız değiştirildiğinde, yavaş bağlantıda anlamsal paket ve önceliğin
+> fark yarattığı, 100 bayt/sn'nin üzerinde yöntemlerin eşitlendiği görülür. "Hız taraması" sekmesi raporun Şekil 8'ini
+> gösterir ve aynı deneyi tarayıcıda yeniden çalıştırır.
+>
+> Kök klasördeki notebook ve `gelistirilmis_model/` klasöründeki simülatör, modelin rapordan bağımsız, daha sonra
+> denenmiş bir sürümüdür (telefon başına paylaşılan hız, bağlantı sınırı, 30 tohum). Bu sürümün sonuçları rapordaki sayılardan farklıdır.
 >
 > Android uygulamasının kaynak kodu: [Okan-YLDRM/AfetMesaj](https://github.com/Okan-YLDRM/AfetMesaj)
 
@@ -90,14 +96,16 @@ jupyter nbconvert --to notebook --execute --inplace AfetMesaj_Simulasyon.ipynb
 
 ## Etkileşimli simülatör (tarayıcı)
 
-`uygulama/index.html` dosyasını çift tıklayıp tarayıcıda açmak yeterli. Kurulum ya da internet bağlantısı gerekmez.
+> Bu bölüm kök klasördeki geliştirilmiş modelin simülatörünü (`gelistirilmis_model/index.html`) anlatır. Rapordaki modelin simülatörü `uygulama/index.html`'dir (yukarıya bakın).
+
+`gelistirilmis_model/index.html` dosyasını çift tıklayıp tarayıcıda açmak yeterli. Kurulum ya da internet bağlantısı gerekmez.
 
 - **Canlı harita:** Dört senaryo yan yana izlenir. Hepsi aynı afet gününü yaşar; aynı kişiler aynı yollarda yürür, aynı anda aynı mesajları yazar.
   - Bir afetzedeye tıklanınca kritik mesajlarının dört senaryoda izlediği yol çizilir.
   - Senaryoya göre farklı sonuçlanan afetzedeler mavi halkayla işaretlenir.
   - Haritaların altındaki grafik, kurtarma ekibine ulaşan kritik mesaj sayısını zamana göre gösterir.
 - **Toplu deney ve hız taraması:** Not defterindeki Hücre 5, 6 ve 8'in tarayıcıdaki karşılığıdır.
-- **Model:** Simülatör not defteriyle aynı modeli kullanır. `node uygulama/dogrula.js` komutu, tarayıcıdaki simülasyon kodunu aynen çalıştırıp sonuçlarını not defterinin sonuçlarıyla karşılaştırır.
+- **Model:** Simülatör not defteriyle aynı modeli kullanır. `node gelistirilmis_model/dogrula.js` komutu, tarayıcıdaki simülasyon kodunu aynen çalıştırıp sonuçlarını not defterinin sonuçlarıyla karşılaştırır.
   Rastgele sayı üreteci farklı olduğu için aynı tohum iki tarafta farklı bir afet gününe karşılık gelir. Bu yüzden karşılaştırma tek tek tohumlar üzerinden değil, ortalamalar üzerinden yapılır. Rapordaki kesin sayılar için not defteri kullanılmalıdır.
 
 ## Dosyalar
@@ -111,5 +119,6 @@ jupyter nbconvert --to notebook --execute --inplace AfetMesaj_Simulasyon.ipynb
 | `duyarlilik.csv` | 6 farklı hız × 4 senaryo × 10 tekrar |
 | `baglanti_duyarlilik.csv` | Bağlantı sınırı ve boşta kapatma seçenekleri × 2 hız × 4 senaryo × 10 tekrar |
 | `sonuc_grafik.png`, `duyarlilik_grafik.png`, `harita.png` | Grafikler |
-| `uygulama/index.html` | Etkileşimli simülatör (tek dosya, internetsiz çalışır) |
-| `uygulama/dogrula.js` | Simülatörün modelini not defterinin sonuçlarıyla karşılaştıran betik |
+| `uygulama/index.html` | Rapordaki modelin web simülatörü (tek dosya, internetsiz çalışır; GitHub Pages bu dosyayı açar) |
+| `gelistirilmis_model/index.html` | Geliştirilmiş modelin simülatörü |
+| `gelistirilmis_model/dogrula.js` | Geliştirilmiş simülatörü not defterinin sonuçlarıyla karşılaştıran betik |
