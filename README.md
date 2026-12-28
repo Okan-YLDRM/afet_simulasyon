@@ -12,6 +12,8 @@
 > Kök klasördeki notebook ve `uygulama/` klasöründeki tarayıcı simülatörü, modelin daha sonra geliştirilmiş bir
 > sürümüdür (telefon başına paylaşılan hız, bağlantı sınırı, 30 tohum). Bu sürümün sonuçları rapordaki sayılardan farklıdır.
 >
+> **Web simülatörünü tarayıcıda aç:** https://okan-yldrm.github.io/afet_simulasyon/uygulama/
+>
 > Android uygulamasının kaynak kodu: [Okan-YLDRM/AfetMesaj](https://github.com/Okan-YLDRM/AfetMesaj)
 
 
